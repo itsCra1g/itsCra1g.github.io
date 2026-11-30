@@ -180,6 +180,7 @@ html.dock.split .act{display:flex;flex-direction:column;position:fixed;left:0;ri
 html.ov.dock.split #ovr{top:calc(44px + (100vh - 96px)*var(--ahf,.38))}
 .act .ahd{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 2px;font:700 11px var(--text);letter-spacing:1.4px;text-transform:uppercase;color:#8A94A6}
 .act .clr{font:600 11px var(--text);color:#8A94A6;background:none;border:0;cursor:pointer;padding:2px 4px}.act .clr:hover{color:#E8ECF2}
+.alist:empty:before{content:"Follows, subs, raids, Super Chats and the rest show up here.";display:block;padding:10px 4px;color:#5C6577;font-size:13px}
 .alist{flex:1;overflow-y:auto;overflow-x:hidden;padding:2px 6px 6px;font-size:var(--fs,15px);scrollbar-width:thin;scrollbar-color:#2A303B transparent}
 .grip{flex:0 0 8px;cursor:ns-resize;background:#1C2028;border-top:1px solid #2A303B;position:relative}
 .grip:after{content:"";position:absolute;left:50%;top:2px;width:36px;height:3px;margin-left:-18px;border-radius:2px;background:#4A5263}
@@ -391,7 +392,7 @@ public class CPHInline
 "use strict";
 var GLOWS=[["platform","Platform colours"],["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
 var BOTS=["streamelements","streamlabs","nightbot","moobot","fossabot","wizebot","soundalerts","sery_bot","botrixoficial","kicbot","streamerbot","commanderroot"];
-var BASE=location.origin+location.pathname+"?v=5";   // the version stops browsers and OBS using an old cached copy
+var BASE=location.origin+location.pathname+"?v=6";   // the version stops browsers and OBS using an old cached copy
 var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
@@ -500,7 +501,9 @@ function overlay(){
     if(!x.name||!x.text&&!(x.d.parts&&x.d.parts.length))return;
     var dim=false;
     if(cfg.cmd&&/^\s*!/.test(x.text))dim=true;
-    if(cfg.bot&&(BOTS.indexOf(x.login)>=0||/bot$/.test(x.login)||x.internal))dim=true;
+    // your own messages always show, even ones sent through Streamer.bot (like from the dock)
+    var me=x.badges.some(function(b){return b.n==="broadcaster"||b.n==="owner"});
+    if(cfg.bot&&!me&&(BOTS.indexOf(x.login)>=0||/bot$/.test(x.login)||x.internal))dim=true;
     if(cfg.hide.indexOf(x.login)>=0||cfg.hide.indexOf(x.name.toLowerCase())>=0)dim=true;
     if(dim&&!cfg.dock)return;
     var m=el("div","m"+(dim?" dim":"")),pc=glowFor(m,x.src);
