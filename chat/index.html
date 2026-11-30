@@ -147,7 +147,7 @@ html.ov.dir-top #ovr{-webkit-mask-image:none;mask-image:none}
 .ov-classic .m.ev{border-left:3px solid rgb(var(--gr))}
 /* chat dock */
 html.ov.dock,html.ov.dock body{background:#0B0C0F!important;color:#E8ECF2}
-html.ov.dock #ovr{top:44px;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;-webkit-mask-image:none;mask-image:none;padding:6px 6px 16px;gap:1px;scrollbar-width:thin;scrollbar-color:#2A303B transparent}
+html.ov.dock #ovr{top:44px;bottom:52px;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;-webkit-mask-image:none;mask-image:none;padding:6px 6px 16px;gap:1px;scrollbar-width:thin;scrollbar-color:#2A303B transparent}
 html.ov.dock #ovr>:first-child{margin-top:auto}
 .dock .m{font-size:1em;padding:.3em .5em;border-radius:6px;animation:none}
 .dock .m:hover{background:#151922}
@@ -173,8 +173,16 @@ html.dock.f-twitch #ovr>.m:not([data-p=twitch]),html.dock.f-kick #ovr>.m:not([da
 .dbar button[aria-pressed=true]{color:#fff;border-color:#4DA3FF;background:rgba(77,163,255,.16)}
 .dbar .sz{display:flex;gap:3px}
 @media (max-width:420px){.dbar .st span{display:none}}
-.newb{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);font:700 12px var(--text);color:#000;background:#4DA3FF;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5);z-index:3}
+.newb{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);font:700 12px var(--text);color:#000;background:#4DA3FF;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5);z-index:3}
+.cmp{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;gap:6px;align-items:center;padding:0 8px;background:#111318;border-top:1px solid #1C2028;z-index:2}
+.cmp select,.cmp input,.cmp button{font:500 13px var(--text);color:#E8ECF2;background:#0B0C0F;border:1px solid #2A303B;border-radius:8px;height:34px}
+.cmp select{padding:0 4px;flex:0 0 auto}
+.cmp input{flex:1;min-width:0;padding:0 10px}.cmp input:focus{outline:none;border-color:#4DA3FF}
+.cmp button{font-weight:700;color:#000;background:#4DA3FF;border-color:#4DA3FF;padding:0 12px;cursor:pointer;flex:0 0 auto}
+.cnote{position:fixed;left:8px;right:8px;bottom:58px;font:600 12px/1.4 var(--text);color:#000;background:#FFB020;border-radius:8px;padding:7px 10px;z-index:3}
 .stage.dockst{aspect-ratio:auto;height:560px;max-width:380px;background:#0B0C0F}
+h3{font:700 20px/1.25 var(--display);color:var(--fg);margin:26px 0 10px}
+pre.code{font:13px/1.5 var(--mono);color:var(--fg);background:var(--tile);border:1px solid var(--edge);border-radius:12px;padding:14px;overflow-x:auto;max-height:340px;margin:10px 0}
 .evrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 14px}
 </style>
 <script>/* keep the Streamer.bot link alive: if it stops answering, drop it so the overlay reconnects.
@@ -284,7 +292,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
     <div class="sec-head"><span class="num">4</span><h2>Chat dock for OBS</h2></div>
     <div class="grid2">
       <div>
-        <p>Read chat while you play, without a browser window open. Add the same chat as a dock inside OBS, just for you. It shows every platform and every event, with the time on each message.</p>
+        <p>Read and reply to chat while you play, without a browser window open. Add the same chat as a dock inside OBS, just for you. It shows every platform and every event, with the time on each message, and you can type back to Twitch, Kick and YouTube from it.</p>
         <div class="copy"><input id="dockUrl" readonly aria-label="Dock link"><button class="btn" data-copy="dockUrl">Copy</button></div>
         <ol class="steps">
           <li>In OBS, open the <strong>Docks</strong> menu and pick <strong>Custom Browser Docks</strong>.</li>
@@ -293,6 +301,55 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
         </ol>
         <p><strong>In the dock:</strong> filter by platform at the top, and make the text bigger or smaller with A− and A+. Scroll up to read back and it stops moving until you jump back down. Deleted messages are crossed out instead of vanishing, and !commands and bot messages show faded, so you still see everything.</p>
         <p class="hint">The dock uses your connection settings and hidden names from step 2. Your style doesn't change it.</p>
+        <h3>Type in chat from the dock</h3>
+        <p>The box at the bottom of the dock sends a message to chat. Pick <strong>All</strong> to send it to every platform you're connected to, or pick one. It needs one small Streamer.bot action:</p>
+        <ol class="steps">
+          <li>Copy the import code.</li>
+          <li>In Streamer.bot, press <strong>Import</strong> at the top, paste it into <strong>Import String</strong> and press <strong>Import</strong>.</li>
+          <li>Done. The action is called <strong>Combined Chat Send</strong> and has no trigger, because the dock runs it.</li>
+        </ol>
+        <div class="copy"><input id="sendImp" readonly aria-label="Import code" value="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"><button class="btn" data-copy="sendImp">Copy</button></div>
+        <details><summary>Or set it up by hand</summary>
+          <ol class="steps" style="margin-top:12px">
+            <li>In Streamer.bot's <strong>Actions</strong> tab, right-click and pick <strong>Add</strong>. Name it exactly <code>Combined Chat Send</code>.</li>
+            <li>Right-click in <strong>Sub-Actions</strong>, pick <strong>Core → C# → Execute C# Code</strong>, paste this code over what's there, press <strong>Compile</strong>, then <strong>Save and Compile</strong>.</li>
+          </ol>
+          <pre class="code" id="sendCode">// Combined Chat Send for Streamer.bot, free from itsCRA1G (itscra1g.github.io/chat)
+// Lets the Combined Chat dock in OBS send your messages to chat.
+// No trigger needed: the dock runs this action itself.
+using System;
+
+public class CPHInline
+{
+    public bool Execute()
+    {
+        string message = args.ContainsKey(&quot;message&quot;) ? Convert.ToString(args[&quot;message&quot;]).Trim() : &quot;&quot;;
+        string platform = args.ContainsKey(&quot;platform&quot;) ? Convert.ToString(args[&quot;platform&quot;]).ToLower() : &quot;all&quot;;
+        if (message.Length == 0) return false;
+        if (message.Length &gt; 500) message = message.Substring(0, 500);
+
+        bool all = platform == &quot;all&quot;;
+        // false = send as your own account, not the bot account
+        if (all || platform == &quot;twitch&quot;)
+        {
+            try { CPH.SendMessage(message, false); } catch (Exception e) { CPH.LogWarn(&quot;Combined Chat Send (Twitch): &quot; + e.Message); }
+        }
+        if (all || platform == &quot;kick&quot;)
+        {
+            try { CPH.SendKickMessage(message, false); } catch (Exception e) { CPH.LogWarn(&quot;Combined Chat Send (Kick): &quot; + e.Message); }
+        }
+        if (all || platform == &quot;youtube&quot;)
+        {
+            string yt = message.Length &gt; 200 ? message.Substring(0, 200) : message;
+            try { CPH.SendYouTubeMessageToLatestMonitored(yt, false); } catch (Exception e) { CPH.LogWarn(&quot;Combined Chat Send (YouTube): &quot; + e.Message); }
+        }
+        return true;
+    }
+}
+</pre>
+          <button class="btn ghost" type="button" id="copyCode">Copy code</button>
+        </details>
+        <p class="hint">Messages go out from your own account, not your bot account. YouTube only takes 200 characters, so a longer message is cut short there.</p>
       </div>
       <div><div class="stage dockst"><iframe id="dockFrame" title="Chat dock preview" tabindex="-1"></iframe></div><p class="hint">The preview uses made-up messages.</p></div>
     </div>
@@ -306,6 +363,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
       <tr><td>Only one platform shows</td><td>Check Streamer.bot is connected to each platform (Platforms tab).</td></tr>
       <tr><td>YouTube chat doesn't show</td><td>Connect YouTube in Streamer.bot (Platforms → YouTube). Streamer.bot only reads YouTube chat while you're live, and can take a minute to spot a new broadcast.</td></tr>
       <tr><td>Subs or raids don't show</td><td>Tick them under <em>Events in chat</em> and copy the link again. The dock always shows them.</td></tr>
+      <tr><td>The dock says "Couldn't send"</td><td>Import the Combined Chat Send action from step 4, and check it's turned on and named exactly <code>Combined Chat Send</code>.</td></tr>
       <tr><td>The dock is blank or says it can't reach Streamer.bot</td><td>Check Streamer.bot's WebSocket server is started, and that the dock link has the right address, port and password. Copy it again from this page if you changed any of them.</td></tr>
       <tr><td>A bot's messages show</td><td>Add its name to <em>Also hide these names</em> and copy the link again.</td></tr>
       <tr><td>Deleted messages stay up</td><td>The overlay removes messages that mods delete, time out or ban, if Streamer.bot passes those on. If yours doesn't, set messages to disappear after a while.</td></tr>
@@ -321,7 +379,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
 "use strict";
 var GLOWS=[["platform","Platform colours"],["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
 var BOTS=["streamelements","streamlabs","nightbot","moobot","fossabot","wizebot","soundalerts","sery_bot","botrixoficial","kicbot","streamerbot","commanderroot"];
-var BASE=location.origin+location.pathname;
+var BASE=location.origin+location.pathname+"?v=4";   // the version stops browsers and OBS using an old cached copy
 var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
@@ -333,7 +391,7 @@ if(/^ov/.test(document.documentElement.className)){overlay();return}
 setup();
 
 function overlay(){
-  var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15;
+  var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={};
   var EVCAT={follow:"follow",ytsub:"follow",sub:"sub",resub:"sub",member:"sub",milestone:"sub",gift:"gift",bomb:"gift",ytgift:"gift",cheer:"tip",kicks:"tip",superchat:"tip",sticker:"tip",raid:"raid"};
   function read(){
     var p=new URLSearchParams(location.hash.slice(1));
@@ -347,7 +405,7 @@ function overlay(){
       hide:(p.get("hide")||"").toLowerCase().split(",").map(function(x){return x.trim().replace(/^@/,"")}).filter(Boolean),
       h:p.get("h")||"127.0.0.1",port:p.get("p")||"8080",pw:p.get("pw")||"",demo:p.get("demo")==="1",max:60,dock:dock};
     if(dock){cfg.ev=["follow","sub","gift","tip","raid"];cfg.ttl=0;cfg.max=300;cfg.dir="up";cfg.ly="dock";cfg.o=1;cfg.pf=cfg.av=cfg.bd=cfg.col=true;
-      try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs}catch(e){}
+      try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(["all","twitch","kick","youtube"].indexOf(ds.to)>=0)dockTo=ds.to;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs}catch(e){}
       cfg.fs=dockFs}
     document.documentElement.className="ov ov-"+cfg.ly+" dir-"+cfg.dir+(dock?" dock f-"+dockF:"");box.style.setProperty("--fs",cfg.fs+"px");
   }
@@ -570,7 +628,7 @@ function overlay(){
     }
   }
   // ---------- dock controls ----------
-  function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({f:dockF,fs:dockFs}))}catch(e){}}
+  function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({f:dockF,fs:dockFs,to:dockTo}))}catch(e){}}
   function dockUi(){
     bar=el("div","dbar");
     bar.innerHTML='<span class="st" title="Streamer.bot"><i></i><span>Connecting…</span></span><span class="flt"></span><span class="sz"><button type="button" data-z="-1" aria-label="Smaller text">A−</button><button type="button" data-z="1" aria-label="Bigger text">A+</button></span>';
@@ -584,8 +642,24 @@ function overlay(){
     newBtn=el("button","newb");newBtn.type="button";newBtn.textContent="↓ New messages";newBtn.hidden=true;document.body.appendChild(newBtn);
     newBtn.addEventListener("click",function(){box.scrollTop=box.scrollHeight;newBtn.hidden=true});
     box.addEventListener("scroll",function(){if(atBottom())newBtn.hidden=true});
+    // type in chat: the dock asks Streamer.bot to run the "Combined Chat Send" action
+    var cp=el("form","cmp");
+    cp.innerHTML='<select aria-label="Send to"><option value="all">All</option><option value="twitch">Twitch</option><option value="kick">Kick</option><option value="youtube">YouTube</option></select><input type="text" maxlength="500" placeholder="Send a message" aria-label="Message" autocomplete="off" spellcheck="true"><button type="submit">Send</button>';
+    var sel=cp.querySelector("select"),inp=cp.querySelector("input");sel.value=dockTo;
+    sel.addEventListener("change",function(){dockTo=sel.value;saveDock()});
+    note=el("div","cnote");note.hidden=true;note.addEventListener("click",function(){note.hidden=true});
+    cp.addEventListener("submit",function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;
+      if(cfg.demo){add({src:dockTo==="all"?"twitch":dockTo,name:"You",login:"you",text:t,color:"#4DA3FF",badges:[{n:"broadcaster"}],id:"",d:{},avatar:"",internal:false});inp.value="";box.scrollTop=box.scrollHeight;return}
+      if(!live){tell("Not connected to Streamer.bot, so that wasn't sent.");return}
+      var id="cc-send-"+(++sendN);pendSend[id]={t:t,timer:setTimeout(function(){if(pendSend[id]){delete pendSend[id];tell("Streamer.bot didn't answer. Check it's running.")}},5000)};
+      send({request:"DoAction",id:id,action:{name:"Combined Chat Send"},args:{message:t,platform:dockTo}});
+      inp.value="";note.hidden=true;box.scrollTop=box.scrollHeight;newBtn.hidden=true});
+    document.body.appendChild(note);document.body.appendChild(cp);
     paint();
   }
+  function tell(t){if(!note)return;note.textContent=t;note.hidden=false;clearTimeout(note._t);note._t=setTimeout(function(){note.hidden=true},9000)}
+  function sent(m){var r=pendSend[m.id];if(!r)return;clearTimeout(r.timer);delete pendSend[m.id];
+    if(m.status&&m.status!=="ok"||m.error){tell("Couldn't send. Import the Combined Chat Send action into Streamer.bot (Combined Chat page, step 4).");var i=document.querySelector(".cmp input");if(i&&!i.value)i.value=r.t}}
   function status(ok,t){if(!bar)return;bar.querySelector(".st").className="st"+(ok?" ok":"");bar.querySelector(".st span").textContent=t}
   // ---------- Streamer.bot ----------
   async function sha(s){var d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return btoa(String.fromCharCode.apply(null,new Uint8Array(d)))}
@@ -608,6 +682,7 @@ function overlay(){
     ws.onmessage=async function(e){var m;try{m=JSON.parse(e.data)}catch(x){return}
       if(m.request==="Hello"){clearTimeout(helloT);if(m.authentication&&cfg.pw){var a=m.authentication;var s=await sha(cfg.pw+a.salt);send({request:"Authenticate",id:"cc-auth",authentication:await sha(s+a.challenge)})}else subscribe();return}
       if(m.id==="cc-auth"){subscribe();return}
+      if(typeof m.id==="string"&&m.id.indexOf("cc-send-")===0){sent(m);return}
       if(!m.event||!m.data)return;
       var src=String(m.event.source||"").toLowerCase(),type=String(m.event.type||"");
       if(!PL[src])return;
@@ -658,6 +733,8 @@ function setup(){
   document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var el=$(b.dataset.copy),o=b.textContent;
     var done=function(){b.textContent="Copied";setTimeout(function(){b.textContent=o},1400)};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(el.value).then(done,function(){el.select()});else el.select()})});
+  $("copyCode").addEventListener("click",function(){var b=this,t=$("sendCode").textContent;var done=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy code"},1400)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});});
   $("hide").value=S.hide;$("host").value=S.h;$("port").value=S.p;
   function hash(extra){var p=new URLSearchParams();p.set("ov","1");p.set("ly",S.ly);if(S.dir!=="up")p.set("dir",S.dir);p.set("g",S.g);if(S.o!==85)p.set("o",String(S.o));if(S.fs!==22)p.set("fs",String(S.fs));if(S.ttl)p.set("ttl",String(S.ttl));
     ["av","pf","bd","col","cmd","bot"].forEach(function(k){if(!S[k])p.set(k,"0")});if(S.ev.length)p.set("ev",S.ev.join(","));if(S.hide)p.set("hide",S.hide);
