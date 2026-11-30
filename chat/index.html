@@ -328,7 +328,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
           <li>Type a name, like <code>Chat</code>, and paste the link into <strong>URL</strong>.</li>
           <li>Press <strong>Apply</strong>, then drag the dock wherever you want it.</li>
         </ol>
-        <p><strong>In the dock:</strong> filter by platform at the top, and press <strong>Split</strong> to move subs, raids, redeems, Super Chats and the rest into their own Activity panel above the chat (drag the bar between them to resize it). The last 60 events stay there even after OBS restarts. You can also use the cog to change the text size, put the Activity panel at the top or bottom, and choose whether new messages appear at the bottom or the top. Scroll up to read back and it stops moving until you jump back down. Deleted messages are crossed out instead of vanishing, and !commands and bot messages show faded, so you still see everything.</p>
+        <p><strong>In the dock:</strong> filter by platform at the top, and press <strong>Split</strong> to move subs, raids, redeems, Super Chats and the rest into their own Activity panel above the chat (drag the bar between them to resize it). The last 60 events stay there even after OBS restarts. You can also use the cog to change the text size, show or hide mod actions (bans, timeouts, unbans and deleted messages, with who did it when the platform says), put the Activity panel at the top or bottom, and choose whether new messages appear at the bottom or the top. Scroll up to read back and it stops moving until you jump back down. Deleted messages are crossed out instead of vanishing, and !commands and bot messages show faded, so you still see everything.</p>
         <p class="hint">The dock uses your connection settings and hidden names from step 2. Your style doesn't change it.</p>
         <h3>Type in chat from the dock</h3>
         <p>The box at the bottom of the dock sends a message to chat. Pick <strong>All</strong> to send it to every platform you're connected to, or pick one. It needs one small Streamer.bot action:</p>
@@ -408,7 +408,7 @@ public class CPHInline
 "use strict";
 var GLOWS=[["platform","Platform colours"],["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
 var BOTS=["streamelements","streamlabs","nightbot","moobot","fossabot","wizebot","soundalerts","sery_bot","botrixoficial","kicbot","streamerbot","commanderroot"];
-var BASE=location.origin+location.pathname+"?v=10";   // the version stops browsers and OBS using an old cached copy
+var BASE=location.origin+location.pathname+"?v=11";   // the version stops browsers and OBS using an old cached copy
 var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
@@ -420,8 +420,8 @@ if(/^ov/.test(document.documentElement.className)){overlay();return}
 setup();
 
 function overlay(){
-  var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={},split=false,ahf=.38,actPos="top",cDir="up",act=null,alist=null,evStore=[],restoring=false;
-  var EVCAT={follow:"follow",ytsub:"follow",sub:"sub",resub:"sub",member:"sub",milestone:"sub",gift:"gift",bomb:"gift",ytgift:"gift",cheer:"tip",kicks:"tip",superchat:"tip",sticker:"tip",raid:"raid",redeem:"redeem"};
+  var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={},split=false,ahf=.38,actPos="top",cDir="up",modOn=true,act=null,alist=null,evStore=[],restoring=false;
+  var EVCAT={follow:"follow",ytsub:"follow",sub:"sub",resub:"sub",member:"sub",milestone:"sub",gift:"gift",bomb:"gift",ytgift:"gift",cheer:"tip",kicks:"tip",superchat:"tip",sticker:"tip",raid:"raid",redeem:"redeem",ban:"mod",timeout:"mod",unban:"mod",untimeout:"mod",deleted:"mod",cleared:"mod"};
   function read(){
     var p=new URLSearchParams(location.hash.slice(1));
     var g=p.get("g")||"platform";if(g!=="platform"&&!/^[0-9a-fA-F]{6}$/.test(g))g="platform";
@@ -433,8 +433,8 @@ function overlay(){
       ev:(p.get("ev")||"").split(",").filter(function(x){return ["follow","sub","gift","tip","raid","redeem"].indexOf(x)>=0}),
       hide:(p.get("hide")||"").toLowerCase().split(",").map(function(x){return x.trim().replace(/^@/,"")}).filter(Boolean),
       h:p.get("h")||"127.0.0.1",port:p.get("p")||"8080",pw:p.get("pw")||"",demo:p.get("demo")==="1",max:60,dock:dock};
-    if(dock){cfg.ev=["follow","sub","gift","tip","raid","redeem"];cfg.ttl=0;cfg.max=300;cfg.dir="up";cfg.ly="dock";cfg.o=1;cfg.pf=cfg.av=cfg.bd=cfg.col=true;
-      try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(["all","twitch","kick","youtube"].indexOf(ds.to)>=0)dockTo=ds.to;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs;split=!!ds.split;if(ds.ap==="bottom")actPos="bottom";if(ds.cd==="down")cDir="down";if(ds.ahf>=.15&&ds.ahf<=.75)ahf=ds.ahf}catch(e){}
+    if(dock){cfg.ev=["follow","sub","gift","tip","raid","redeem","mod"];cfg.ttl=0;cfg.max=300;cfg.dir="up";cfg.ly="dock";cfg.o=1;cfg.pf=cfg.av=cfg.bd=cfg.col=true;
+      try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(["all","twitch","kick","youtube"].indexOf(ds.to)>=0)dockTo=ds.to;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs;split=!!ds.split;if(ds.ap==="bottom")actPos="bottom";if(ds.cd==="down")cDir="down";if(ds.mod===false)modOn=false;if(ds.ahf>=.15&&ds.ahf<=.75)ahf=ds.ahf}catch(e){}
       cfg.fs=dockFs}
     document.documentElement.className="ov ov-"+cfg.ly+" dir-"+cfg.dir+(dock?" dock f-"+dockF:"");box.style.setProperty("--fs",cfg.fs+"px");
   }
@@ -620,6 +620,7 @@ function overlay(){
     }
     return null;
   }
+  function dur(sec){sec=Math.round(sec);if(sec<60)return plural(sec,"second");if(sec<3600)return plural(Math.round(sec/60),"minute");if(sec<86400)return plural(Math.round(sec/3600),"hour");return plural(Math.round(sec/86400),"day")}
   function plural(n,w){return n+" "+w+(n===1?"":"s")}
   function wording(a){
     var n=a.amount||0;
@@ -639,6 +640,12 @@ function overlay(){
       case "sticker":return "sent a "+(a.money?a.money+" ":"")+"Super Sticker";
       case "raid":return n?"is raiding with "+plural(n,"viewer"):"is raiding";
       case "redeem":return "redeemed "+(a.title||"a reward")+(n?" ("+n.toLocaleString("en-GB")+")":"");
+      case "ban":return a.target?"banned "+a.target:"was banned";
+      case "timeout":return (a.target?"timed out "+a.target:"was timed out")+(a.dur?" for "+dur(a.dur):"");
+      case "unban":return a.target?"unbanned "+a.target:"was unbanned";
+      case "untimeout":return a.target?"removed "+a.target+"'s timeout":"had their timeout removed";
+      case "deleted":return a.target?"deleted a message from "+a.target:"had a message deleted";
+      case "cleared":return "cleared the "+(PL[a.src]||PL.twitch).n+" chat";
     }
     return "";
   }
@@ -647,10 +654,11 @@ function overlay(){
     gift:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11"/><path d="M12 9c-1.5-3.5-5.5-4.5-5.5-2S10 9 12 9zm0 0c1.5-3.5 5.5-4.5 5.5-2S14 9 12 9z"/>',
     tip:'<path d="M12 2.5l7 7.5-7 11.5L5 10z"/><path d="M5 10h14"/>',
     raid:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.2 4.5 2.4 4.5 5.3"/>',
+    mod:'<path d="M12 3l7 3v5.5c0 4.3-3 8-7 9.5-4-1.5-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/>',
     redeem:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M8.5 10.5h5a2 2 0 0 1 0 4h-5"/>'};
   function evLine(a){
-    var cat=EVCAT[a.type];if(!cat||cfg.ev.indexOf(cat)<0||!a.name)return;
-    var m=el("div","m ev ev-"+cat);glowFor(m,a.src);m.dataset.p=a.src;
+    var cat=EVCAT[a.type];if(!cat||cfg.ev.indexOf(cat)<0||!a.name||cat==="mod"&&!modOn)return;
+    var m=el("div","m ev ev-"+cat);glowFor(m,a.src);m.dataset.p=a.src;if(cat==="mod"){m.style.setProperty("--gr","255,107,107");m.style.setProperty("--g","#FF6B6B")}
     var head=el("span","head");
     if(cfg.pf||cfg.dock)head.appendChild(pfEl(a.src));
     var ic=el("span","evi");ic.innerHTML='<svg viewBox="0 0 24 24">'+EVI[cat]+'</svg>';head.appendChild(ic);
@@ -671,16 +679,30 @@ function overlay(){
   function removeWhere(fn){[].slice.call(box.children).forEach(function(m){if(!m.classList.contains("ev")&&!m.classList.contains("sys")&&fn(m)){if(cfg.dock)m.classList.add("del");else bye(m)}})}
   function sysLine(t){var m=el("div","m sys");m.textContent=t;stamp(m);place(m)}
   function moderation(src,type,d){
-    var t=type.toLowerCase();
-    if(t.indexOf("clear")>=0){if(cfg.dock)sysLine((PL[src]||PL.twitch).n+" chat was cleared");else removeWhere(function(){return true});return}
-    if(t.indexOf("delet")>=0){var id=d.deletedMessageId||d.targetMessageId||d.messageId||d.msgId||d.id||(d.message&&typeof d.message==="object"&&(d.message.id||d.message.msgId))||"";if(id)removeWhere(function(m){return m.dataset.id===String(id)});return}
+    var t=type.toLowerCase(),md=d.metadata&&typeof d.metadata==="object"?d.metadata:{};
+    var mod=nm(d.moderator)||nm(d.bannedBy)||nm(d.banned_by)||nm(d.createdBy)||nm(d.moderatorUser)||d.moderatorName||d.moderator_name||"";
+    var u=d.targetUser||d.bannedUser||d.banned_user||d.user||{};
+    var target=nm(u)||d.targetUserName||d.targetUserLogin||d.userName||d.user_name||d.userLogin||"";
+    function modLine(act,extra){if(!cfg.dock)return;var a={src:src,type:act,name:mod||target||"",target:mod?target:"",msg:(d.reason||md.reason)?"Reason: "+String(d.reason||md.reason).slice(0,200):""};for(var k in extra)a[k]=extra[k];if(a.name)evLine(a)}
+    // unban and un-timeout first, so they don't cross anyone's messages out
+    if(t.indexOf("unban")>=0){modLine("unban");return}
+    if(t.indexOf("untimed")>=0){modLine("untimeout");return}
+    if(t.indexOf("clear")>=0){if(cfg.dock){if(modOn)evLine({src:src,type:"cleared",name:mod||"A mod"});else sysLine((PL[src]||PL.twitch).n+" chat was cleared")}else removeWhere(function(){return true});return}
+    if(t.indexOf("delet")>=0){var id=d.deletedMessageId||d.targetMessageId||d.messageId||d.msgId||d.id||(d.message&&typeof d.message==="object"&&(d.message.id||d.message.msgId))||"";
+      var gone="";if(id){[].slice.call(box.children).forEach(function(m){if(m.dataset.id===String(id)){var tx=m.querySelector(".tx");if(tx)gone=tx.textContent;if(!target){var w=m.querySelector(".who");if(w)target=w.textContent;if(!mod)mod=""}}});removeWhere(function(m){return m.dataset.id===String(id)})}
+      if(target||mod){var a={target:mod?target:""};a.name=mod||target;modLine("deleted",{name:a.name,target:a.target,msg:gone?"\u201C"+gone.slice(0,200)+"\u201D":""})}
+      return}
     if(t.indexOf("ban")>=0||t.indexOf("timeout")>=0||t.indexOf("timedout")>=0){
-      var u=d.user||d.targetUser||d.bannedUser||{};var login=loginOf(src,u,d.userLogin||d.user_login||d.userName||d.targetUserLogin||u.name);
+      var login=loginOf(src,u,d.userLogin||d.user_login||d.userName||d.targetUserLogin||u.name);
       if(login)removeWhere(function(m){return m.dataset.login===src+"|"+login});
+      var to=t.indexOf("ban")<0,secs=num(d.duration,d.durationSeconds,d.timeoutDuration,md.duration);
+      if(!secs&&md.expires_at&&md.created_at){var dd=(Date.parse(md.expires_at)-Date.parse(md.created_at))/1000;if(dd>0)secs=dd}
+      if(!to&&md.expires_at)to=true;   // Kick sends timeouts as bans with an end time
+      modLine(to?"timeout":"ban",{dur:secs});
     }
   }
   // ---------- dock controls ----------
-  function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({f:dockF,fs:dockFs,to:dockTo,split:split,ahf:ahf,ap:actPos,cd:cDir}))}catch(e){}}
+  function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({f:dockF,fs:dockFs,to:dockTo,split:split,ahf:ahf,ap:actPos,cd:cDir,mod:modOn}))}catch(e){}}
   function order(t,list){list.sort(function(a,b){return (+a.dataset.t||0)-(+b.dataset.t||0)});if(cDir==="down")list.reverse();list.forEach(function(m){t.appendChild(m)})}
   function layout(){var h=document.documentElement.classList;h.toggle("act-bottom",actPos==="bottom");h.toggle("cdown",cDir==="down");
     if(newBtn)newBtn.textContent=cDir==="down"?"↑ New messages":"↓ New messages";
@@ -699,15 +721,16 @@ function overlay(){
     var sp=el("div","dset");sp.hidden=true;
     sp.innerHTML='<div class="row"><span>Text size</span><span class="sz"><button type="button" data-z="-1" aria-label="Smaller text">A−</button><b class="fsv"></b><button type="button" data-z="1" aria-label="Bigger text">A+</button></span></div>'+
       '<div class="row"><span>Newest messages</span><span class="sg" data-k="cd"><button type="button" data-v="up">At the bottom</button><button type="button" data-v="down">At the top</button></span></div>'+
+      '<div class="row"><span>Mod actions (bans, timeouts, deletes)</span><span class="sg" data-k="mod"><button type="button" data-v="on">Show</button><button type="button" data-v="off">Hide</button></span></div>'+
       '<div class="row"><span>Activity panel (when split)</span><span class="sg" data-k="ap"><button type="button" data-v="top">Top</button><button type="button" data-v="bottom">Bottom</button></span></div>';
     document.body.appendChild(sp);
     var gear=bar.querySelector(".gear");
     gear.addEventListener("click",function(){sp.hidden=!sp.hidden;gear.setAttribute("aria-expanded",!sp.hidden)});
     document.addEventListener("click",function(e){if(!sp.hidden&&!sp.contains(e.target)&&!gear.contains(e.target)){sp.hidden=true;gear.setAttribute("aria-expanded","false")}});
     function paintSet(){sp.querySelector(".fsv").textContent=dockFs;
-      sp.querySelectorAll(".sg").forEach(function(g){var v=g.dataset.k==="cd"?cDir:actPos;g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)})})}
+      sp.querySelectorAll(".sg").forEach(function(g){var v=g.dataset.k==="cd"?cDir:g.dataset.k==="mod"?(modOn?"on":"off"):actPos;g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)})})}
     sp.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var g=b.closest(".sg");
-      if(g){if(g.dataset.k==="cd")cDir=b.dataset.v;else actPos=b.dataset.v;saveDock();paintSet();layout();return}
+      if(g){if(g.dataset.k==="cd")cDir=b.dataset.v;else if(g.dataset.k==="mod"){modOn=b.dataset.v==="on";[].slice.call(document.querySelectorAll(".m.ev-mod")).forEach(function(m){m.hidden=!modOn})}else actPos=b.dataset.v;saveDock();paintSet();layout();return}
       if(b.dataset.z){dockFs=Math.max(11,Math.min(28,dockFs+(+b.dataset.z)));saveDock();paint();paintSet();toNewest(box)}});
     var f=bar.querySelector(".flt");
     [["all","All"],["twitch","Twitch"],["kick","Kick"],["youtube","YouTube"]].forEach(function(x){var b=el("button");b.type="button";b.dataset.f=x[0];b.title=x[1];b.setAttribute("aria-label","Show "+x[1]);
@@ -755,13 +778,14 @@ function overlay(){
   var CHAT=[["Twitch","ChatMessage"],["Kick","ChatMessage"],["YouTube","Message"],
     ["Twitch","ChatMessageDeleted"],["Twitch","ChatCleared"],["Twitch","UserTimedOut"],["Twitch","UserBanned"],["Kick","ChatMessageDeleted"],["Kick","UserTimedOut"],["Kick","UserBanned"],
     ["YouTube","MessageDeleted"],["YouTube","UserBanned"],["YouTube","UserTimedout"]];
+  var MODS=[["Twitch","UserUnbanned"],["Twitch","UserUntimedOut"]];
   var EVS=[["Twitch","Follow"],["Twitch","Sub"],["Twitch","ReSub"],["Twitch","GiftSub"],["Twitch","GiftBomb"],["Twitch","Cheer"],["Twitch","Raid"],["Twitch","RewardRedemption"],["Kick","RewardRedemption"],
     ["Kick","Follow"],["Kick","Subscription"],["Kick","Resubscription"],["Kick","GiftSubscription"],["Kick","MassGiftSubscription"],["Kick","KicksGifted"],
     ["YouTube","NewSubscriber"],["YouTube","NewSponsor"],["YouTube","MemberMileStone"],["YouTube","MembershipGift"],["YouTube","SuperChat"],["YouTube","SuperSticker"]];
   function subscribe(){
     if(live)return;live=true;status(true,"Connected");
     // one request per event, so an event a Streamer.bot version doesn't have can't block the others
-    CHAT.concat(cfg.ev.length?EVS:[]).forEach(function(e,i){var ev={};ev[e[0]]=[e[1]];send({request:"Subscribe",id:"cc-"+i,events:ev})});
+    CHAT.concat(cfg.ev.length?EVS:[],cfg.dock?MODS:[]).forEach(function(e,i){var ev={};ev[e[0]]=[e[1]];send({request:"Subscribe",id:"cc-"+i,events:ev})});
   }
   function connect(){
     live=false;
@@ -775,7 +799,7 @@ function overlay(){
       var src=String(m.event.source||"").toLowerCase(),type=String(m.event.type||"");
       if(!PL[src])return;
       if(type==="ChatMessage"||(src==="youtube"&&type==="Message"))add(norm(src,m.data));
-      else if(/delet|clear|ban|timeout|timedout/i.test(type))moderation(src,type,m.data);
+      else if(/delet|clear|ban|timeout|timedout|untimed/i.test(type))moderation(src,type,m.data);
       else handleEv(src,type,m.data);
     };
     ws.onclose=function(){clearTimeout(helloT);live=false;status(false,"Can't reach Streamer.bot, retrying…");setTimeout(connect,3000)};
@@ -784,7 +808,7 @@ function overlay(){
   var DEMO=[["twitch","NightOwlTV","#FF7F50","that clutch was unreal"],["kick","Kezza_Plays","#53FC18","GG from Kick! [emote:37227:LULW]"],["youtube","RetroRach","","watching on YouTube, this is class"],["twitch","Morag","#B57BFF","hi chat, just got here"],
     ["kick","pixelpete","#FFB020","what loadout is this?"],["youtube","DougieDrops","","first time catching you live"],["twitch","moddy_mcmod","#3DDC97","be nice in chat folks"],["kick","LateShift","#4DA3FF","one more game!!"],["twitch","ChattyCath","#FF6FB5","that was so close"],["kick","Big_Dave","#E8ECF2","W stream as always"]];
   var DEMO_EV=[{src:"twitch",type:"resub",name:"Morag",months:14,msg:"14 months and still here"},{src:"kick",type:"raid",name:"SquadUpSam",amount:42},{src:"youtube",type:"superchat",name:"RetroRach",money:"£5.00",msg:"get the dub!"},
-    {src:"kick",type:"bomb",name:"Big_Dave",amount:5},{src:"twitch",type:"follow",name:"NewFace_99"},{src:"youtube",type:"member",name:"DougieDrops"},{src:"twitch",type:"cheer",name:"pixelpete",amount:500,msg:"nice shot"},{src:"kick",type:"kicks",name:"Loco_Lou",amount:100},{src:"twitch",type:"redeem",name:"Morag",title:"Hydrate!",amount:500,msg:""},{src:"kick",type:"redeem",name:"LateShift",title:"Pick my loadout",amount:2000,msg:"snipers only"}];
+    {src:"kick",type:"bomb",name:"Big_Dave",amount:5},{src:"twitch",type:"follow",name:"NewFace_99"},{src:"youtube",type:"member",name:"DougieDrops"},{src:"twitch",type:"cheer",name:"pixelpete",amount:500,msg:"nice shot"},{src:"kick",type:"kicks",name:"Loco_Lou",amount:100},{src:"twitch",type:"redeem",name:"Morag",title:"Hydrate!",amount:500,msg:""},{src:"kick",type:"redeem",name:"LateShift",title:"Pick my loadout",amount:2000,msg:"snipers only"},{src:"twitch",type:"timeout",name:"moddy_mcmod",target:"SpamBot99",dur:600,msg:"Reason: links in chat"}];
   function demo(){var i=0,j=0;
     function badges(n){return n==="moddy_mcmod"?[{n:"moderator"}]:n==="Kezza_Plays"?[{n:"og"},{n:"subscriber"}]:n==="Morag"?[{n:"vip"}]:n==="RetroRach"?[{n:"member"}]:[]}
     function next(){
