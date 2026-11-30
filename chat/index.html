@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Combined Chat: Twitch and Kick chat in one OBS overlay</title>
-<meta name="description" content="A free OBS chat overlay by itsCRA1G that shows your Twitch and Kick chat together, with emotes, badges and platform icons, through Streamer.bot.">
-<meta property="og:title" content="Combined Chat: Twitch and Kick chat in one overlay">
-<meta property="og:description" content="Show Twitch and Kick chat together on stream. Free, by itsCRA1G.">
+<title>Combined Chat: Twitch, Kick and YouTube chat in one OBS overlay</title>
+<meta name="description" content="A free OBS chat overlay by itsCRA1G that shows your Twitch, Kick and YouTube chat together, with emotes, badges, subs and raids, plus a chat dock for OBS, through Streamer.bot.">
+<meta property="og:title" content="Combined Chat: Twitch, Kick and YouTube chat in one overlay">
+<meta property="og:description" content="Show Twitch, Kick and YouTube chat together on stream, with a chat dock for OBS. Free, by itsCRA1G.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itsCRA1G">
 <meta property="og:url" content="https://itscra1g.github.io/chat/">
@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.png">
-<script>if(/(^#|&)ov=1(&|$)/.test(location.hash))document.documentElement.className="ov";</script>
+<script>if(/(^#|&)ov=1(&|$)/.test(location.hash))document.documentElement.className="ov"+(/(^#|&)dock=1(&|$)/.test(location.hash)?" dock":"");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -136,6 +136,46 @@ html.ov.dir-top #ovr{-webkit-mask-image:none;mask-image:none}
 .ov-clean .m .head{display:inline}
 .ov-clean .m .head .who:after{content:":";margin-right:.35em;color:#D7DDE6}
 .ov-clean .m .pf{box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.m .pf.yt{background:#FF0033}.m .pf.yt svg{fill:#fff}
+/* event lines */
+.m.ev .head{display:block}
+.m.ev .evi{display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-right:.35em;vertical-align:-.25em;color:rgb(var(--gr))}
+.m.ev .evi svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.m.ev .evl{color:#F2F5F9}.m.ev .evl b{font-weight:800}
+.m.ev .evm{display:block;margin-top:.2em}
+.ov-cards .m.ev{background:linear-gradient(135deg,rgba(var(--gr),calc(var(--o)*.32)),rgba(8,9,12,var(--o)) 70%);border-color:rgba(var(--gr),.55);box-shadow:0 0 22px -6px rgba(var(--gr),.8)}
+.ov-classic .m.ev{border-left:3px solid rgb(var(--gr))}
+/* chat dock */
+html.ov.dock,html.ov.dock body{background:#0B0C0F!important;color:#E8ECF2}
+html.ov.dock #ovr{top:44px;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;-webkit-mask-image:none;mask-image:none;padding:6px 6px 16px;gap:1px;scrollbar-width:thin;scrollbar-color:#2A303B transparent}
+html.ov.dock #ovr>:first-child{margin-top:auto}
+.dock .m{font-size:1em;padding:.3em .5em;border-radius:6px;animation:none}
+.dock .m:hover{background:#151922}
+.dock .m .head{display:inline}
+.dock .m .head .who:after{content:":";margin-right:.35em;color:#8A94A6;font-weight:600}
+.dock .m.ev .head .who:after{content:none}
+.dock .m .av,.dock .m .avi{width:1.35em;height:1.35em;margin-right:5px}
+.dock .m .em{height:1.4em;vertical-align:-.4em}
+.dock .m .ts{font:500 .78em var(--mono);color:#5C6577;margin-right:.5em}
+.dock .m.ev{background:rgba(var(--gr),.12);border-left:3px solid rgb(var(--gr));margin:3px 0;padding:.45em .6em}
+.dock .m.ev .head{display:inline}
+.dock .m.sys{color:#8A94A6;font-style:italic;font-size:.9em}
+.dock .m.dim{opacity:.45}
+.dock .m.del .tx{text-decoration:line-through;opacity:.45}
+.dock .m.del .tx:after{content:" (deleted)";font-size:.8em;font-style:italic;text-decoration:none;display:inline-block;margin-left:.3em}
+html.dock.f-twitch #ovr>.m:not([data-p=twitch]),html.dock.f-kick #ovr>.m:not([data-p=kick]),html.dock.f-youtube #ovr>.m:not([data-p=youtube]){display:none}
+.dbar{position:fixed;top:0;left:0;right:0;height:44px;display:flex;align-items:center;gap:8px;padding:0 8px;background:#111318;border-bottom:1px solid #1C2028;font:600 12px var(--text);z-index:2}
+.dbar .st{display:flex;align-items:center;gap:6px;color:#8A94A6;min-width:0;flex:0 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dbar .st i{width:8px;height:8px;border-radius:50%;background:#FFB020;flex:0 0 auto}.dbar .st.ok i{background:#3DDC97}
+.dbar .st span{overflow:hidden;text-overflow:ellipsis}
+.dbar .flt{display:flex;gap:3px;margin-left:auto}
+.dbar button{font:600 12px var(--text);color:#C3CAD5;background:transparent;border:1px solid #2A303B;border-radius:7px;padding:4px 7px;cursor:pointer}
+.dbar button[aria-pressed=true]{color:#fff;border-color:#4DA3FF;background:rgba(77,163,255,.16)}
+.dbar .sz{display:flex;gap:3px}
+@media (max-width:420px){.dbar .st span{display:none}}
+.newb{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);font:700 12px var(--text);color:#000;background:#4DA3FF;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5);z-index:3}
+.stage.dockst{aspect-ratio:auto;height:560px;max-width:380px;background:#0B0C0F}
+.evrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 14px}
 </style>
 <script>/* keep the Streamer.bot link alive: if it stops answering, drop it so the overlay reconnects.
    Also checks Streamer.bot confirms each event subscription; if it doesn't (e.g. it was still starting up), ask again, then reconnect. */
@@ -159,16 +199,16 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
 <div class="site">
 <header class="bar"><div class="wrap">
   <a class="brand" href="../"><img src="img/logo.png" alt="">Combined Chat</a>
-  <nav><a href="#setup">Set up</a><a href="#style">Style</a><a href="#obs">OBS</a><a href="#help">Help</a></nav>
+  <nav><a href="#setup">Set up</a><a href="#style">Style</a><a href="#obs">OBS</a><a href="#dock">Dock</a><a href="#help">Help</a></nav>
   <a class="kofi" href="https://ko-fi.com/itscra1g">Support on Ko-fi</a>
 </div></header>
 
 <div class="wrap"><div class="hero">
   <div>
     <div class="eyebrow">Free OBS overlay · by itsCRA1G</div>
-    <h1>Twitch and Kick chat, together on stream.</h1>
-    <p class="lead">Streaming to both? Show one chat on screen with everyone in it: Twitch and Kick messages side by side, with profile pictures, emotes, badges, name colours and a little platform icon so viewers know where each one came from.</p>
-    <div class="chips"><span class="chip">Twitch + Kick</span><span class="chip">Profile pictures</span><span class="chip">Emotes and badges</span><span class="chip">3 styles</span><span class="chip">Deleted messages vanish</span><span class="chip">No Streamer.bot action needed</span></div>
+    <h1>Twitch, Kick and YouTube chat, together on stream.</h1>
+    <p class="lead">Streaming to more than one platform? Show one chat on screen with everyone in it: Twitch, Kick and YouTube messages side by side, with profile pictures, emotes, badges and a little platform icon so viewers know where each one came from. Subs, raids and Super Chats can drop into the chat too, and there's a chat dock for OBS so you can read it all while you play.</p>
+    <div class="chips"><span class="chip">Twitch + Kick + YouTube</span><span class="chip">Subs and raids in chat</span><span class="chip">Chat dock for OBS</span><span class="chip">Emotes and badges</span><span class="chip">3 styles</span><span class="chip">Deleted messages vanish</span><span class="chip">No Streamer.bot action needed</span></div>
   <p class="sbnew" style="margin:16px 0 0;font-size:14.5px;color:var(--mute,#8A94A6)">New to Streamer.bot? <a href="../streamerbot/">Set it up first with the Streamer.bot Starter guide</a> (about 20 minutes).</p>
   </div>
   <div class="stage"><iframe id="heroFrame" title="Chat preview" tabindex="-1"></iframe></div>
@@ -177,12 +217,13 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
 <main class="wrap">
   <section id="setup">
     <div class="sec-head"><span class="num">1</span><h2>Turn on Streamer.bot's WebSocket server</h2></div>
-    <p>The chat comes straight from <a href="https://streamer.bot" target="_blank" rel="noopener">Streamer.bot</a> (1.0 or later), connected to Twitch, Kick or both. There's no action or code to add.</p>
+    <p>The chat comes straight from <a href="https://streamer.bot" target="_blank" rel="noopener">Streamer.bot</a> (1.0 or later), connected to any mix of Twitch, Kick and YouTube. There's no action or code to add.</p>
     <ol class="steps">
       <li>In Streamer.bot, open <strong>Servers/Clients → WebSocket Server</strong>.</li>
       <li>Tick <strong>Auto Start</strong> and press <strong>Start Server</strong>. Leave it on <code>127.0.0.1</code> port <code>8080</code> unless you've changed it.</li>
     </ol>
     <p>That's it. Already set up for Sub Goal or Credits? Then you're done.</p>
+    <p><strong>Streaming to YouTube too?</strong> Connect YouTube in Streamer.bot's <strong>Platforms</strong> tab. YouTube chat comes through once you're live and Streamer.bot has picked up your broadcast, which can take a minute.</p>
   </section>
 
   <section id="style">
@@ -199,12 +240,21 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
         <div><div class="lbl">Messages disappear after <b id="ttlV">never</b></div><input type="range" id="ttl" min="0" max="120" step="5" value="0" aria-label="Seconds before messages fade"></div>
         <div class="tog">
           <label><input type="checkbox" id="optAv" checked>Profile pictures</label>
-          <label><input type="checkbox" id="optPf" checked>Twitch / Kick icon on each message</label>
+          <label><input type="checkbox" id="optPf" checked>Twitch / Kick / YouTube icon on each message</label>
           <label><input type="checkbox" id="optBd" checked>Chat badges (mod, VIP, sub and the rest)</label>
           <label><input type="checkbox" id="optCol" checked>Viewers' own name colours</label>
           <label><input type="checkbox" id="optCmd" checked>Hide !commands</label>
           <label><input type="checkbox" id="optBot" checked>Hide bot messages</label>
         </div>
+        <div><div class="lbl">Events in chat</div>
+          <div class="tog evrow" id="evTog">
+            <label><input type="checkbox" data-ev="follow">Follows</label>
+            <label><input type="checkbox" data-ev="sub">Subs and members</label>
+            <label><input type="checkbox" data-ev="gift">Gifted subs</label>
+            <label><input type="checkbox" data-ev="tip">Bits, Kicks, Super Chats</label>
+            <label><input type="checkbox" data-ev="raid">Raids</label>
+          </div>
+          <div class="hint">Drops a highlighted line into the chat when it happens, with the message people send with a resub, cheer or Super Chat. Handy on scenes where your alert box isn't on screen. YouTube subscribers count as follows.</div></div>
         <div><div class="lbl">Also hide these names</div><input class="tin" id="hide" placeholder="e.g. mybot, anotherbot" spellcheck="false"><div class="hint">With <em>Hide bot messages</em> on, these are already hidden: messages Streamer.bot sends itself, names ending in "bot" (like your_bot), and common bots like Nightbot and StreamElements.</div></div>
         <details><summary>Streamer.bot connection (only if you changed it)</summary>
           <div class="two"><input class="tin" id="host" value="127.0.0.1" aria-label="Address"><input class="tin" id="port" value="8080" aria-label="Port"></div>
@@ -227,7 +277,25 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
       <li>Paste the link into <strong>URL</strong>. A good size is <strong>450 × 800</strong>; make it wider or taller to fit your layout. Text size stays the same, so a bigger source just shows more messages.</li>
       <li>Press OK and say something in chat. Messages appear at the bottom and move up.</li>
     </ol>
-    <p>Changed the style? Copy the new link and paste it over the old one.</p>
+    <p>Changed the style or the events? Copy the new link and paste it over the old one.</p>
+  </section>
+
+  <section id="dock">
+    <div class="sec-head"><span class="num">4</span><h2>Chat dock for OBS</h2></div>
+    <div class="grid2">
+      <div>
+        <p>Read chat while you play, without a browser window open. Add the same chat as a dock inside OBS, just for you. It shows every platform and every event, with the time on each message.</p>
+        <div class="copy"><input id="dockUrl" readonly aria-label="Dock link"><button class="btn" data-copy="dockUrl">Copy</button></div>
+        <ol class="steps">
+          <li>In OBS, open the <strong>Docks</strong> menu and pick <strong>Custom Browser Docks</strong>.</li>
+          <li>Type a name, like <code>Chat</code>, and paste the link into <strong>URL</strong>.</li>
+          <li>Press <strong>Apply</strong>, then drag the dock wherever you want it.</li>
+        </ol>
+        <p><strong>In the dock:</strong> filter by platform at the top, and make the text bigger or smaller with A− and A+. Scroll up to read back and it stops moving until you jump back down. Deleted messages are crossed out instead of vanishing, and !commands and bot messages show faded, so you still see everything.</p>
+        <p class="hint">The dock uses your connection settings and hidden names from step 2. Your style doesn't change it.</p>
+      </div>
+      <div><div class="stage dockst"><iframe id="dockFrame" title="Chat dock preview" tabindex="-1"></iframe></div><p class="hint">The preview uses made-up messages.</p></div>
+    </div>
   </section>
 
   <section id="help">
@@ -235,14 +303,17 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
     <div class="tw"><table>
       <tr><th>What you see</th><th>What to do</th></tr>
       <tr><td>Nothing shows</td><td>Check Streamer.bot is running, its WebSocket server is started, and it's connected to Twitch or Kick. If you changed the address, port or set a password, enter them in step 2 and copy the link again.</td></tr>
-      <tr><td>Only one platform shows</td><td>Check Streamer.bot is connected to both Twitch and Kick (Platforms tab).</td></tr>
+      <tr><td>Only one platform shows</td><td>Check Streamer.bot is connected to each platform (Platforms tab).</td></tr>
+      <tr><td>YouTube chat doesn't show</td><td>Connect YouTube in Streamer.bot (Platforms → YouTube). Streamer.bot only reads YouTube chat while you're live, and can take a minute to spot a new broadcast.</td></tr>
+      <tr><td>Subs or raids don't show</td><td>Tick them under <em>Events in chat</em> and copy the link again. The dock always shows them.</td></tr>
+      <tr><td>The dock is blank or says it can't reach Streamer.bot</td><td>Check Streamer.bot's WebSocket server is started, and that the dock link has the right address, port and password. Copy it again from this page if you changed any of them.</td></tr>
       <tr><td>A bot's messages show</td><td>Add its name to <em>Also hide these names</em> and copy the link again.</td></tr>
       <tr><td>Deleted messages stay up</td><td>The overlay removes messages that mods delete, time out or ban, if Streamer.bot passes those on. If yours doesn't, set messages to disappear after a while.</td></tr>
     </table></div>
   </section>
 </main>
 
-<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Not affiliated with Streamer.bot, Twitch or Kick.</div></footer>
+<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Not affiliated with Streamer.bot, Twitch, Kick or YouTube.</div></footer>
 </div>
 
 <script>
@@ -251,25 +322,34 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
 var GLOWS=[["platform","Platform colours"],["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
 var BOTS=["streamelements","streamlabs","nightbot","moobot","fossabot","wizebot","soundalerts","sery_bot","botrixoficial","kicbot","streamerbot","commanderroot"];
 var BASE=location.origin+location.pathname;
+var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
+var PL;
 function hx2rgb(h){return parseInt(h.slice(0,2),16)+","+parseInt(h.slice(2,4),16)+","+parseInt(h.slice(4,6),16)}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-if(document.documentElement.className==="ov"){overlay();return}
+PL={twitch:{c:"tw",col:"9146FF",svg:TW_SVG,n:"Twitch"},kick:{c:"kk",col:"53FC18",svg:KK_SVG,n:"Kick"},youtube:{c:"yt",col:"FF0033",svg:YT_SVG,n:"YouTube"}};
+if(/^ov/.test(document.documentElement.className)){overlay();return}
 setup();
 
 function overlay(){
-  var box=document.getElementById("ovr"),cfg,ws=null,live=false,ids={};
+  var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15;
+  var EVCAT={follow:"follow",ytsub:"follow",sub:"sub",resub:"sub",member:"sub",milestone:"sub",gift:"gift",bomb:"gift",ytgift:"gift",cheer:"tip",kicks:"tip",superchat:"tip",sticker:"tip",raid:"raid"};
   function read(){
     var p=new URLSearchParams(location.hash.slice(1));
     var g=p.get("g")||"platform";if(g!=="platform"&&!/^[0-9a-fA-F]{6}$/.test(g))g="platform";
     var o=parseInt(p.get("o"),10);if(isNaN(o))o=85;
+    var dock=p.get("dock")==="1";
     cfg={dir:["down","top"].indexOf(p.get("dir"))>=0?p.get("dir"):"up",ly:["cards","classic","clean"].indexOf(p.get("ly"))>=0?p.get("ly"):"cards",g:g,o:Math.max(0,Math.min(100,o))/100,
       fs:Math.max(12,Math.min(48,parseInt(p.get("fs"),10)||22)),ttl:Math.max(0,parseInt(p.get("ttl"),10)||0),
       pf:p.get("pf")!=="0",av:p.get("av")!=="0",bd:p.get("bd")!=="0",col:p.get("col")!=="0",cmd:p.get("cmd")!=="0",bot:p.get("bot")!=="0",
+      ev:(p.get("ev")||"").split(",").filter(function(x){return ["follow","sub","gift","tip","raid"].indexOf(x)>=0}),
       hide:(p.get("hide")||"").toLowerCase().split(",").map(function(x){return x.trim().replace(/^@/,"")}).filter(Boolean),
-      h:p.get("h")||"127.0.0.1",port:p.get("p")||"8080",pw:p.get("pw")||"",demo:p.get("demo")==="1",max:60};
-    document.documentElement.className="ov ov-"+cfg.ly+" dir-"+cfg.dir;box.style.setProperty("--fs",cfg.fs+"px");
+      h:p.get("h")||"127.0.0.1",port:p.get("p")||"8080",pw:p.get("pw")||"",demo:p.get("demo")==="1",max:60,dock:dock};
+    if(dock){cfg.ev=["follow","sub","gift","tip","raid"];cfg.ttl=0;cfg.max=300;cfg.dir="up";cfg.ly="dock";cfg.o=1;cfg.pf=cfg.av=cfg.bd=cfg.col=true;
+      try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs}catch(e){}
+      cfg.fs=dockFs}
+    document.documentElement.className="ov ov-"+cfg.ly+" dir-"+cfg.dir+(dock?" dock f-"+dockF:"");box.style.setProperty("--fs",cfg.fs+"px");
   }
   function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
   function safeUrl(u){return typeof u==="string"&&/^https:\/\//.test(u)?u:""}
@@ -282,10 +362,10 @@ function overlay(){
   }
   function body(d,text){
     var span=el("span","tx");
-    var parts=Array.isArray(d.parts)?d.parts:null;
+    var parts=Array.isArray(d.parts)?d.parts.filter(function(pt){return pt&&typeof pt==="object"}):null;
     if(parts&&parts.length){
       parts.forEach(function(pt){
-        if(!pt)return;var ty=String(pt.type||pt.Type||"").toLowerCase(),url=safeUrl(pt.imageUrl||pt.ImageUrl||(pt.emote&&pt.emote.imageUrl)),tx=pt.text!=null?pt.text:(pt.Text!=null?pt.Text:"");
+        var ty=String(pt.type||pt.Type||"").toLowerCase(),url=safeUrl(pt.imageUrl||pt.ImageUrl||(pt.emote&&pt.emote.imageUrl)),tx=pt.text!=null?pt.text:(pt.Text!=null?pt.Text:"");
         if(url&&ty!=="text")span.appendChild(emoteImg(url,tx));else addText(span,String(tx));
       });
       return span;
@@ -299,20 +379,22 @@ function overlay(){
     }
     addText(span,text);return span;
   }
+  function loginOf(src,u,fallback){u=u||{};return String(src==="youtube"?(u.id||u.login||u.name||fallback||""):(u.login||u.username||u.slug||fallback||"")).toLowerCase()}
   function norm(src,d){
     var m=d.message&&typeof d.message==="object"?d.message:null,u=d.user||d.sender||{};
     var name=u.name||u.displayName||u.display_name||u.username||(m&&(m.displayName||m.username))||d.displayName||d.userName||d.user_name||"";
-    var login=String(u.login||u.username||u.slug||(m&&m.username)||d.userLogin||name).toLowerCase();
+    var login=loginOf(src,u,(m&&m.username)||d.userLogin||name);
     var text=typeof d.text==="string"?d.text:m&&typeof m.message==="string"?m.message:typeof d.message==="string"?d.message:typeof d.content==="string"?d.content:"";
     var color=u.color||(u.identity&&u.identity.color)||(m&&m.color)||d.color||"";
     var badges=(u.badges||(m&&m.badges)||(u.identity&&u.identity.badges)||[]).map(function(b){return {u:safeUrl(b.imageUrl||b.ImageUrl||b.image_url),n:String(b.name||b.type||b.text||"").toLowerCase()}}).filter(function(b){return b.u||b.n});
-    var id=d.messageId||d.msgId||d.id||(m&&(m.msgId||m.id))||"";
+    if(src==="youtube"){badges=[];if(u.isOwner)badges.push({n:"broadcaster"});if(u.isModerator)badges.push({n:"moderator"});if(u.isSponsor)badges.push({n:"member"});if(u.isVerified)badges.push({n:"verified"})}
+    var id=d.messageId||d.msgId||d.eventId||d.id||(m&&(m.msgId||m.id))||"";
     var avatar=safeUrl(u.profilePicture||u.profileImageUrl||u.profile_pic||u.avatar||"");
     var internal=!!(d.isInternal||d.internal||(d.meta&&(d.meta.internal||d.meta.isInternal))||(m&&m.internal));
     var mm=Object.assign({},d);if(m&&!d.emotes)mm.emotes=m.emotes;
     return {src:src,name:name,login:login,text:text,color:color,badges:badges,id:id,d:mm,avatar:avatar,internal:internal};
   }
-  var CHIPS={broadcaster:["HOST","#FF4D4D"],moderator:["MOD","#3DDC97"],vip:["VIP","#FF6FB5"],subscriber:["SUB","#B57BFF"],og:["OG","#FFB020"],founder:["FOUNDER","#FFB020"],verified:["✓","#4DA3FF"],staff:["STAFF","#E8ECF2"]};
+  var CHIPS={broadcaster:["HOST","#FF4D4D"],moderator:["MOD","#3DDC97"],vip:["VIP","#FF6FB5"],subscriber:["SUB","#B57BFF"],member:["MEMBER","#2BA640"],og:["OG","#FFB020"],founder:["FOUNDER","#FFB020"],verified:["✓","#4DA3FF"],staff:["STAFF","#E8ECF2"]};
   var AV={};try{AV=JSON.parse(localStorage.getItem("cc_av")||"{}")}catch(e){}
   function saveAv(){try{var k=Object.keys(AV);if(k.length>400)k.slice(0,k.length-400).forEach(function(x){delete AV[x]});localStorage.setItem("cc_av",JSON.stringify(AV))}catch(e){}}
   function initial(x,pc){var s=el("span","avi");s.textContent=(x.name||"?").charAt(0).toUpperCase();
@@ -331,16 +413,29 @@ function overlay(){
     }
     return fall;
   }
+  function pfEl(src){var c=PL[src]||PL.twitch,pf=el("span","pf "+c.c);pf.innerHTML=c.svg;return pf}
+  function glowFor(m,src){var pc=(PL[src]||PL.twitch).col,g=cfg.g==="platform"?pc:cfg.g;m.style.setProperty("--g","#"+g);m.style.setProperty("--gr",hx2rgb(g));m.style.setProperty("--o",cfg.o);return pc}
+  function stamp(m){if(!cfg.dock)return;var d=new Date(),t=el("span","ts");t.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);m.insertBefore(t,m.firstChild)}
+  function atBottom(){return box.scrollTop+box.clientHeight>=box.scrollHeight-40}
+  function place(m){
+    var stick=cfg.dock&&atBottom();
+    if(cfg.dir==="down"){box.insertBefore(m,box.firstChild);while(box.children.length>cfg.max)box.removeChild(box.lastChild)}
+    else{box.appendChild(m);while(box.children.length>cfg.max)box.removeChild(box.firstChild);
+      if(cfg.dir==="top")while(box.children.length>1&&box.scrollHeight>box.clientHeight+1)box.removeChild(box.firstChild)}
+    if(cfg.dock){if(stick)box.scrollTop=box.scrollHeight;else if(newBtn&&(dockF==="all"||m.dataset.p===dockF))newBtn.hidden=false}
+    if(cfg.ttl)setTimeout(function(){bye(m)},cfg.ttl*1000);
+  }
   function add(x){
     if(!x.name||!x.text&&!(x.d.parts&&x.d.parts.length))return;
-    if(cfg.cmd&&/^\s*!/.test(x.text))return;
-    if(cfg.bot&&(BOTS.indexOf(x.login)>=0||/bot$/.test(x.login)||x.internal))return;
-    if(cfg.hide.indexOf(x.login)>=0||cfg.hide.indexOf(x.name.toLowerCase())>=0)return;
-    var plat=x.src==="kick"?"kk":"tw",pc=x.src==="kick"?"53FC18":"9146FF",g=cfg.g==="platform"?pc:cfg.g;
-    var m=el("div","m");m.style.setProperty("--g","#"+g);m.style.setProperty("--gr",hx2rgb(g));m.style.setProperty("--o",cfg.o);
-    m.dataset.login=x.src+"|"+x.login;if(x.id)m.dataset.id=x.id;
+    var dim=false;
+    if(cfg.cmd&&/^\s*!/.test(x.text))dim=true;
+    if(cfg.bot&&(BOTS.indexOf(x.login)>=0||/bot$/.test(x.login)||x.internal))dim=true;
+    if(cfg.hide.indexOf(x.login)>=0||cfg.hide.indexOf(x.name.toLowerCase())>=0)dim=true;
+    if(dim&&!cfg.dock)return;
+    var m=el("div","m"+(dim?" dim":"")),pc=glowFor(m,x.src);
+    m.dataset.login=x.src+"|"+x.login;m.dataset.p=x.src;if(x.id)m.dataset.id=x.id;
     var head=el("span","head");
-    if(cfg.pf){var pf=el("span","pf "+plat);pf.innerHTML=plat==="kk"?KK_SVG:TW_SVG;head.appendChild(pf)}
+    if(cfg.pf)head.appendChild(pfEl(x.src));
     if(cfg.av)head.appendChild(avatarEl(x,pc));
     if(cfg.bd)x.badges.forEach(function(b){
       if(b.u){var i=el("img","bd");i.src=b.u;i.alt=b.n;head.appendChild(i);return}
@@ -349,30 +444,162 @@ function overlay(){
     var who=el("span","who");who.textContent=x.name;
     who.style.color=cfg.col&&/^#?[0-9a-fA-F]{6}$/.test(x.color)?(x.color[0]==="#"?x.color:"#"+x.color):"#"+(cfg.ly==="cards"?"F2F5F9":pc);
     head.appendChild(who);m.appendChild(head);
-    m.appendChild(body(x.d,x.text));
-    if(cfg.dir==="down"){box.insertBefore(m,box.firstChild);while(box.children.length>cfg.max)box.removeChild(box.lastChild)}
-    else{box.appendChild(m);while(box.children.length>cfg.max)box.removeChild(box.firstChild);
-      if(cfg.dir==="top")while(box.children.length>1&&box.scrollHeight>box.clientHeight+1)box.removeChild(box.firstChild)}
-    if(cfg.ttl)setTimeout(function(){bye(m)},cfg.ttl*1000);
+    m.appendChild(body(x.d,x.text));stamp(m);
+    place(m);
   }
+  // ---------- events (subs, raids and so on) ----------
+  function nm(o){if(!o||typeof o!=="object")return "";return String(o.name||o.displayName||o.display_name||o.userName||o.login||o.username||o.slug||"")}
+  function who(d){return nm(d.user)||d.user_name||d.userName||d.displayName||d.display_name||d.username||nm(d.targetUser)||nm(d.follower)||""}
+  function num(){for(var i=0;i<arguments.length;i++){var v=parseInt(arguments[i],10);if(!isNaN(v)&&v>0)return v}return 0}
+  function txt(d){var m=d.message&&typeof d.message==="object"?d.message:null;var t=typeof d.text==="string"?d.text:typeof d.message==="string"?d.message:m&&typeof m.message==="string"?m.message:"";return t.slice(0,300)}
+  function anon(d){return !!(d.isAnonymous||d.anonymous||d.gifterIsAnonymous)}
+  function tier(d){if(d.isPrime||d.is_prime)return "Prime";var s=String(d.subTier||d.sub_tier||d.tier||"");return /3/.test(s)?"Tier 3":/2/.test(s)?"Tier 2":""}
+  function stripCheer(t,d){
+    var names=(d.cheerEmotes||[]).map(function(c){return String(c.Name||c.name||"").replace(/[^A-Za-z]/g,"")}).filter(Boolean);
+    var re=names.length?new RegExp("(^|\\s)("+names.join("|")+")\\d+(?=\\s|$)","gi"):/(^|\s)cheer\d+(?=\s|$)/gi;
+    return t.replace(re,"$1").replace(/\s{2,}/g," ").trim();
+  }
+  function onceOnly(d){var id=d.messageId||d.eventId||d.id||"";if(!id)return true;id=String(id);if(seen[id])return false;seen[id]=Date.now();
+    var ks=Object.keys(seen);if(ks.length>300)ks.slice(0,100).forEach(function(k){delete seen[k]});return true}
+  function money(d){if(typeof d.amount==="string"&&d.amount)return d.amount;var v=parseFloat(d.decimalAmount);if(!isNaN(v)&&v>0)return (d.currencyCode?d.currencyCode+" ":"")+v.toFixed(2);var mi=parseInt(d.microAmount,10);if(mi>0)return (d.currencyCode?d.currencyCode+" ":"")+(mi/1e6).toFixed(2);return ""}
+  function twitchEv(type,d){
+    switch(type){
+      case "Follow":return {type:"follow",name:who(d)};
+      case "Sub":return {type:"sub",name:who(d),tier:tier(d),msg:txt(d)};
+      case "ReSub":return {type:"resub",name:who(d),months:num(d.cumulativeMonths,d.cumulative,d.durationMonths,d.monthsSubscribed),tier:tier(d),msg:txt(d)};
+      case "GiftSub":
+        if(d.fromCommunitySubGift||d.from_community_sub_gift)return null; // part of a gift bomb, shown once by GiftBomb
+        return {type:"gift",name:anon(d)?"Anonymous":who(d),to:nm(d.recipient)||d.recipientDisplayName||d.recipientUser||""};
+      case "GiftBomb":return {type:"bomb",name:anon(d)?"Anonymous":who(d),amount:num(d.total,d.gifts,d.count,(d.recipients||[]).length)};
+      case "Cheer":return {type:"cheer",name:anon(d)?"Anonymous":who(d),amount:num(d.bits,d.message&&d.message.bits),msg:stripCheer(txt(d),d)};
+      case "Raid":return {type:"raid",name:nm(d.raider)||d.from_broadcaster_user_name||d.fromBroadcasterUserName||who(d),amount:num(d.viewers,d.viewerCount)};
+    }
+    return null;
+  }
+  function kickEv(type,d){
+    switch(type){
+      case "Follow":return {type:"follow",name:who(d)};
+      case "Subscription":return {type:"sub",name:who(d)};
+      case "Resubscription":return {type:"resub",name:who(d),months:num(d.duration,d.months,d.cumulativeMonths),msg:txt(d)};
+      case "GiftSubscription":{
+        var g=anon(d)?"Anonymous":who(d),key=g.toLowerCase(),r=d.recipient||(d.recipients&&d.recipients[0]);
+        var mu=kickMute[key];if(mu&&mu.left>0&&mu.until>Date.now()){mu.left--;return null}  // already shown as part of a mass gift
+        var a={src:"kick",type:"gift",name:g,to:nm(r)};
+        // hold it a moment, in case it turns out to be part of a mass gift
+        var h=kickHold[key]||(kickHold[key]={list:[],t:0});h.list.push(a);clearTimeout(h.t);
+        h.t=setTimeout(function(){delete kickHold[key];if(h.list.length===1)evLine(h.list[0]);else evLine({src:"kick",type:"bomb",name:g,amount:h.list.length})},1500);
+        return "held";
+      }
+      case "MassGiftSubscription":{
+        var gg=anon(d)?"Anonymous":who(d),k2=gg.toLowerCase(),n=num((d.recipients||[]).length,d.quantity,d.total,d.count,d.amount);
+        if(kickHold[k2]){clearTimeout(kickHold[k2].t);n=Math.max(n,kickHold[k2].list.length);delete kickHold[k2]}
+        kickMute[k2]={until:Date.now()+20000,left:n};
+        return {type:"bomb",name:gg,amount:n};
+      }
+      case "KicksGifted":{
+        var gift=d.gift&&typeof d.gift==="object"?d.gift:{};
+        return {type:"kicks",name:anon(d)?"Anonymous":(who(d)||nm(d.sender)),amount:num(d.amount,d.kicks,d.quantity,d.total,gift.amount,gift.kicks,gift.value),msg:txt(d)};
+      }
+    }
+    return null;
+  }
+  function ytEv(type,d){
+    switch(type){
+      case "NewSubscriber":return {type:"ytsub",name:who(d)};
+      case "NewSponsor":return {type:"member",name:who(d),level:d.levelName||""};
+      case "MemberMileStone":return {type:"milestone",name:who(d),months:num(d.months,d.memberMonth,d.memberMonths,d.duration),msg:txt(d)};
+      case "MembershipGift":return {type:"ytgift",name:who(d),amount:num(d.count,d.total)||1};
+      case "SuperChat":return {type:"superchat",name:who(d),money:money(d),msg:txt(d)};
+      case "SuperSticker":return {type:"sticker",name:who(d),money:money(d)};
+    }
+    return null;
+  }
+  function plural(n,w){return n+" "+w+(n===1?"":"s")}
+  function wording(a){
+    var n=a.amount||0;
+    switch(a.type){
+      case "follow":return "followed";
+      case "ytsub":return "subscribed";
+      case "sub":return "subscribed"+(a.tier==="Prime"?" with Prime":a.tier?" at "+a.tier:"");
+      case "resub":return a.months>1?"resubscribed for "+plural(a.months,"month"):"resubscribed";
+      case "member":return "became a member"+(a.level?" ("+a.level+")":"");
+      case "milestone":return a.months?"has been a member for "+plural(a.months,"month"):"hit a membership milestone";
+      case "gift":return a.to?"gifted a sub to "+a.to:"gifted a sub";
+      case "bomb":return "gifted "+plural(n||1,"sub");
+      case "ytgift":return "gifted "+plural(n||1,"membership");
+      case "cheer":return "cheered "+plural(n,"bit");
+      case "kicks":return "sent "+n+" Kicks";
+      case "superchat":return "sent a "+(a.money?a.money+" ":"")+"Super Chat";
+      case "sticker":return "sent a "+(a.money?a.money+" ":"")+"Super Sticker";
+      case "raid":return n?"is raiding with "+plural(n,"viewer"):"is raiding";
+    }
+    return "";
+  }
+  var EVI={follow:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    sub:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+    gift:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11"/><path d="M12 9c-1.5-3.5-5.5-4.5-5.5-2S10 9 12 9zm0 0c1.5-3.5 5.5-4.5 5.5-2S14 9 12 9z"/>',
+    tip:'<path d="M12 2.5l7 7.5-7 11.5L5 10z"/><path d="M5 10h14"/>',
+    raid:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.2 4.5 2.4 4.5 5.3"/>'};
+  function evLine(a){
+    var cat=EVCAT[a.type];if(!cat||cfg.ev.indexOf(cat)<0||!a.name)return;
+    var m=el("div","m ev ev-"+cat);glowFor(m,a.src);m.dataset.p=a.src;
+    var head=el("span","head");
+    if(cfg.pf||cfg.dock)head.appendChild(pfEl(a.src));
+    var ic=el("span","evi");ic.innerHTML='<svg viewBox="0 0 24 24">'+EVI[cat]+'</svg>';head.appendChild(ic);
+    var line=el("span","evl"),b=el("b");b.textContent=a.name;line.appendChild(b);line.appendChild(document.createTextNode(" "+wording(a)));
+    head.appendChild(line);m.appendChild(head);
+    if(a.msg){var t=el("span","tx evm");addText(t,a.msg);m.appendChild(t)}
+    stamp(m);place(m);
+  }
+  function handleEv(src,type,d){
+    if(!cfg.ev.length||!onceOnly(d))return;
+    var a=src==="kick"?kickEv(type,d):src==="youtube"?ytEv(type,d):twitchEv(type,d);
+    if(!a||a==="held")return;a.src=src;evLine(a);
+  }
+  // ---------- moderation ----------
   function bye(m){if(!m.parentNode)return;m.classList.add("bye");setTimeout(function(){if(m.parentNode)m.parentNode.removeChild(m)},650)}
-  function removeWhere(fn){[].slice.call(box.children).forEach(function(m){if(fn(m))bye(m)})}
+  function removeWhere(fn){[].slice.call(box.children).forEach(function(m){if(!m.classList.contains("ev")&&!m.classList.contains("sys")&&fn(m)){if(cfg.dock)m.classList.add("del");else bye(m)}})}
+  function sysLine(t){var m=el("div","m sys");m.textContent=t;stamp(m);place(m)}
   function moderation(src,type,d){
-    var t=type.toLowerCase(),plat=src==="kick"?"kick":"twitch";
-    if(t.indexOf("clear")>=0){removeWhere(function(){return true});return}
-    if(t.indexOf("delet")>=0){var id=d.messageId||d.targetMessageId||d.msgId||d.id||(d.message&&(d.message.id||d.message.msgId))||"";if(id)removeWhere(function(m){return m.dataset.id===String(id)});return}
+    var t=type.toLowerCase();
+    if(t.indexOf("clear")>=0){if(cfg.dock)sysLine((PL[src]||PL.twitch).n+" chat was cleared");else removeWhere(function(){return true});return}
+    if(t.indexOf("delet")>=0){var id=d.deletedMessageId||d.targetMessageId||d.messageId||d.msgId||d.id||(d.message&&typeof d.message==="object"&&(d.message.id||d.message.msgId))||"";if(id)removeWhere(function(m){return m.dataset.id===String(id)});return}
     if(t.indexOf("ban")>=0||t.indexOf("timeout")>=0||t.indexOf("timedout")>=0){
-      var u=d.user||d.targetUser||d.bannedUser||{};var login=String(u.login||u.username||u.slug||d.userLogin||d.user_login||d.userName||d.targetUserLogin||u.name||"").toLowerCase();
-      if(login)removeWhere(function(m){return m.dataset.login===plat+"|"+login});
+      var u=d.user||d.targetUser||d.bannedUser||{};var login=loginOf(src,u,d.userLogin||d.user_login||d.userName||d.targetUserLogin||u.name);
+      if(login)removeWhere(function(m){return m.dataset.login===src+"|"+login});
     }
   }
+  // ---------- dock controls ----------
+  function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({f:dockF,fs:dockFs}))}catch(e){}}
+  function dockUi(){
+    bar=el("div","dbar");
+    bar.innerHTML='<span class="st" title="Streamer.bot"><i></i><span>Connecting…</span></span><span class="flt"></span><span class="sz"><button type="button" data-z="-1" aria-label="Smaller text">A−</button><button type="button" data-z="1" aria-label="Bigger text">A+</button></span>';
+    var f=bar.querySelector(".flt");
+    [["all","All"],["twitch","Twitch"],["kick","Kick"],["youtube","YouTube"]].forEach(function(x){var b=el("button");b.type="button";b.dataset.f=x[0];b.textContent=x[1];f.appendChild(b)});
+    function paint(){f.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===dockF)});
+      document.documentElement.className=document.documentElement.className.replace(/ f-\w+/,"")+" f-"+dockF;box.style.setProperty("--fs",dockFs+"px")}
+    f.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;dockF=b.dataset.f;saveDock();paint();box.scrollTop=box.scrollHeight;newBtn.hidden=true});
+    bar.querySelector(".sz").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;dockFs=Math.max(11,Math.min(28,dockFs+(+b.dataset.z)));saveDock();paint();box.scrollTop=box.scrollHeight});
+    document.body.appendChild(bar);
+    newBtn=el("button","newb");newBtn.type="button";newBtn.textContent="↓ New messages";newBtn.hidden=true;document.body.appendChild(newBtn);
+    newBtn.addEventListener("click",function(){box.scrollTop=box.scrollHeight;newBtn.hidden=true});
+    box.addEventListener("scroll",function(){if(atBottom())newBtn.hidden=true});
+    paint();
+  }
+  function status(ok,t){if(!bar)return;bar.querySelector(".st").className="st"+(ok?" ok":"");bar.querySelector(".st span").textContent=t}
+  // ---------- Streamer.bot ----------
   async function sha(s){var d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return btoa(String.fromCharCode.apply(null,new Uint8Array(d)))}
   function send(o){try{ws.send(JSON.stringify(o))}catch(e){}}
+  var CHAT=[["Twitch","ChatMessage"],["Kick","ChatMessage"],["YouTube","Message"],
+    ["Twitch","ChatMessageDeleted"],["Twitch","ChatCleared"],["Twitch","UserTimedOut"],["Twitch","UserBanned"],["Kick","ChatMessageDeleted"],["Kick","UserTimedOut"],["Kick","UserBanned"],
+    ["YouTube","MessageDeleted"],["YouTube","UserBanned"],["YouTube","UserTimedout"]];
+  var EVS=[["Twitch","Follow"],["Twitch","Sub"],["Twitch","ReSub"],["Twitch","GiftSub"],["Twitch","GiftBomb"],["Twitch","Cheer"],["Twitch","Raid"],
+    ["Kick","Follow"],["Kick","Subscription"],["Kick","Resubscription"],["Kick","GiftSubscription"],["Kick","MassGiftSubscription"],["Kick","KicksGifted"],
+    ["YouTube","NewSubscriber"],["YouTube","NewSponsor"],["YouTube","MemberMileStone"],["YouTube","MembershipGift"],["YouTube","SuperChat"],["YouTube","SuperSticker"]];
   function subscribe(){
-    if(live)return;live=true;
+    if(live)return;live=true;status(true,"Connected");
     // one request per event, so an event a Streamer.bot version doesn't have can't block the others
-    [["Twitch","ChatMessage"],["Kick","ChatMessage"],["Twitch","ChatMessageDeleted"],["Twitch","ChatCleared"],["Twitch","UserTimedOut"],["Twitch","UserBanned"],["Kick","ChatMessageDeleted"],["Kick","UserTimedOut"],["Kick","UserBanned"]]
-      .forEach(function(e,i){var ev={};ev[e[0]]=[e[1]];send({request:"Subscribe",id:"cc-"+i,events:ev})});
+    CHAT.concat(cfg.ev.length?EVS:[]).forEach(function(e,i){var ev={};ev[e[0]]=[e[1]];send({request:"Subscribe",id:"cc-"+i,events:ev})});
   }
   function connect(){
     live=false;
@@ -383,25 +610,38 @@ function overlay(){
       if(m.id==="cc-auth"){subscribe();return}
       if(!m.event||!m.data)return;
       var src=String(m.event.source||"").toLowerCase(),type=String(m.event.type||"");
-      if(src!=="twitch"&&src!=="kick")return;
-      if(type==="ChatMessage")add(norm(src,m.data));else moderation(src,type,m.data);
+      if(!PL[src])return;
+      if(type==="ChatMessage"||(src==="youtube"&&type==="Message"))add(norm(src,m.data));
+      else if(/delet|clear|ban|timeout|timedout/i.test(type))moderation(src,type,m.data);
+      else handleEv(src,type,m.data);
     };
-    ws.onclose=function(){clearTimeout(helloT);live=false;setTimeout(connect,3000)};
+    ws.onclose=function(){clearTimeout(helloT);live=false;status(false,"Can't reach Streamer.bot, retrying…");setTimeout(connect,3000)};
     ws.onerror=function(){try{ws.close()}catch(x){}};
   }
-  var DEMO=[["twitch","NightOwlTV","#FF7F50","that clutch was unreal"],["kick","Kezza_Plays","#53FC18","GG from Kick! [emote:37227:LULW]"],["twitch","Morag","#B57BFF","hi chat, just got here"],
-    ["kick","pixelpete","#FFB020","what loadout is this?"],["twitch","moddy_mcmod","#3DDC97","be nice in chat folks"],["kick","LateShift","#4DA3FF","one more game!!"],["twitch","ChattyCath","#FF6FB5","that was so close"],["kick","Big_Dave","#E8ECF2","W stream as always"]];
-  function demo(){var i=0;function next(){var x=DEMO[i++%DEMO.length];add({src:x[0],name:x[1],login:x[1].toLowerCase(),text:x[3],color:x[2],badges:x[1]==="moddy_mcmod"?[{n:"moderator"}]:x[1]==="Kezza_Plays"?[{n:"og"},{n:"subscriber"}]:x[1]==="Morag"?[{n:"vip"}]:[],id:"",d:{},avatar:"",internal:false})}
-    for(var k=0;k<5;k++)next();setInterval(next,1800)}
+  var DEMO=[["twitch","NightOwlTV","#FF7F50","that clutch was unreal"],["kick","Kezza_Plays","#53FC18","GG from Kick! [emote:37227:LULW]"],["youtube","RetroRach","","watching on YouTube, this is class"],["twitch","Morag","#B57BFF","hi chat, just got here"],
+    ["kick","pixelpete","#FFB020","what loadout is this?"],["youtube","DougieDrops","","first time catching you live"],["twitch","moddy_mcmod","#3DDC97","be nice in chat folks"],["kick","LateShift","#4DA3FF","one more game!!"],["twitch","ChattyCath","#FF6FB5","that was so close"],["kick","Big_Dave","#E8ECF2","W stream as always"]];
+  var DEMO_EV=[{src:"twitch",type:"resub",name:"Morag",months:14,msg:"14 months and still here"},{src:"kick",type:"raid",name:"SquadUpSam",amount:42},{src:"youtube",type:"superchat",name:"RetroRach",money:"£5.00",msg:"get the dub!"},
+    {src:"kick",type:"bomb",name:"Big_Dave",amount:5},{src:"twitch",type:"follow",name:"NewFace_99"},{src:"youtube",type:"member",name:"DougieDrops"},{src:"twitch",type:"cheer",name:"pixelpete",amount:500,msg:"nice shot"},{src:"kick",type:"kicks",name:"Loco_Lou",amount:100}];
+  function demo(){var i=0,j=0;
+    function badges(n){return n==="moddy_mcmod"?[{n:"moderator"}]:n==="Kezza_Plays"?[{n:"og"},{n:"subscriber"}]:n==="Morag"?[{n:"vip"}]:n==="RetroRach"?[{n:"member"}]:[]}
+    function next(){
+      if(cfg.ev.length&&i%3===2){for(var k=0;k<DEMO_EV.length;k++){var a=DEMO_EV[j++%DEMO_EV.length];if(cfg.ev.indexOf(EVCAT[a.type])>=0){evLine(a);break}}}
+      var x=DEMO[i++%DEMO.length];add({src:x[0],name:x[1],login:x[1].toLowerCase(),text:x[3],color:x[2],badges:badges(x[1]),id:"",d:{},avatar:"",internal:false})}
+    if(cfg.dock){add({src:"twitch",name:"CartelBot",login:"cartelbot",text:"Welcome in! Type !join to play",color:"",badges:[],id:"",d:{},avatar:"",internal:true});
+      add({src:"kick",name:"pixelpete",login:"pixelpete",text:"!loadout",color:"#FFB020",badges:[],id:"",d:{},avatar:"",internal:false})}
+    for(var k=0;k<6;k++)next();setInterval(next,1800)}
   read();
-  if(cfg.demo){demo();return}
+  if(cfg.dock)dockUi();
+  if(cfg.demo){status(true,"Preview");demo();return}
   connect();
 }
 
 function setup(){
   var $=function(id){return document.getElementById(id)};
-  var S={dir:"up",ly:"cards",g:"platform",o:85,fs:22,ttl:0,av:1,pf:1,bd:1,col:1,cmd:1,bot:1,hide:"",h:"127.0.0.1",p:"8080"};
+  var S={dir:"up",ly:"cards",g:"platform",o:85,fs:22,ttl:0,av:1,pf:1,bd:1,col:1,cmd:1,bot:1,ev:[],hide:"",h:"127.0.0.1",p:"8080"};
   try{var sv=JSON.parse(ls("cc_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}
+  if(!Array.isArray(S.ev))S.ev=[];
+  document.querySelectorAll("#evTog input").forEach(function(c){c.addEventListener("change",function(){var k=c.dataset.ev,i=S.ev.indexOf(k);if(c.checked&&i<0)S.ev.push(k);if(!c.checked&&i>=0)S.ev.splice(i,1);sync()})});
   var sw=$("glowSw");
   GLOWS.forEach(function(g){var b=document.createElement("button");b.type="button";b.dataset.v=g[0];b.title=g[1];b.setAttribute("aria-label",g[1]);
     if(g[0]==="platform")b.style.background="conic-gradient(#9146FF 0 50%,#53FC18 0)";else b.style.setProperty("--c","#"+g[0]);sw.appendChild(b)});
@@ -420,7 +660,10 @@ function setup(){
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(el.value).then(done,function(){el.select()});else el.select()})});
   $("hide").value=S.hide;$("host").value=S.h;$("port").value=S.p;
   function hash(extra){var p=new URLSearchParams();p.set("ov","1");p.set("ly",S.ly);if(S.dir!=="up")p.set("dir",S.dir);p.set("g",S.g);if(S.o!==85)p.set("o",String(S.o));if(S.fs!==22)p.set("fs",String(S.fs));if(S.ttl)p.set("ttl",String(S.ttl));
-    ["av","pf","bd","col","cmd","bot"].forEach(function(k){if(!S[k])p.set(k,"0")});if(S.hide)p.set("hide",S.hide);
+    ["av","pf","bd","col","cmd","bot"].forEach(function(k){if(!S[k])p.set(k,"0")});if(S.ev.length)p.set("ev",S.ev.join(","));if(S.hide)p.set("hide",S.hide);
+    if(S.h&&S.h!=="127.0.0.1")p.set("h",S.h);if(S.p&&S.p!=="8080")p.set("p",S.p);var pw=$("pw").value;if(pw&&!extra.demo)p.set("pw",pw);
+    for(var k in extra)p.set(k,extra[k]);return p.toString()}
+  function dockHash(extra){var p=new URLSearchParams();p.set("ov","1");p.set("dock","1");["cmd","bot"].forEach(function(k){if(!S[k])p.set(k,"0")});if(S.hide)p.set("hide",S.hide);
     if(S.h&&S.h!=="127.0.0.1")p.set("h",S.h);if(S.p&&S.p!=="8080")p.set("p",S.p);var pw=$("pw").value;if(pw&&!extra.demo)p.set("pw",pw);
     for(var k in extra)p.set(k,extra[k]);return p.toString()}
   function frame(el,h){var u=BASE+"#"+h;if(!el.dataset.on){el.src=u;el.dataset.on=1}else{el.src="about:blank";setTimeout(function(){el.src=u},30)}}
@@ -435,10 +678,12 @@ function setup(){
     nm.textContent=isC?"Custom #"+S.g:(GLOWS.find(function(g){return g[0]===S.g})||["",""])[1];
     $("op").value=S.o;$("opV").textContent=S.o+"%";$("fs").value=S.fs;$("fsV").textContent=S.fs;$("ttl").value=S.ttl;$("ttlV").textContent=S.ttl?S.ttl+" seconds":"never";
     $("optAv").checked=!!S.av;$("optPf").checked=!!S.pf;$("optBd").checked=!!S.bd;$("optCol").checked=!!S.col;$("optCmd").checked=!!S.cmd;$("optBot").checked=!!S.bot;
-    $("obsUrl").value=BASE+"#"+hash({});
+    document.querySelectorAll("#evTog input").forEach(function(c){c.checked=S.ev.indexOf(c.dataset.ev)>=0});
+    $("obsUrl").value=BASE+"#"+hash({});$("dockUrl").value=BASE+"#"+dockHash({});
     clearTimeout(pvT);pvT=setTimeout(function(){frame($("prevFrame"),hash({demo:"1"}))},300);
   }
-  frame($("heroFrame"),"ov=1&demo=1&ly=cards&g=platform");
+  frame($("heroFrame"),"ov=1&demo=1&ly=cards&g=platform&ev=sub,gift,tip,raid");
+  frame($("dockFrame"),dockHash({demo:"1"}));
   sync();
 }
 })();
