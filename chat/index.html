@@ -195,7 +195,7 @@ html.dock.split.cdown:not(.act-bottom) .newb{top:calc(56px + (100vh - 96px)*var(
 .dset .fsv{min-width:28px;text-align:center;color:#fff}
 .act .ahd{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 2px;font:700 11px var(--text);letter-spacing:1.4px;text-transform:uppercase;color:#8A94A6}
 .act .clr{font:600 11px var(--text);color:#8A94A6;background:none;border:0;cursor:pointer;padding:2px 4px}.act .clr:hover{color:#E8ECF2}
-.alist:empty:before{content:"Follows, subs, raids, Super Chats and the rest show up here.";display:block;padding:10px 4px;color:#5C6577;font-size:13px}
+.alist:empty:before{content:"Follows, subs, raids, redeems, Super Chats and the rest show up here.";display:block;padding:10px 4px;color:#5C6577;font-size:13px}
 .alist{display:flex;flex-direction:column;flex:1;overflow-y:auto;overflow-x:hidden;padding:2px 6px 6px;font-size:var(--fs,15px);scrollbar-width:thin;scrollbar-color:#2A303B transparent}
 .grip{flex:0 0 8px;cursor:ns-resize;background:#1C2028;border-top:1px solid #2A303B;position:relative}
 .grip:after{content:"";position:absolute;left:50%;top:2px;width:36px;height:3px;margin-left:-18px;border-radius:2px;background:#4A5263}
@@ -289,8 +289,9 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
             <label><input type="checkbox" data-ev="gift">Gifted subs</label>
             <label><input type="checkbox" data-ev="tip">Bits, Kicks, Super Chats</label>
             <label><input type="checkbox" data-ev="raid">Raids</label>
+            <label><input type="checkbox" data-ev="redeem">Channel point redeems</label>
           </div>
-          <div class="hint">Drops a highlighted line into the chat when it happens, with the message people send with a resub, cheer or Super Chat. Handy on scenes where your alert box isn't on screen. YouTube subscribers count as follows.</div></div>
+          <div class="hint">Drops a highlighted line into the chat when it happens, with the message people send with a resub, cheer, Super Chat or redeem. Handy on scenes where your alert box isn't on screen. YouTube subscribers count as follows.</div></div>
         <div><div class="lbl">Also hide these names</div><input class="tin" id="hide" placeholder="e.g. mybot, anotherbot" spellcheck="false"><div class="hint">With <em>Hide bot messages</em> on, these are already hidden: messages Streamer.bot sends itself, names ending in "bot" (like your_bot), and common bots like Nightbot and StreamElements.</div></div>
         <details><summary>Streamer.bot connection (only if you changed it)</summary>
           <div class="two"><input class="tin" id="host" value="127.0.0.1" aria-label="Address"><input class="tin" id="port" value="8080" aria-label="Port"></div>
@@ -327,7 +328,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
           <li>Type a name, like <code>Chat</code>, and paste the link into <strong>URL</strong>.</li>
           <li>Press <strong>Apply</strong>, then drag the dock wherever you want it.</li>
         </ol>
-        <p><strong>In the dock:</strong> filter by platform at the top, and press <strong>Split</strong> to move subs, raids, Super Chats and the rest into their own Activity panel above the chat (drag the bar between them to resize it). The last 60 events stay there even after OBS restarts. You can also use the cog to change the text size, put the Activity panel at the top or bottom, and choose whether new messages appear at the bottom or the top. Scroll up to read back and it stops moving until you jump back down. Deleted messages are crossed out instead of vanishing, and !commands and bot messages show faded, so you still see everything.</p>
+        <p><strong>In the dock:</strong> filter by platform at the top, and press <strong>Split</strong> to move subs, raids, redeems, Super Chats and the rest into their own Activity panel above the chat (drag the bar between them to resize it). The last 60 events stay there even after OBS restarts. You can also use the cog to change the text size, put the Activity panel at the top or bottom, and choose whether new messages appear at the bottom or the top. Scroll up to read back and it stops moving until you jump back down. Deleted messages are crossed out instead of vanishing, and !commands and bot messages show faded, so you still see everything.</p>
         <p class="hint">The dock uses your connection settings and hidden names from step 2. Your style doesn't change it.</p>
         <h3>Type in chat from the dock</h3>
         <p>The box at the bottom of the dock sends a message to chat. Pick <strong>All</strong> to send it to every platform you're connected to, or pick one. It needs one small Streamer.bot action:</p>
@@ -407,7 +408,7 @@ public class CPHInline
 "use strict";
 var GLOWS=[["platform","Platform colours"],["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
 var BOTS=["streamelements","streamlabs","nightbot","moobot","fossabot","wizebot","soundalerts","sery_bot","botrixoficial","kicbot","streamerbot","commanderroot"];
-var BASE=location.origin+location.pathname+"?v=8";   // the version stops browsers and OBS using an old cached copy
+var BASE=location.origin+location.pathname+"?v=9";   // the version stops browsers and OBS using an old cached copy
 var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
@@ -420,7 +421,7 @@ setup();
 
 function overlay(){
   var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={},split=false,ahf=.38,actPos="top",cDir="up",act=null,alist=null,evStore=[],restoring=false;
-  var EVCAT={follow:"follow",ytsub:"follow",sub:"sub",resub:"sub",member:"sub",milestone:"sub",gift:"gift",bomb:"gift",ytgift:"gift",cheer:"tip",kicks:"tip",superchat:"tip",sticker:"tip",raid:"raid"};
+  var EVCAT={follow:"follow",ytsub:"follow",sub:"sub",resub:"sub",member:"sub",milestone:"sub",gift:"gift",bomb:"gift",ytgift:"gift",cheer:"tip",kicks:"tip",superchat:"tip",sticker:"tip",raid:"raid",redeem:"redeem"};
   function read(){
     var p=new URLSearchParams(location.hash.slice(1));
     var g=p.get("g")||"platform";if(g!=="platform"&&!/^[0-9a-fA-F]{6}$/.test(g))g="platform";
@@ -429,10 +430,10 @@ function overlay(){
     cfg={dir:["down","top"].indexOf(p.get("dir"))>=0?p.get("dir"):"up",ly:["cards","classic","clean"].indexOf(p.get("ly"))>=0?p.get("ly"):"cards",g:g,o:Math.max(0,Math.min(100,o))/100,
       fs:Math.max(12,Math.min(48,parseInt(p.get("fs"),10)||22)),ttl:Math.max(0,parseInt(p.get("ttl"),10)||0),
       pf:p.get("pf")!=="0",av:p.get("av")!=="0",bd:p.get("bd")!=="0",col:p.get("col")!=="0",cmd:p.get("cmd")!=="0",bot:p.get("bot")!=="0",
-      ev:(p.get("ev")||"").split(",").filter(function(x){return ["follow","sub","gift","tip","raid"].indexOf(x)>=0}),
+      ev:(p.get("ev")||"").split(",").filter(function(x){return ["follow","sub","gift","tip","raid","redeem"].indexOf(x)>=0}),
       hide:(p.get("hide")||"").toLowerCase().split(",").map(function(x){return x.trim().replace(/^@/,"")}).filter(Boolean),
       h:p.get("h")||"127.0.0.1",port:p.get("p")||"8080",pw:p.get("pw")||"",demo:p.get("demo")==="1",max:60,dock:dock};
-    if(dock){cfg.ev=["follow","sub","gift","tip","raid"];cfg.ttl=0;cfg.max=300;cfg.dir="up";cfg.ly="dock";cfg.o=1;cfg.pf=cfg.av=cfg.bd=cfg.col=true;
+    if(dock){cfg.ev=["follow","sub","gift","tip","raid","redeem"];cfg.ttl=0;cfg.max=300;cfg.dir="up";cfg.ly="dock";cfg.o=1;cfg.pf=cfg.av=cfg.bd=cfg.col=true;
       try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(["all","twitch","kick","youtube"].indexOf(ds.to)>=0)dockTo=ds.to;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs;split=!!ds.split;if(ds.ap==="bottom")actPos="bottom";if(ds.cd==="down")cDir="down";if(ds.ahf>=.15&&ds.ahf<=.75)ahf=ds.ahf}catch(e){}
       cfg.fs=dockFs}
     document.documentElement.className="ov ov-"+cfg.ly+" dir-"+cfg.dir+(dock?" dock f-"+dockF:"");box.style.setProperty("--fs",cfg.fs+"px");
@@ -553,11 +554,15 @@ function overlay(){
     var re=names.length?new RegExp("(^|\\s)("+names.join("|")+")\\d+(?=\\s|$)","gi"):/(^|\s)cheer\d+(?=\s|$)/gi;
     return t.replace(re,"$1").replace(/\s{2,}/g," ").trim();
   }
-  function onceOnly(d){var id=d.messageId||d.eventId||d.id||"";if(!id)return true;id=String(id);if(seen[id])return false;seen[id]=Date.now();
+  function onceOnly(d){var id=d.messageId||d.eventId||d.redemptionId||d.id||"";if(!id)return true;id=String(id);if(seen[id])return false;seen[id]=Date.now();
     var ks=Object.keys(seen);if(ks.length>300)ks.slice(0,100).forEach(function(k){delete seen[k]});return true}
   function money(d){if(typeof d.amount==="string"&&d.amount)return d.amount;var v=parseFloat(d.decimalAmount);if(!isNaN(v)&&v>0)return (d.currencyCode?d.currencyCode+" ":"")+v.toFixed(2);var mi=parseInt(d.microAmount,10);if(mi>0)return (d.currencyCode?d.currencyCode+" ":"")+(mi/1e6).toFixed(2);return ""}
+  function redeem(d){var r=d.reward&&typeof d.reward==="object"?d.reward:{};
+    var input=d.userInput!=null?d.userInput:d.user_input!=null?d.user_input:d.rawInput!=null?d.rawInput:d.input!=null?d.input:"";
+    return {type:"redeem",name:who(d),title:String(r.title||r.name||d.rewardTitle||d.rewardName||d.title||""),amount:num(r.cost,d.cost,d.rewardCost),msg:String(input||"").slice(0,300)}}
   function twitchEv(type,d){
     switch(type){
+      case "RewardRedemption":return redeem(d);
       case "Follow":return {type:"follow",name:who(d)};
       case "Sub":return {type:"sub",name:who(d),tier:tier(d),msg:txt(d)};
       case "ReSub":return {type:"resub",name:who(d),months:num(d.cumulativeMonths,d.cumulative,d.durationMonths,d.monthsSubscribed),tier:tier(d),msg:txt(d)};
@@ -572,6 +577,7 @@ function overlay(){
   }
   function kickEv(type,d){
     switch(type){
+      case "RewardRedemption":return redeem(d);
       case "Follow":return {type:"follow",name:who(d)};
       case "Subscription":return {type:"sub",name:who(d)};
       case "Resubscription":return {type:"resub",name:who(d),months:num(d.duration,d.months,d.cumulativeMonths),msg:txt(d)};
@@ -626,6 +632,7 @@ function overlay(){
       case "superchat":return "sent a "+(a.money?a.money+" ":"")+"Super Chat";
       case "sticker":return "sent a "+(a.money?a.money+" ":"")+"Super Sticker";
       case "raid":return n?"is raiding with "+plural(n,"viewer"):"is raiding";
+      case "redeem":return "redeemed "+(a.title||"a reward")+(n?" ("+n.toLocaleString("en-GB")+")":"");
     }
     return "";
   }
@@ -633,7 +640,8 @@ function overlay(){
     sub:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
     gift:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11"/><path d="M12 9c-1.5-3.5-5.5-4.5-5.5-2S10 9 12 9zm0 0c1.5-3.5 5.5-4.5 5.5-2S14 9 12 9z"/>',
     tip:'<path d="M12 2.5l7 7.5-7 11.5L5 10z"/><path d="M5 10h14"/>',
-    raid:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.2 4.5 2.4 4.5 5.3"/>'};
+    raid:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.2 4.5 2.4 4.5 5.3"/>',
+    redeem:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M8.5 10.5h5a2 2 0 0 1 0 4h-5"/>'};
   function evLine(a){
     var cat=EVCAT[a.type];if(!cat||cfg.ev.indexOf(cat)<0||!a.name)return;
     var m=el("div","m ev ev-"+cat);glowFor(m,a.src);m.dataset.p=a.src;
@@ -741,7 +749,7 @@ function overlay(){
   var CHAT=[["Twitch","ChatMessage"],["Kick","ChatMessage"],["YouTube","Message"],
     ["Twitch","ChatMessageDeleted"],["Twitch","ChatCleared"],["Twitch","UserTimedOut"],["Twitch","UserBanned"],["Kick","ChatMessageDeleted"],["Kick","UserTimedOut"],["Kick","UserBanned"],
     ["YouTube","MessageDeleted"],["YouTube","UserBanned"],["YouTube","UserTimedout"]];
-  var EVS=[["Twitch","Follow"],["Twitch","Sub"],["Twitch","ReSub"],["Twitch","GiftSub"],["Twitch","GiftBomb"],["Twitch","Cheer"],["Twitch","Raid"],
+  var EVS=[["Twitch","Follow"],["Twitch","Sub"],["Twitch","ReSub"],["Twitch","GiftSub"],["Twitch","GiftBomb"],["Twitch","Cheer"],["Twitch","Raid"],["Twitch","RewardRedemption"],["Kick","RewardRedemption"],
     ["Kick","Follow"],["Kick","Subscription"],["Kick","Resubscription"],["Kick","GiftSubscription"],["Kick","MassGiftSubscription"],["Kick","KicksGifted"],
     ["YouTube","NewSubscriber"],["YouTube","NewSponsor"],["YouTube","MemberMileStone"],["YouTube","MembershipGift"],["YouTube","SuperChat"],["YouTube","SuperSticker"]];
   function subscribe(){
@@ -770,7 +778,7 @@ function overlay(){
   var DEMO=[["twitch","NightOwlTV","#FF7F50","that clutch was unreal"],["kick","Kezza_Plays","#53FC18","GG from Kick! [emote:37227:LULW]"],["youtube","RetroRach","","watching on YouTube, this is class"],["twitch","Morag","#B57BFF","hi chat, just got here"],
     ["kick","pixelpete","#FFB020","what loadout is this?"],["youtube","DougieDrops","","first time catching you live"],["twitch","moddy_mcmod","#3DDC97","be nice in chat folks"],["kick","LateShift","#4DA3FF","one more game!!"],["twitch","ChattyCath","#FF6FB5","that was so close"],["kick","Big_Dave","#E8ECF2","W stream as always"]];
   var DEMO_EV=[{src:"twitch",type:"resub",name:"Morag",months:14,msg:"14 months and still here"},{src:"kick",type:"raid",name:"SquadUpSam",amount:42},{src:"youtube",type:"superchat",name:"RetroRach",money:"£5.00",msg:"get the dub!"},
-    {src:"kick",type:"bomb",name:"Big_Dave",amount:5},{src:"twitch",type:"follow",name:"NewFace_99"},{src:"youtube",type:"member",name:"DougieDrops"},{src:"twitch",type:"cheer",name:"pixelpete",amount:500,msg:"nice shot"},{src:"kick",type:"kicks",name:"Loco_Lou",amount:100}];
+    {src:"kick",type:"bomb",name:"Big_Dave",amount:5},{src:"twitch",type:"follow",name:"NewFace_99"},{src:"youtube",type:"member",name:"DougieDrops"},{src:"twitch",type:"cheer",name:"pixelpete",amount:500,msg:"nice shot"},{src:"kick",type:"kicks",name:"Loco_Lou",amount:100},{src:"twitch",type:"redeem",name:"Morag",title:"Hydrate!",amount:500,msg:""},{src:"kick",type:"redeem",name:"LateShift",title:"Pick my loadout",amount:2000,msg:"snipers only"}];
   function demo(){var i=0,j=0;
     function badges(n){return n==="moddy_mcmod"?[{n:"moderator"}]:n==="Kezza_Plays"?[{n:"og"},{n:"subscriber"}]:n==="Morag"?[{n:"vip"}]:n==="RetroRach"?[{n:"member"}]:[]}
     function next(){
