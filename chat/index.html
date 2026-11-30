@@ -192,8 +192,6 @@ html.dock.split.cdown:not(.act-bottom) .newb{top:calc(56px + (100vh - 96px)*var(
 .dset .sg,.dset .sz{display:flex;gap:4px;align-items:center}
 .dset button{font:600 12px var(--text);color:#C3CAD5;background:#0B0C0F;border:1px solid #2A303B;border-radius:7px;padding:5px 9px;cursor:pointer}
 .dset button[aria-pressed=true]{color:#fff;border-color:#4DA3FF;background:rgba(77,163,255,.16)}
-.dset textarea{font:500 12px/1.4 var(--text);color:#fff;background:#0B0C0F;border:1px solid #2A303B;border-radius:7px;padding:6px 8px;resize:vertical}
-.dset small{font-weight:500;color:#8A93A3;line-height:1.35}
 .dset .fsv{min-width:28px;text-align:center;color:#fff}
 .act .ahd{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 2px;font:700 11px var(--text);letter-spacing:1.4px;text-transform:uppercase;color:#8A94A6}
 .act .clr{font:600 11px var(--text);color:#8A94A6;background:none;border:0;cursor:pointer;padding:2px 4px}.act .clr:hover{color:#E8ECF2}
@@ -340,6 +338,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
           <li>In Streamer.bot, press <strong>Import</strong> at the top, paste it into <strong>Import String</strong> and press <strong>Import</strong>.</li>
           <li>Done. The action is called <strong>Combined Chat Send</strong> and has no trigger, because the dock runs it.</li>
         </ol>
+        <p><strong>Using !commands from the dock:</strong> Streamer.bot skips commands in messages it sent itself, and the dock sends through Streamer.bot. To let a command run from the dock, open it in Streamer.bot's <strong>Commands</strong> tab and untick <strong>Ignore Internal</strong>. It then answers on each platform the message went to, the same as when a viewer types it. Commands that post to every platform themselves, like <code>!poll</code>, are best sent to just one platform.</p>
         <div class="copy"><input id="sendImp" readonly aria-label="Import code" value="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"><button class="btn" data-copy="sendImp">Copy</button></div>
         <details><summary>Or set it up by hand</summary>
           <ol class="steps" style="margin-top:12px">
@@ -411,7 +410,7 @@ public class CPHInline
 "use strict";
 var GLOWS=[["platform","Platform colours"],["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
 var BOTS=["streamelements","streamlabs","nightbot","moobot","fossabot","wizebot","soundalerts","sery_bot","botrixoficial","kicbot","streamerbot","commanderroot"];
-var BASE=location.origin+location.pathname+"?v=12";   // the version stops browsers and OBS using an old cached copy
+var BASE=location.origin+location.pathname+"?v=13";   // the version stops browsers and OBS using an old cached copy
 var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
@@ -423,7 +422,7 @@ if(/^ov/.test(document.documentElement.className)){overlay();return}
 setup();
 
 function overlay(){
-  var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={},split=false,ahf=.38,actPos="top",cDir="up",modOn=true,runCmds=true,cmdMap="",acts=[],me="",act=null,alist=null,evStore=[],restoring=false;
+  var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={},split=false,ahf=.38,actPos="top",cDir="up",modOn=true,act=null,alist=null,evStore=[],restoring=false;
   var EVCAT={follow:"follow",ytsub:"follow",sub:"sub",resub:"sub",member:"sub",milestone:"sub",gift:"gift",bomb:"gift",ytgift:"gift",cheer:"tip",kicks:"tip",superchat:"tip",sticker:"tip",raid:"raid",redeem:"redeem",streak:"streak",ban:"mod",timeout:"mod",unban:"mod",untimeout:"mod",deleted:"mod",cleared:"mod"};
   function read(){
     var p=new URLSearchParams(location.hash.slice(1));
@@ -437,7 +436,7 @@ function overlay(){
       hide:(p.get("hide")||"").toLowerCase().split(",").map(function(x){return x.trim().replace(/^@/,"")}).filter(Boolean),
       h:p.get("h")||"127.0.0.1",port:p.get("p")||"8080",pw:p.get("pw")||"",demo:p.get("demo")==="1",max:60,dock:dock};
     if(dock){cfg.ev=["follow","sub","gift","tip","raid","redeem","streak","mod"];cfg.ttl=0;cfg.max=300;cfg.dir="up";cfg.ly="dock";cfg.o=1;cfg.pf=cfg.av=cfg.bd=cfg.col=true;
-      try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(["all","twitch","kick","youtube"].indexOf(ds.to)>=0)dockTo=ds.to;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs;split=!!ds.split;if(ds.ap==="bottom")actPos="bottom";if(ds.cd==="down")cDir="down";if(ds.mod===false)modOn=false;if(ds.rc===false)runCmds=false;if(typeof ds.cm==="string")cmdMap=ds.cm.slice(0,2000);if(ds.ahf>=.15&&ds.ahf<=.75)ahf=ds.ahf}catch(e){}
+      try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(["all","twitch","kick","youtube"].indexOf(ds.to)>=0)dockTo=ds.to;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs;split=!!ds.split;if(ds.ap==="bottom")actPos="bottom";if(ds.cd==="down")cDir="down";if(ds.mod===false)modOn=false;if(ds.ahf>=.15&&ds.ahf<=.75)ahf=ds.ahf}catch(e){}
       cfg.fs=dockFs}
     document.documentElement.className="ov ov-"+cfg.ly+" dir-"+cfg.dir+(dock?" dock f-"+dockF:"");box.style.setProperty("--fs",cfg.fs+"px");
   }
@@ -708,7 +707,7 @@ function overlay(){
     }
   }
   // ---------- dock controls ----------
-  function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({f:dockF,fs:dockFs,to:dockTo,split:split,ahf:ahf,ap:actPos,cd:cDir,mod:modOn,rc:runCmds,cm:cmdMap}))}catch(e){}}
+  function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({f:dockF,fs:dockFs,to:dockTo,split:split,ahf:ahf,ap:actPos,cd:cDir,mod:modOn}))}catch(e){}}
   function order(t,list){list.sort(function(a,b){return (+a.dataset.t||0)-(+b.dataset.t||0)});if(cDir==="down")list.reverse();list.forEach(function(m){t.appendChild(m)})}
   function layout(){var h=document.documentElement.classList;h.toggle("act-bottom",actPos==="bottom");h.toggle("cdown",cDir==="down");
     if(newBtn)newBtn.textContent=cDir==="down"?"↑ New messages":"↓ New messages";
@@ -728,19 +727,16 @@ function overlay(){
     sp.innerHTML='<div class="row"><span>Text size</span><span class="sz"><button type="button" data-z="-1" aria-label="Smaller text">A−</button><b class="fsv"></b><button type="button" data-z="1" aria-label="Bigger text">A+</button></span></div>'+
       '<div class="row"><span>Newest messages</span><span class="sg" data-k="cd"><button type="button" data-v="up">At the bottom</button><button type="button" data-v="down">At the top</button></span></div>'+
       '<div class="row"><span>Mod actions (bans, timeouts, deletes)</span><span class="sg" data-k="mod"><button type="button" data-v="on">Show</button><button type="button" data-v="off">Hide</button></span></div>'+
-      '<div class="row"><span>Activity panel (when split)</span><span class="sg" data-k="ap"><button type="button" data-v="top">Top</button><button type="button" data-v="bottom">Bottom</button></span></div>'+
-      '<div class="row"><span>!commands I type here</span><span class="sg" data-k="rc"><button type="button" data-v="on">Run them</button><button type="button" data-v="off">Just send</button></span>'+
-      '<textarea class="cmap" rows="3" spellcheck="false" placeholder="!vote = Poll"></textarea><small>The dock finds the action that matches the command name (!poll runs Poll, !endpoll runs Poll too). If one doesn\'t match, put the command and the action\'s name here, one per line.</small></div>';
+      '<div class="row"><span>Activity panel (when split)</span><span class="sg" data-k="ap"><button type="button" data-v="top">Top</button><button type="button" data-v="bottom">Bottom</button></span></div>';
     document.body.appendChild(sp);
     var gear=bar.querySelector(".gear");
     gear.addEventListener("click",function(){sp.hidden=!sp.hidden;gear.setAttribute("aria-expanded",!sp.hidden)});
     document.addEventListener("click",function(e){if(!sp.hidden&&!sp.contains(e.target)&&!gear.contains(e.target)){sp.hidden=true;gear.setAttribute("aria-expanded","false")}});
     function paintSet(){sp.querySelector(".fsv").textContent=dockFs;
-      sp.querySelectorAll(".sg").forEach(function(g){var v=g.dataset.k==="cd"?cDir:g.dataset.k==="mod"?(modOn?"on":"off"):g.dataset.k==="rc"?(runCmds?"on":"off"):actPos;g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)})})}
+      sp.querySelectorAll(".sg").forEach(function(g){var v=g.dataset.k==="cd"?cDir:g.dataset.k==="mod"?(modOn?"on":"off"):actPos;g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)})})}
     sp.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var g=b.closest(".sg");
-      if(g){if(g.dataset.k==="rc"){runCmds=b.dataset.v==="on";saveDock();paintSet();return}if(g.dataset.k==="cd")cDir=b.dataset.v;else if(g.dataset.k==="mod"){modOn=b.dataset.v==="on";[].slice.call(document.querySelectorAll(".m.ev-mod")).forEach(function(m){m.hidden=!modOn})}else actPos=b.dataset.v;saveDock();paintSet();layout();return}
+      if(g){if(g.dataset.k==="cd")cDir=b.dataset.v;else if(g.dataset.k==="mod"){modOn=b.dataset.v==="on";[].slice.call(document.querySelectorAll(".m.ev-mod")).forEach(function(m){m.hidden=!modOn})}else actPos=b.dataset.v;saveDock();paintSet();layout();return}
       if(b.dataset.z){dockFs=Math.max(11,Math.min(28,dockFs+(+b.dataset.z)));saveDock();paint();paintSet();toNewest(box)}});
-    var cm=sp.querySelector(".cmap");cm.value=cmdMap;cm.addEventListener("input",function(){cmdMap=cm.value.slice(0,2000);saveDock()});
     var f=bar.querySelector(".flt");
     [["all","All"],["twitch","Twitch"],["kick","Kick"],["youtube","YouTube"]].forEach(function(x){var b=el("button");b.type="button";b.dataset.f=x[0];b.title=x[1];b.setAttribute("aria-label","Show "+x[1]);
       if(x[0]==="all")b.textContent="All";else b.appendChild(pfEl(x[0]));f.appendChild(b)});
@@ -773,27 +769,10 @@ function overlay(){
       if(!live){tell("Not connected to Streamer.bot, so that wasn't sent.");return}
       var id="cc-send-"+(++sendN);pendSend[id]={t:t,timer:setTimeout(function(){if(pendSend[id]){delete pendSend[id];tell("Streamer.bot didn't answer. Check it's running.")}},5000)};
       send({request:"DoAction",id:id,action:{name:"Combined Chat Send"},args:{message:t,platform:dockTo}});
-      if(runCmds&&t.charAt(0)==="!")runCommand(t);
       inp.value="";note.hidden=true;toNewest(box);newBtn.hidden=true});
     document.body.appendChild(note);document.body.appendChild(cp);
     paint();paintSet();setSplit(split);layout();
   }
-  // Streamer.bot doesn't run commands on messages it sends itself, so the dock runs the matching action
-  var nrm=function(x){return String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"")};
-  function cmdAction(c){
-    var lines=cmdMap.split(/\n/);for(var i=0;i<lines.length;i++){var m=lines[i].match(/^\s*!?([^\s=]+)\s*[=:>-]+\s*(.+?)\s*$/);if(m&&m[1].toLowerCase()===c)return m[2]}
-    var ok=acts.filter(function(a){return a&&a.name&&a.enabled!==false&&a.name!=="Combined Chat Send"}),best=null,bl=0;
-    for(var j=0;j<ok.length;j++){var n=nrm(ok[j].name);if(n===c)return ok[j].name;if(n.length>=4&&n.length>bl&&(c.indexOf(n)===0||c.slice(-n.length)===n)){best=ok[j].name;bl=n.length}}
-    return best}
-  function runCommand(t){
-    var parts=t.slice(1).trim().split(/\s+/),c=(parts[0]||"").toLowerCase();if(!c)return;
-    var name=cmdAction(c);
-    if(!name){tell("!"+c+" went to chat, but no Streamer.bot action matched it, so nothing ran. Add it under Commands in the dock settings (the cog), e.g. !"+c+" = Action name");return}
-    var raw=t.slice(1).trim().slice(parts[0].length).trim(),plat=dockTo==="all"?"twitch":dockTo,who=me||"Broadcaster";
-    var a={command:"!"+c,rawInput:raw,message:t,user:who,userName:who.toLowerCase(),displayName:who,isBroadcaster:"True",isModerator:"True",broadcastingService:plat,commandSource:plat,userType:plat,fromChatDock:"True"};
-    var ins=raw?raw.split(/\s+/):[];ins.forEach(function(v,i){a["input"+i]=v});a.inputCount=String(ins.length);
-    send({request:"DoAction",id:"cc-cmd-"+(++sendN),action:{name:name},args:a});
-    tell("Ran "+name+" for !"+c+".")}
   function tell(t){if(!note)return;note.textContent=t;note.hidden=false;clearTimeout(note._t);note._t=setTimeout(function(){note.hidden=true},9000)}
   function sent(m){var r=pendSend[m.id];if(!r)return;clearTimeout(r.timer);delete pendSend[m.id];
     if(m.status&&m.status!=="ok"||m.error){tell("Couldn't send. Import the Combined Chat Send action into Streamer.bot (Combined Chat page, step 4).");var i=document.querySelector(".cmp input");if(i&&!i.value)i.value=r.t}}
@@ -811,7 +790,6 @@ function overlay(){
   function subscribe(){
     if(live)return;live=true;status(true,"Connected");
     // one request per event, so an event a Streamer.bot version doesn't have can't block the others
-    if(cfg.dock){send({request:"GetActions",id:"cc-acts"});send({request:"GetBroadcaster",id:"cc-bc"})}
     CHAT.concat(cfg.ev.length?EVS:[],cfg.dock?MODS:[]).forEach(function(e,i){var ev={};ev[e[0]]=[e[1]];send({request:"Subscribe",id:"cc-"+i,events:ev})});
   }
   function connect(){
@@ -821,9 +799,6 @@ function overlay(){
     ws.onmessage=async function(e){var m;try{m=JSON.parse(e.data)}catch(x){return}
       if(m.request==="Hello"){clearTimeout(helloT);if(m.authentication&&cfg.pw){var a=m.authentication;var s=await sha(cfg.pw+a.salt);send({request:"Authenticate",id:"cc-auth",authentication:await sha(s+a.challenge)})}else subscribe();return}
       if(m.id==="cc-auth"){subscribe();return}
-      if(m.id==="cc-acts"){if(Array.isArray(m.actions))acts=m.actions;return}
-      if(m.id==="cc-bc"){var pf=m.platforms||{},b=pf.twitch||pf.kick||pf.youtube||{};me=b.broadcastUser||b.broadcastUserName||b.broadcasterUserName||b.userName||"";return}
-      if(typeof m.id==="string"&&m.id.indexOf("cc-cmd-")===0){if(m.status&&m.status!=="ok"||m.error)tell("Streamer.bot couldn't run that command's action.");return}
       if(typeof m.id==="string"&&m.id.indexOf("cc-send-")===0){sent(m);return}
       if(!m.event||!m.data)return;
       var src=String(m.event.source||"").toLowerCase(),type=String(m.event.type||"");
