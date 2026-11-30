@@ -408,7 +408,7 @@ public class CPHInline
 "use strict";
 var GLOWS=[["platform","Platform colours"],["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
 var BOTS=["streamelements","streamlabs","nightbot","moobot","fossabot","wizebot","soundalerts","sery_bot","botrixoficial","kicbot","streamerbot","commanderroot"];
-var BASE=location.origin+location.pathname+"?v=9";   // the version stops browsers and OBS using an old cached copy
+var BASE=location.origin+location.pathname+"?v=10";   // the version stops browsers and OBS using an old cached copy
 var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
@@ -557,12 +557,18 @@ function overlay(){
   function onceOnly(d){var id=d.messageId||d.eventId||d.redemptionId||d.id||"";if(!id)return true;id=String(id);if(seen[id])return false;seen[id]=Date.now();
     var ks=Object.keys(seen);if(ks.length>300)ks.slice(0,100).forEach(function(k){delete seen[k]});return true}
   function money(d){if(typeof d.amount==="string"&&d.amount)return d.amount;var v=parseFloat(d.decimalAmount);if(!isNaN(v)&&v>0)return (d.currencyCode?d.currencyCode+" ":"")+v.toFixed(2);var mi=parseInt(d.microAmount,10);if(mi>0)return (d.currencyCode?d.currencyCode+" ":"")+(mi/1e6).toFixed(2);return ""}
-  function redeem(d){var r=d.reward&&typeof d.reward==="object"?d.reward:{};
-    var input=d.userInput!=null?d.userInput:d.user_input!=null?d.user_input:d.rawInput!=null?d.rawInput:d.input!=null?d.input:"";
-    return {type:"redeem",name:who(d),title:String(r.title||r.name||d.rewardTitle||d.rewardName||d.title||""),amount:num(r.cost,d.cost,d.rewardCost),msg:String(input||"").slice(0,300)}}
+  // Kick and Twitch shape redeems differently, so look in every likely place
+  function redeem(d,src){var x=d.redemption&&typeof d.redemption==="object"?d.redemption:d.data&&typeof d.data==="object"?d.data:d;
+    var r=[x.reward,d.reward,x.channelReward,d.channelReward].filter(function(o){return o&&typeof o==="object"})[0]||{};
+    var name=who(x)||who(d)||nm(x.redeemer)||nm(d.redeemer)||nm(x.redeemedBy)||nm(x.sender)||x.user_name||x.redeemerName||x.redeemer_username||"";
+    var pick=function(){for(var i=0;i<arguments.length;i++){var v=arguments[i];if(v!=null&&v!=="")return v}return ""};
+    var input=pick(x.userInput,x.user_input,d.userInput,d.user_input,x.rawInput,d.rawInput,x.input,d.input);
+    var title=String(pick(r.title,r.name,x.rewardTitle,x.reward_title,x.rewardName,d.rewardTitle,d.rewardName,x.title));
+    if(cfg.dock&&(!name||!title))sysLine((PL[src]||PL.twitch).n+" redeem arrived without a "+(!name?"name":"reward title")+". Fields: "+Object.keys(x).concat(Object.keys(r).map(function(k){return "reward."+k})).join(", ").slice(0,400));
+    return {type:"redeem",name:name||"Someone",title:title,amount:num(r.cost,x.cost,d.cost,x.rewardCost,r.points),msg:String(input||"").slice(0,300)}}
   function twitchEv(type,d){
     switch(type){
-      case "RewardRedemption":return redeem(d);
+      case "RewardRedemption":return redeem(d,"twitch");
       case "Follow":return {type:"follow",name:who(d)};
       case "Sub":return {type:"sub",name:who(d),tier:tier(d),msg:txt(d)};
       case "ReSub":return {type:"resub",name:who(d),months:num(d.cumulativeMonths,d.cumulative,d.durationMonths,d.monthsSubscribed),tier:tier(d),msg:txt(d)};
@@ -577,7 +583,7 @@ function overlay(){
   }
   function kickEv(type,d){
     switch(type){
-      case "RewardRedemption":return redeem(d);
+      case "RewardRedemption":return redeem(d,"kick");
       case "Follow":return {type:"follow",name:who(d)};
       case "Subscription":return {type:"sub",name:who(d)};
       case "Resubscription":return {type:"resub",name:who(d),months:num(d.duration,d.months,d.cumulativeMonths),msg:txt(d)};
