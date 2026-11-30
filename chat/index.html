@@ -157,6 +157,7 @@ html.ov.dock #ovr>:first-child{margin-top:auto}
 .dock .m .av,.dock .m .avi{width:1.35em;height:1.35em;margin-right:5px}
 .dock .m .em{height:1.4em;vertical-align:-.4em}
 .dock .m .ts{font:500 .78em var(--mono);color:#5C6577;margin-right:.5em}
+.dock .alist .m.ev{margin:2px 0}
 .dock .m.ev{background:rgba(var(--gr),.12);border-left:3px solid rgb(var(--gr));margin:3px 0;padding:.45em .6em}
 .dock .m.ev .head{display:inline}
 .dock .m.sys{color:#8A94A6;font-style:italic;font-size:.9em}
@@ -172,6 +173,17 @@ html.dock.f-twitch #ovr>.m:not([data-p=twitch]),html.dock.f-kick #ovr>.m:not([da
 .dbar button{font:600 12px var(--text);color:#C3CAD5;background:transparent;border:1px solid #2A303B;border-radius:7px;padding:4px 7px;cursor:pointer}
 .dbar button[aria-pressed=true]{color:#fff;border-color:#4DA3FF;background:rgba(77,163,255,.16)}
 .dbar .sz{display:flex;gap:3px}
+.dbar .flt .pf{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;vertical-align:-3px}
+.dbar .flt .pf svg{width:10px;height:10px}.dbar .pf.tw{background:#9146FF}.dbar .pf.tw svg,.dbar .pf.yt svg{fill:#fff}.dbar .pf.kk{background:#53FC18}.dbar .pf.yt{background:#FF0033}
+.act{display:none}
+html.dock.split .act{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:44px;height:calc((100vh - 96px)*var(--ahf,.38));background:#0E1015;z-index:1}
+html.ov.dock.split #ovr{top:calc(44px + (100vh - 96px)*var(--ahf,.38))}
+.act .ahd{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 2px;font:700 11px var(--text);letter-spacing:1.4px;text-transform:uppercase;color:#8A94A6}
+.act .clr{font:600 11px var(--text);color:#8A94A6;background:none;border:0;cursor:pointer;padding:2px 4px}.act .clr:hover{color:#E8ECF2}
+.alist{flex:1;overflow-y:auto;overflow-x:hidden;padding:2px 6px 6px;font-size:var(--fs,15px);scrollbar-width:thin;scrollbar-color:#2A303B transparent}
+.grip{flex:0 0 8px;cursor:ns-resize;background:#1C2028;border-top:1px solid #2A303B;position:relative}
+.grip:after{content:"";position:absolute;left:50%;top:2px;width:36px;height:3px;margin-left:-18px;border-radius:2px;background:#4A5263}
+html.dock.f-twitch .alist>.m:not([data-p=twitch]),html.dock.f-kick .alist>.m:not([data-p=kick]),html.dock.f-youtube .alist>.m:not([data-p=youtube]){display:none}
 @media (max-width:420px){.dbar .st span{display:none}}
 .newb{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);font:700 12px var(--text);color:#000;background:#4DA3FF;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5);z-index:3}
 .cmp{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;gap:6px;align-items:center;padding:0 8px;background:#111318;border-top:1px solid #1C2028;z-index:2}
@@ -299,7 +311,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
           <li>Type a name, like <code>Chat</code>, and paste the link into <strong>URL</strong>.</li>
           <li>Press <strong>Apply</strong>, then drag the dock wherever you want it.</li>
         </ol>
-        <p><strong>In the dock:</strong> filter by platform at the top, and make the text bigger or smaller with A− and A+. Scroll up to read back and it stops moving until you jump back down. Deleted messages are crossed out instead of vanishing, and !commands and bot messages show faded, so you still see everything.</p>
+        <p><strong>In the dock:</strong> filter by platform at the top, and press <strong>Split</strong> to move subs, raids, Super Chats and the rest into their own Activity panel above the chat (drag the bar between them to resize it). The last 60 events stay there even after OBS restarts. You can also make the text bigger or smaller with A− and A+. Scroll up to read back and it stops moving until you jump back down. Deleted messages are crossed out instead of vanishing, and !commands and bot messages show faded, so you still see everything.</p>
         <p class="hint">The dock uses your connection settings and hidden names from step 2. Your style doesn't change it.</p>
         <h3>Type in chat from the dock</h3>
         <p>The box at the bottom of the dock sends a message to chat. Pick <strong>All</strong> to send it to every platform you're connected to, or pick one. It needs one small Streamer.bot action:</p>
@@ -379,7 +391,7 @@ public class CPHInline
 "use strict";
 var GLOWS=[["platform","Platform colours"],["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
 var BOTS=["streamelements","streamlabs","nightbot","moobot","fossabot","wizebot","soundalerts","sery_bot","botrixoficial","kicbot","streamerbot","commanderroot"];
-var BASE=location.origin+location.pathname+"?v=4";   // the version stops browsers and OBS using an old cached copy
+var BASE=location.origin+location.pathname+"?v=5";   // the version stops browsers and OBS using an old cached copy
 var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
@@ -391,7 +403,7 @@ if(/^ov/.test(document.documentElement.className)){overlay();return}
 setup();
 
 function overlay(){
-  var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={};
+  var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={},split=false,ahf=.38,act=null,alist=null,evStore=[],restoring=false;
   var EVCAT={follow:"follow",ytsub:"follow",sub:"sub",resub:"sub",member:"sub",milestone:"sub",gift:"gift",bomb:"gift",ytgift:"gift",cheer:"tip",kicks:"tip",superchat:"tip",sticker:"tip",raid:"raid"};
   function read(){
     var p=new URLSearchParams(location.hash.slice(1));
@@ -405,7 +417,7 @@ function overlay(){
       hide:(p.get("hide")||"").toLowerCase().split(",").map(function(x){return x.trim().replace(/^@/,"")}).filter(Boolean),
       h:p.get("h")||"127.0.0.1",port:p.get("p")||"8080",pw:p.get("pw")||"",demo:p.get("demo")==="1",max:60,dock:dock};
     if(dock){cfg.ev=["follow","sub","gift","tip","raid"];cfg.ttl=0;cfg.max=300;cfg.dir="up";cfg.ly="dock";cfg.o=1;cfg.pf=cfg.av=cfg.bd=cfg.col=true;
-      try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(["all","twitch","kick","youtube"].indexOf(ds.to)>=0)dockTo=ds.to;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs}catch(e){}
+      try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(["all","twitch","kick","youtube"].indexOf(ds.to)>=0)dockTo=ds.to;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs;split=!!ds.split;if(ds.ahf>=.15&&ds.ahf<=.75)ahf=ds.ahf}catch(e){}
       cfg.fs=dockFs}
     document.documentElement.className="ov ov-"+cfg.ly+" dir-"+cfg.dir+(dock?" dock f-"+dockF:"");box.style.setProperty("--fs",cfg.fs+"px");
   }
@@ -473,9 +485,10 @@ function overlay(){
   }
   function pfEl(src){var c=PL[src]||PL.twitch,pf=el("span","pf "+c.c);pf.innerHTML=c.svg;return pf}
   function glowFor(m,src){var pc=(PL[src]||PL.twitch).col,g=cfg.g==="platform"?pc:cfg.g;m.style.setProperty("--g","#"+g);m.style.setProperty("--gr",hx2rgb(g));m.style.setProperty("--o",cfg.o);return pc}
-  function stamp(m){if(!cfg.dock)return;var d=new Date(),t=el("span","ts");t.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);m.insertBefore(t,m.firstChild)}
+  function stamp(m,ts){if(!cfg.dock)return;m.dataset.t=ts||Date.now();var d=new Date(+m.dataset.t),t=el("span","ts");t.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);m.insertBefore(t,m.firstChild)}
   function atBottom(){return box.scrollTop+box.clientHeight>=box.scrollHeight-40}
   function place(m){
+    if(cfg.dock&&split&&m.classList.contains("ev")){alist.insertBefore(m,alist.firstChild);while(alist.children.length>100)alist.removeChild(alist.lastChild);return}
     var stick=cfg.dock&&atBottom();
     if(cfg.dir==="down"){box.insertBefore(m,box.firstChild);while(box.children.length>cfg.max)box.removeChild(box.lastChild)}
     else{box.appendChild(m);while(box.children.length>cfg.max)box.removeChild(box.firstChild);
@@ -607,7 +620,9 @@ function overlay(){
     var line=el("span","evl"),b=el("b");b.textContent=a.name;line.appendChild(b);line.appendChild(document.createTextNode(" "+wording(a)));
     head.appendChild(line);m.appendChild(head);
     if(a.msg){var t=el("span","tx evm");addText(t,a.msg);m.appendChild(t)}
-    stamp(m);place(m);
+    var ts=a.ts||Date.now();stamp(m,ts);place(m);
+    // the dock keeps the last 60 events, so they're still there after OBS restarts
+    if(cfg.dock&&!cfg.demo&&!restoring){var c={};for(var k in a)c[k]=a[k];c.ts=ts;evStore.push(c);if(evStore.length>60)evStore=evStore.slice(-60);try{localStorage.setItem("cc_dock_ev",JSON.stringify(evStore))}catch(e){}}
   }
   function handleEv(src,type,d){
     if(!cfg.ev.length||!onceOnly(d))return;
@@ -628,17 +643,36 @@ function overlay(){
     }
   }
   // ---------- dock controls ----------
-  function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({f:dockF,fs:dockFs,to:dockTo}))}catch(e){}}
+  function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({f:dockF,fs:dockFs,to:dockTo,split:split,ahf:ahf}))}catch(e){}}
+  function setSplit(v){
+    split=v;document.documentElement.classList.toggle("split",v);
+    if(v){[].slice.call(box.querySelectorAll(":scope>.m.ev")).forEach(function(m){alist.insertBefore(m,alist.firstChild)})}
+    else{var all=[].slice.call(box.children).concat([].slice.call(alist.children));all.sort(function(a,b){return (+a.dataset.t||0)-(+b.dataset.t||0)});all.forEach(function(m){box.appendChild(m)})}
+    var b=bar&&bar.querySelector(".spl");if(b)b.setAttribute("aria-pressed",v);
+    box.scrollTop=box.scrollHeight;
+  }
   function dockUi(){
     bar=el("div","dbar");
-    bar.innerHTML='<span class="st" title="Streamer.bot"><i></i><span>Connecting…</span></span><span class="flt"></span><span class="sz"><button type="button" data-z="-1" aria-label="Smaller text">A−</button><button type="button" data-z="1" aria-label="Bigger text">A+</button></span>';
+    bar.innerHTML='<span class="st" title="Streamer.bot"><i></i><span>Connecting…</span></span><span class="flt"></span><button type="button" class="spl" aria-pressed="false" title="Show activity in its own panel">Split</button><span class="sz"><button type="button" data-z="-1" aria-label="Smaller text">A−</button><button type="button" data-z="1" aria-label="Bigger text">A+</button></span>';
     var f=bar.querySelector(".flt");
-    [["all","All"],["twitch","Twitch"],["kick","Kick"],["youtube","YouTube"]].forEach(function(x){var b=el("button");b.type="button";b.dataset.f=x[0];b.textContent=x[1];f.appendChild(b)});
+    [["all","All"],["twitch","Twitch"],["kick","Kick"],["youtube","YouTube"]].forEach(function(x){var b=el("button");b.type="button";b.dataset.f=x[0];b.title=x[1];b.setAttribute("aria-label","Show "+x[1]);
+      if(x[0]==="all")b.textContent="All";else b.appendChild(pfEl(x[0]));f.appendChild(b)});
     function paint(){f.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===dockF)});
-      document.documentElement.className=document.documentElement.className.replace(/ f-\w+/,"")+" f-"+dockF;box.style.setProperty("--fs",dockFs+"px")}
+      document.documentElement.className=document.documentElement.className.replace(/ f-\w+/,"")+" f-"+dockF;box.style.setProperty("--fs",dockFs+"px");alist.style.setProperty("--fs",dockFs+"px");
+      document.documentElement.style.setProperty("--ahf",ahf)}
     f.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;dockF=b.dataset.f;saveDock();paint();box.scrollTop=box.scrollHeight;newBtn.hidden=true});
     bar.querySelector(".sz").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;dockFs=Math.max(11,Math.min(28,dockFs+(+b.dataset.z)));saveDock();paint();box.scrollTop=box.scrollHeight});
     document.body.appendChild(bar);
+    // activity panel, shown when the dock is split
+    act=el("div","act");act.innerHTML='<div class="ahd"><span>Activity</span><button type="button" class="clr">Clear</button></div><div class="alist"></div><div class="grip" title="Drag to resize"></div>';
+    alist=act.querySelector(".alist");document.body.appendChild(act);
+    bar.querySelector(".spl").addEventListener("click",function(){setSplit(!split);saveDock()});
+    act.querySelector(".clr").addEventListener("click",function(){alist.innerHTML="";[].slice.call(box.querySelectorAll(":scope>.m.ev")).forEach(function(m){m.remove()});evStore=[];try{localStorage.removeItem("cc_dock_ev")}catch(e){}});
+    var grip=act.querySelector(".grip");
+    grip.addEventListener("pointerdown",function(e){e.preventDefault();grip.setPointerCapture(e.pointerId);
+      function mv(ev){ahf=Math.max(.15,Math.min(.75,(ev.clientY-44)/Math.max(1,innerHeight-96)));document.documentElement.style.setProperty("--ahf",ahf)}
+      function up(){grip.removeEventListener("pointermove",mv);grip.removeEventListener("pointerup",up);saveDock();box.scrollTop=box.scrollHeight}
+      grip.addEventListener("pointermove",mv);grip.addEventListener("pointerup",up)});
     newBtn=el("button","newb");newBtn.type="button";newBtn.textContent="↓ New messages";newBtn.hidden=true;document.body.appendChild(newBtn);
     newBtn.addEventListener("click",function(){box.scrollTop=box.scrollHeight;newBtn.hidden=true});
     box.addEventListener("scroll",function(){if(atBottom())newBtn.hidden=true});
@@ -655,7 +689,7 @@ function overlay(){
       send({request:"DoAction",id:id,action:{name:"Combined Chat Send"},args:{message:t,platform:dockTo}});
       inp.value="";note.hidden=true;box.scrollTop=box.scrollHeight;newBtn.hidden=true});
     document.body.appendChild(note);document.body.appendChild(cp);
-    paint();
+    paint();setSplit(split);
   }
   function tell(t){if(!note)return;note.textContent=t;note.hidden=false;clearTimeout(note._t);note._t=setTimeout(function(){note.hidden=true},9000)}
   function sent(m){var r=pendSend[m.id];if(!r)return;clearTimeout(r.timer);delete pendSend[m.id];
@@ -706,7 +740,9 @@ function overlay(){
       add({src:"kick",name:"pixelpete",login:"pixelpete",text:"!loadout",color:"#FFB020",badges:[],id:"",d:{},avatar:"",internal:false})}
     for(var k=0;k<6;k++)next();setInterval(next,1800)}
   read();
-  if(cfg.dock)dockUi();
+  if(cfg.dock){dockUi();
+    if(!cfg.demo){try{evStore=JSON.parse(localStorage.getItem("cc_dock_ev")||"[]");if(!Array.isArray(evStore))evStore=[]}catch(e){evStore=[]}
+      restoring=true;evStore.forEach(function(a){if(a&&a.name&&EVCAT[a.type])evLine(a)});restoring=false;box.scrollTop=box.scrollHeight}}
   if(cfg.demo){status(true,"Preview");demo();return}
   connect();
 }
