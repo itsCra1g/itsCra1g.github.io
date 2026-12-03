@@ -186,18 +186,18 @@ html.dock.split.act-bottom .newb{bottom:calc(64px + (100vh - var(--top,44px) - 5
 html.dock.cdown .newb{bottom:auto;top:calc(var(--top,44px) + 12px)}
 html.dock.split.cdown:not(.act-bottom) .newb{top:calc(var(--top,44px) + 12px + (100vh - var(--top,44px) - 52px)*var(--ahf,.38))}
 /* stream stats strip */
-.stats{position:fixed;top:44px;left:0;right:0;display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;background:#0E1015;border-bottom:1px solid #1C2028;z-index:2;font:600 12px var(--text)}
+.stats{position:fixed;top:44px;left:0;right:0;display:flex;flex-wrap:wrap;gap:7px;padding:7px 8px;background:#0E1015;border-bottom:1px solid #1C2028;z-index:2;font:600 15px var(--text)}
 .stats[hidden]{display:none}
-.stile{display:flex;align-items:center;gap:9px;min-width:0;background:#151922;border:1px solid #1C2028;border-left:3px solid var(--pc);border-radius:8px;padding:4px 9px 4px 7px;color:#C3CAD5;white-space:nowrap}
-.stile .pf{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;background:var(--pc);flex:0 0 auto}
-.stile .pf svg{width:10px;height:10px;fill:#fff}.stile.kk .pf svg{fill:#000}
+.stile{display:flex;align-items:center;gap:11px;min-width:0;background:#151922;border:1px solid #1C2028;border-left:3px solid var(--pc);border-radius:9px;padding:6px 11px 6px 9px;color:#C3CAD5;white-space:nowrap}
+.stile .pf{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:var(--pc);flex:0 0 auto}
+.stile .pf svg{width:13px;height:13px;fill:#fff}.stile.kk .pf svg{fill:#000}
 .stile .sv{display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
-.stile .sv svg{width:13px;height:13px;fill:none;stroke:#8A94A6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.stile .vw{font:700 14px var(--text);color:#fff}.stile .vw svg{stroke:#FF5C5C}
-.stile.off .vw{font:600 12px var(--text);color:#5C6577}.stile.off .vw svg{stroke:#5C6577}
+.stile .sv svg{width:16px;height:16px;fill:none;stroke:#8A94A6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.stile .vw{font:700 18px var(--text);color:#fff}.stile .vw svg{stroke:#FF5C5C}
+.stile.off .vw{font:600 15px var(--text);color:#5C6577}.stile.off .vw svg{stroke:#5C6577}
 .stile .sv.z{color:#5C6577}
-.stats .tot{display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:rgba(77,163,255,.12);border:1px solid rgba(77,163,255,.35);color:#fff;font:700 14px var(--text)}
-.stats .tot small{font:600 11px var(--text);color:#8FC3FF;text-transform:uppercase;letter-spacing:.04em}
+.stats .tot{display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:9px;background:rgba(77,163,255,.12);border:1px solid rgba(77,163,255,.35);color:#fff;font:700 18px var(--text)}
+.stats .tot small{font:600 13px var(--text);color:#8FC3FF;text-transform:uppercase;letter-spacing:.04em}
 .dbar .gear{display:grid;place-items:center;width:30px;height:28px;padding:0}.dbar .gear svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
 .dbar .gear[aria-expanded=true]{color:#fff;border-color:#4DA3FF}
 .dset{position:fixed;top:calc(var(--top,44px) + 4px);right:8px;width:min(300px,calc(100vw - 16px));background:#151922;border:1px solid #2A303B;border-radius:12px;padding:10px 12px;box-shadow:0 12px 32px rgba(0,0,0,.6);z-index:5;display:flex;flex-direction:column;gap:12px;font:600 12px var(--text);color:#C3CAD5}
@@ -425,7 +425,7 @@ public class CPHInline
 "use strict";
 var GLOWS=[["platform","Platform colours"],["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
 var BOTS=["streamelements","streamlabs","nightbot","moobot","fossabot","wizebot","soundalerts","sery_bot","botrixoficial","kicbot","streamerbot","commanderroot"];
-var BASE=location.origin+location.pathname+"?v=14";   // the version stops browsers and OBS using an old cached copy
+var BASE=location.origin+location.pathname+"?v=15";   // the version stops browsers and OBS using an old cached copy
 var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
