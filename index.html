@@ -59,6 +59,10 @@ a.card:hover{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc-soft),0 20px
 .chips button[aria-pressed=true]{color:#000;background:var(--acc);border-color:var(--acc)}
 .nores{display:none;margin-top:28px;color:var(--mute)}
 .card .sbt{font:700 10px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#C9A7FF;background:rgba(169,112,255,.16);border-radius:6px;padding:2px 6px}
+.fbintro{margin:0 0 16px;max-width:46em}
+.tally{background:var(--tile);border:1px solid var(--edge);border-radius:20px;padding:18px 18px 6px;max-width:46em;overflow:hidden}
+.tally iframe{display:block;border:0;width:100%;min-height:300px}
+.fbalt{font-size:14px;color:var(--mute);margin:12px 0 0}
 footer{margin-top:56px;font-size:13.5px;color:var(--mute)}
 </style>
 </head>
@@ -67,7 +71,7 @@ footer{margin-top:56px;font-size:13.5px;color:var(--mute)}
   <div class="eyebrow">itsCRA1G</div>
   <h1>Free tools for streamers.</h1>
   <p class="lead">Guides, tools, OBS overlays, Streamer.bot actions and Stream Deck plugins I've built for my own streams, shared for yours. All free.</p>
-  <nav class="jump"><a href="start/">Start here</a><a href="#guides">Guides</a><a href="#tools">Tools</a><a href="#overlays">OBS overlays</a><a href="#sb">Streamer.bot actions</a><a href="#deck">Stream Deck plugins</a></nav>
+  <nav class="jump"><a href="start/">Start here</a><a href="#guides">Guides</a><a href="#tools">Tools</a><a href="#overlays">OBS overlays</a><a href="#sb">Streamer.bot actions</a><a href="#deck">Stream Deck plugins</a><a href="#feedback">Feedback</a></nav>
 
   <a class="start" href="start/"><img src="start/img/logo.png?v=1" alt=""><div><span class="badge new">New to streaming?</span><h2>Start here</h2><p>A step-by-step path through everything on this site: get set up, look the part, go live properly, build a community and grow. Tick things off as you go.</p></div><span class="arr">→</span></a>
 
@@ -145,6 +149,13 @@ footer{margin-top:56px;font-size:13.5px;color:var(--mute)}
     </div>
   </section>
 
+  <section id="feedback">
+    <div class="sh"><h2>Feedback and ideas</h2><span>No account needed</span></div>
+    <p class="fbintro">Something broken, an idea for one of the tools, or a tool you wish existed? Tell me here. For Camo Grind or Pilot, use the form on <a href="camo-grind/#feedback">Camo Grind's page</a> or <a href="pilot/#feedback">Pilot's page</a> instead.</p>
+    <div class="tally"><iframe data-tally-src="https://tally.so/embed/9NDr41?alignLeft=1&amp;hideTitle=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="760" frameborder="0" marginheight="0" marginwidth="0" title="itsCRA1G hub feedback"></iframe></div>
+    <p class="fbalt">Form not showing? <a href="https://tally.so/r/9NDr41" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+  </section>
+
   <footer>Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. Not affiliated with Elgato, Activision, Spotify, Streamer.bot, OBS, Twitch, Kick or Discord.</footer>
 </div>
 <script>
@@ -168,5 +179,7 @@ document.getElementById("clearq").addEventListener("click",function(e){e.prevent
 })();
 </script>
 <script src="follow.js?v=2"></script>
+<script src="https://tally.so/widgets/embed.js" async onload="Tally.loadEmbeds()"></script>
+<script>/* if the widget script is blocked, still load the form */setTimeout(function(){document.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(f){f.src=f.dataset.tallySrc})},2500)</script>
 </body>
 </html>
