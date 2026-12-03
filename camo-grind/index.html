@@ -99,6 +99,10 @@ footer{border-top:1px solid var(--edge);padding-block:40px 60px;color:var(--mute
 footer .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:18px}
 footer p{max-width:60em}
 .getit{display:inline-block;margin-top:20px;font:700 15px var(--text,Inter,sans-serif);color:#000;background:var(--acc,#4DA3FF);text-decoration:none;padding:12px 18px;border-radius:10px}.getit:hover{color:#000;background:#8CC4FF}
+/* feedback */
+.tally{background:var(--tile);border:1px solid var(--edge);border-radius:16px;padding:18px 18px 6px;max-width:46em;margin:6px 0 14px;overflow:hidden}
+.tally iframe{display:block;border:0;width:100%;min-height:300px}
+.fbalt{font-size:14px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -106,7 +110,7 @@ footer p{max-width:60em}
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/logo.png" alt="">Camo Grind</a>
     <nav aria-label="Guide sections">
-      <a href="#install">Install</a><a href="#keys">Keys</a><a href="#first-run">First run</a><a href="#obs">OBS</a><a href="#pictures">Pictures</a><a href="#look">Look</a><a href="#updates">Updates</a><a href="#help">Help</a>
+      <a href="#install">Install</a><a href="#keys">Keys</a><a href="#first-run">First run</a><a href="#obs">OBS</a><a href="#pictures">Pictures</a><a href="#look">Look</a><a href="#updates">Updates</a><a href="#help">Help</a><a href="#feedback">Feedback</a>
     </nav>
     <a class="kofi" href="https://ko-fi.com/itscra1g" target="_blank" rel="noopener">Tip on Ko-fi</a>
   </div>
@@ -276,6 +280,13 @@ footer p{max-width:60em}
   </table></div>
 </section>
 
+<section id="feedback">
+  <div class="sec-head"><span class="num">09</span><h2>Feedback and bug reports</h2></div>
+  <p>Camo Grind is made by one streamer and tested on one stream, so your reports make it better for everyone. Wrong challenge, missing weapon, something broken, or an idea: tell me here. No account needed.</p>
+  <div class="tally"><iframe data-tally-src="https://tally.so/embed/KplRD8?alignLeft=1&amp;hideTitle=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Camo Grind feedback"></iframe></div>
+  <p class="fbalt">Form not showing? <a href="https://tally.so/r/KplRD8" target="_blank" rel="noopener">Open it in a new tab</a>. Prefer GitHub? <a href="https://github.com/itsCra1g/camo-grind-data/issues/new" target="_blank" rel="noopener">Open an issue</a>.</p>
+</section>
+
 </main>
 
 <footer>
@@ -305,5 +316,7 @@ if("IntersectionObserver" in window){
 }
 </script>
 <script src="../follow.js?v=2"></script>
+<script src="https://tally.so/widgets/embed.js" async onload="Tally.loadEmbeds()"></script>
+<script>/* if the widget script is blocked, still load the form */setTimeout(function(){document.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(f){f.src=f.dataset.tallySrc})},2500)</script>
 </body>
 </html>
