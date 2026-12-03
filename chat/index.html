@@ -148,7 +148,7 @@ html.ov.dir-top #ovr{-webkit-mask-image:none;mask-image:none}
 .ov-classic .m.ev{border-left:3px solid rgb(var(--gr))}
 /* chat dock */
 html.ov.dock,html.ov.dock body{background:#0B0C0F!important;color:#E8ECF2}
-html.ov.dock #ovr{top:44px;bottom:52px;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;-webkit-mask-image:none;mask-image:none;padding:6px 6px 16px;gap:1px;scrollbar-width:thin;scrollbar-color:#2A303B transparent}
+html.ov.dock #ovr{top:var(--top,44px);bottom:52px;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;-webkit-mask-image:none;mask-image:none;padding:6px 6px 16px;gap:1px;scrollbar-width:thin;scrollbar-color:#2A303B transparent}
 html.ov.dock:not(.cdown) #ovr>:first-child,html.dock:not(.cdown) .alist>:first-child{margin-top:auto}
 .dock .m{font-size:1em;padding:.3em .5em;border-radius:6px;animation:none}
 .dock .m:hover{background:#151922}
@@ -177,20 +177,34 @@ html.dock.f-twitch #ovr>.m:not([data-p=twitch]),html.dock.f-kick #ovr>.m:not([da
 .dbar .flt .pf{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;vertical-align:-3px}
 .dbar .flt .pf svg{width:10px;height:10px}.dbar .pf.tw{background:#9146FF}.dbar .pf.tw svg,.dbar .pf.yt svg{fill:#fff}.dbar .pf.kk{background:#53FC18}.dbar .pf.yt{background:#FF0033}
 .act{display:none}
-html.dock.split .act{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:44px;height:calc((100vh - 96px)*var(--ahf,.38));background:#0E1015;z-index:1}
-html.ov.dock.split #ovr{top:calc(44px + (100vh - 96px)*var(--ahf,.38))}
+html.dock.split .act{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:var(--top,44px);height:calc((100vh - var(--top,44px) - 52px)*var(--ahf,.38));background:#0E1015;z-index:1}
+html.ov.dock.split #ovr{top:calc(var(--top,44px) + (100vh - var(--top,44px) - 52px)*var(--ahf,.38))}
 html.dock.split.act-bottom .act{top:auto;bottom:52px}
-html.ov.dock.split.act-bottom #ovr{top:44px;bottom:calc(52px + (100vh - 96px)*var(--ahf,.38))}
+html.ov.dock.split.act-bottom #ovr{top:var(--top,44px);bottom:calc(52px + (100vh - var(--top,44px) - 52px)*var(--ahf,.38))}
 html.dock.act-bottom .grip{order:-1;border-top:0;border-bottom:1px solid #2A303B}
-html.dock.split.act-bottom .newb{bottom:calc(64px + (100vh - 96px)*var(--ahf,.38))}
-html.dock.cdown .newb{bottom:auto;top:56px}
-html.dock.split.cdown:not(.act-bottom) .newb{top:calc(56px + (100vh - 96px)*var(--ahf,.38))}
+html.dock.split.act-bottom .newb{bottom:calc(64px + (100vh - var(--top,44px) - 52px)*var(--ahf,.38))}
+html.dock.cdown .newb{bottom:auto;top:calc(var(--top,44px) + 12px)}
+html.dock.split.cdown:not(.act-bottom) .newb{top:calc(var(--top,44px) + 12px + (100vh - var(--top,44px) - 52px)*var(--ahf,.38))}
+/* stream stats strip */
+.stats{position:fixed;top:44px;left:0;right:0;display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;background:#0E1015;border-bottom:1px solid #1C2028;z-index:2;font:600 12px var(--text)}
+.stats[hidden]{display:none}
+.stile{display:flex;align-items:center;gap:9px;min-width:0;background:#151922;border:1px solid #1C2028;border-left:3px solid var(--pc);border-radius:8px;padding:4px 9px 4px 7px;color:#C3CAD5;white-space:nowrap}
+.stile .pf{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;background:var(--pc);flex:0 0 auto}
+.stile .pf svg{width:10px;height:10px;fill:#fff}.stile.kk .pf svg{fill:#000}
+.stile .sv{display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.stile .sv svg{width:13px;height:13px;fill:none;stroke:#8A94A6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.stile .vw{font:700 14px var(--text);color:#fff}.stile .vw svg{stroke:#FF5C5C}
+.stile.off .vw{font:600 12px var(--text);color:#5C6577}.stile.off .vw svg{stroke:#5C6577}
+.stile .sv.z{color:#5C6577}
+.stats .tot{display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:rgba(77,163,255,.12);border:1px solid rgba(77,163,255,.35);color:#fff;font:700 14px var(--text)}
+.stats .tot small{font:600 11px var(--text);color:#8FC3FF;text-transform:uppercase;letter-spacing:.04em}
 .dbar .gear{display:grid;place-items:center;width:30px;height:28px;padding:0}.dbar .gear svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
 .dbar .gear[aria-expanded=true]{color:#fff;border-color:#4DA3FF}
-.dset{position:fixed;top:48px;right:8px;width:min(300px,calc(100vw - 16px));background:#151922;border:1px solid #2A303B;border-radius:12px;padding:10px 12px;box-shadow:0 12px 32px rgba(0,0,0,.6);z-index:5;display:flex;flex-direction:column;gap:12px;font:600 12px var(--text);color:#C3CAD5}
+.dset{position:fixed;top:calc(var(--top,44px) + 4px);right:8px;width:min(300px,calc(100vw - 16px));background:#151922;border:1px solid #2A303B;border-radius:12px;padding:10px 12px;box-shadow:0 12px 32px rgba(0,0,0,.6);z-index:5;display:flex;flex-direction:column;gap:12px;font:600 12px var(--text);color:#C3CAD5}
 .dset .row{display:flex;flex-direction:column;gap:6px}
 .dset .sg,.dset .sz{display:flex;gap:4px;align-items:center}
 .dset button{font:600 12px var(--text);color:#C3CAD5;background:#0B0C0F;border:1px solid #2A303B;border-radius:7px;padding:5px 9px;cursor:pointer}
+.dset .rst{align-self:flex-start}
 .dset button[aria-pressed=true]{color:#fff;border-color:#4DA3FF;background:rgba(77,163,255,.16)}
 .dset .fsv{min-width:28px;text-align:center;color:#fff}
 .act .ahd{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 2px;font:700 11px var(--text);letter-spacing:1.4px;text-transform:uppercase;color:#8A94A6}
@@ -329,6 +343,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
           <li>Type a name, like <code>Chat</code>, and paste the link into <strong>URL</strong>.</li>
           <li>Press <strong>Apply</strong>, then drag the dock wherever you want it.</li>
         </ol>
+        <p><strong>Stream stats:</strong> along the top of the dock, each platform shows live viewers, plus new followers, subs and bits, Kicks or Super Chats this stream, with a combined viewer total. The counts start fresh when you go live (a dropped stream that's back within 10 minutes keeps them), and the cog has Show/Hide and a manual reset. Viewer numbers update whenever Streamer.bot sends them, usually every few minutes.</p>
         <p><strong>In the dock:</strong> filter by platform at the top, and press <strong>Split</strong> to move subs, raids, redeems, Super Chats and the rest into their own Activity panel above the chat (drag the bar between them to resize it). The last 60 events stay there even after OBS restarts. You can also use the cog to change the text size, show or hide mod actions (bans, timeouts, unbans and deleted messages, with who did it when the platform says), put the Activity panel at the top or bottom, and choose whether new messages appear at the bottom or the top. Scroll up to read back and it stops moving until you jump back down. Deleted messages are crossed out instead of vanishing, and !commands and bot messages show faded, so you still see everything.</p>
         <p class="hint">The dock uses your connection settings and hidden names from step 2. Your style doesn't change it.</p>
         <h3>Type in chat from the dock</h3>
@@ -410,7 +425,7 @@ public class CPHInline
 "use strict";
 var GLOWS=[["platform","Platform colours"],["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
 var BOTS=["streamelements","streamlabs","nightbot","moobot","fossabot","wizebot","soundalerts","sery_bot","botrixoficial","kicbot","streamerbot","commanderroot"];
-var BASE=location.origin+location.pathname+"?v=13";   // the version stops browsers and OBS using an old cached copy
+var BASE=location.origin+location.pathname+"?v=14";   // the version stops browsers and OBS using an old cached copy
 var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
@@ -422,7 +437,7 @@ if(/^ov/.test(document.documentElement.className)){overlay();return}
 setup();
 
 function overlay(){
-  var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={},split=false,ahf=.38,actPos="top",cDir="up",modOn=true,act=null,alist=null,evStore=[],restoring=false;
+  var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={},split=false,ahf=.38,actPos="top",cDir="up",modOn=true,statsOn=true,act=null,alist=null,evStore=[],restoring=false;
   var EVCAT={follow:"follow",ytsub:"follow",sub:"sub",resub:"sub",member:"sub",milestone:"sub",gift:"gift",bomb:"gift",ytgift:"gift",cheer:"tip",kicks:"tip",superchat:"tip",sticker:"tip",raid:"raid",redeem:"redeem",streak:"streak",ban:"mod",timeout:"mod",unban:"mod",untimeout:"mod",deleted:"mod",cleared:"mod"};
   function read(){
     var p=new URLSearchParams(location.hash.slice(1));
@@ -436,7 +451,7 @@ function overlay(){
       hide:(p.get("hide")||"").toLowerCase().split(",").map(function(x){return x.trim().replace(/^@/,"")}).filter(Boolean),
       h:p.get("h")||"127.0.0.1",port:p.get("p")||"8080",pw:p.get("pw")||"",demo:p.get("demo")==="1",max:60,dock:dock};
     if(dock){cfg.ev=["follow","sub","gift","tip","raid","redeem","streak","mod"];cfg.ttl=0;cfg.max=300;cfg.dir="up";cfg.ly="dock";cfg.o=1;cfg.pf=cfg.av=cfg.bd=cfg.col=true;
-      try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(["all","twitch","kick","youtube"].indexOf(ds.to)>=0)dockTo=ds.to;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs;split=!!ds.split;if(ds.ap==="bottom")actPos="bottom";if(ds.cd==="down")cDir="down";if(ds.mod===false)modOn=false;if(ds.ahf>=.15&&ds.ahf<=.75)ahf=ds.ahf}catch(e){}
+      try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(["all","twitch","kick","youtube"].indexOf(ds.to)>=0)dockTo=ds.to;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs;split=!!ds.split;if(ds.ap==="bottom")actPos="bottom";if(ds.cd==="down")cDir="down";if(ds.mod===false)modOn=false;if(ds.stats===false)statsOn=false;if(ds.ahf>=.15&&ds.ahf<=.75)ahf=ds.ahf}catch(e){}
       cfg.fs=dockFs}
     document.documentElement.className="ov ov-"+cfg.ly+" dir-"+cfg.dir+(dock?" dock f-"+dockF:"");box.style.setProperty("--fs",cfg.fs+"px");
   }
@@ -662,6 +677,7 @@ function overlay(){
     streak:'<path d="M12 21c-3.9 0-7-2.8-7-6.6 0-2.9 1.8-4.9 3.6-6.6.2 1.8 1 3 2.2 3.6C10.6 8 12 5 14.6 3c-.3 2.7.8 4.6 2.3 6.3 1.4 1.5 2.1 3.2 2.1 5.1C19 18.2 15.9 21 12 21z"/>',
     redeem:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M8.5 10.5h5a2 2 0 0 1 0 4h-5"/>'};
   function evLine(a){
+    if(cfg.dock&&!restoring)tally(a);
     var cat=EVCAT[a.type];if(!cat||cfg.ev.indexOf(cat)<0||!a.name||cat==="mod"&&!modOn)return;
     var m=el("div","m ev ev-"+cat);glowFor(m,a.src);m.dataset.p=a.src;if(cat==="mod"){m.style.setProperty("--gr","255,107,107");m.style.setProperty("--g","#FF6B6B")}
     var head=el("span","head");
@@ -706,8 +722,60 @@ function overlay(){
       modLine(to?"timeout":"ban",{dur:secs});
     }
   }
+  // ---------- stream stats (dock) ----------
+  // Viewers come from Streamer.bot's viewer-count events; follows, subs and tips are counted from this stream's events
+  var strip=null,STK="cc_dock_stats",ST={};
+  try{ST=JSON.parse(localStorage.getItem(STK)||"{}")||{}}catch(e){ST={}}
+  function sp0(p){return ST[p]||(ST[p]={v:null,live:null,f:0,s:0,b:0,k:0,m:0,cur:"",seen:0,off:0,start:0,t:Date.now()})}
+  function stSave(){if(cfg.demo)return;try{localStorage.setItem(STK,JSON.stringify(ST))}catch(e){}}
+  function topPx(){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top"))||44}
+  function fitTop(){var h=strip&&!strip.hidden?strip.offsetHeight:0;document.documentElement.style.setProperty("--top",(44+h)+"px")}
+  function statReset(p){(p==="all"?["twitch","kick","youtube"]:[p]).forEach(function(k){var o=sp0(k);o.f=o.s=o.b=o.k=o.m=0;o.cur="";o.t=Date.now()});stSave();drawStats()}
+  function tally(a){var o=sp0(a.src),n=a.amount||0;o.seen=Date.now();
+    switch(a.type){
+      case "follow":case "ytsub":o.f++;break;
+      case "sub":case "resub":case "member":case "milestone":case "gift":o.s++;break;
+      case "bomb":case "ytgift":o.s+=n||1;break;
+      case "cheer":o.b+=n;break;
+      case "kicks":o.k+=n;break;
+      case "superchat":case "sticker":{var mm=String(a.money||"").match(/[\d.,]+/);if(mm){o.m+=parseFloat(mm[0].replace(/,/g,""))||0;if(!o.cur)o.cur=String(a.money).replace(/[\d.,\s]+/g,"").trim()}break}
+    }
+    stSave();drawStats()}
+  // a stream counts as new after 10 minutes offline, so a dropped stream that comes straight back keeps its counts
+  function streamUp(p,d){var o=sp0(p),st=Date.parse(d&&d.startedAt||"")||0;o.seen=Date.now();
+    if(o.live!==true&&(o.off?Date.now()-o.off>6e5:Date.now()-o.t>108e5))statReset(p);
+    o.live=true;o.off=0;if(st)o.start=st;stSave();drawStats()}
+  function streamDown(p,d){var o=sp0(p),st=Date.parse(d&&d.startedAt||"")||0;
+    if(p==="kick"&&st&&o.start&&st<o.start-1000)return;   // Kick sometimes sends a late "offline" for the stream before a drop
+    o.live=false;o.off=Date.now();o.v=null;stSave();drawStats()}
+  function statEvent(src,type,d){
+    if(type==="ViewerCountUpdate"||type==="StatisticsUpdated"){var n=num(d.viewerCount,d.viewers,d.concurrentViewers,d.viewer_count);
+      if(d.viewerCount==null&&d.concurrentViewers==null&&d.viewers==null)return true;var o=sp0(src);o.v=n;o.seen=Date.now();if(o.live===null||o.live===false&&n>0){o.live=true;o.off=0}stSave();drawStats();return true}
+    if(type==="StreamOnline"||type==="BroadcastStarted"){streamUp(src,d);return true}
+    if(type==="StreamOffline"||type==="BroadcastEnded"){streamDown(src,d);return true}
+    return false}
+  var SVI={eye:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>',f:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    s:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',t:'<path d="M12 2.5l7 7.5-7 11.5L5 10z"/><path d="M5 10h14"/>'};
+  function fmt(n){return n>=1e4?(n/1e3).toFixed(n>=1e5?0:1).replace(/\.0$/,"")+"k":String(n)}
+  function sv(icon,val,title,zero){var x=el("span","sv"+(zero?" z":""));x.title=title;x.innerHTML='<svg viewBox="0 0 24 24">'+SVI[icon]+'</svg>';x.appendChild(document.createTextNode(val));return x}
+  function drawStats(){if(!strip)return;
+    var ps=["twitch","kick","youtube"].filter(function(p){var o=ST[p];return p!=="youtube"||(o&&(o.seen||o.v!=null))});
+    strip.hidden=!statsOn;strip.innerHTML="";
+    if(statsOn){var tot=0,nl=0;
+      ps.forEach(function(p){var o=sp0(p),P=PL[p],t=el("div","stile "+P.c+(o.live===false?" off":""));t.style.setProperty("--pc","#"+P.col);
+        var ic=el("span","pf");ic.innerHTML=P.svg;t.appendChild(ic);
+        var v=o.live===false?"Offline":o.v==null?"–":fmt(o.v);if(o.live!==false&&o.v!=null){tot+=o.v;nl++}
+        var w=sv("eye",v,P.n+" viewers right now");w.classList.add("vw");t.appendChild(w);
+        t.appendChild(sv("f","+"+o.f,(p==="youtube"?"New subscribers":"New followers")+" this stream",!o.f));
+        t.appendChild(sv("s","+"+o.s,(p==="youtube"?"New members":"Subs")+" this stream (gifts included)",!o.s));
+        if(p==="twitch"&&o.b)t.appendChild(sv("t",fmt(o.b),"Bits this stream"));
+        if(p==="kick"&&o.k)t.appendChild(sv("t",fmt(o.k),"Kicks this stream"));
+        if(p==="youtube"&&o.m)t.appendChild(sv("t",(o.cur||"")+o.m.toFixed(2).replace(/\.00$/,""),"Super Chats this stream"));
+        strip.appendChild(t)});
+      if(nl>1){var tt=el("div","tot");tt.title="Everyone watching, all platforms";tt.innerHTML="<small>Total</small>";tt.appendChild(document.createTextNode(fmt(tot)));strip.insertBefore(tt,strip.firstChild)}}
+    fitTop()}
   // ---------- dock controls ----------
-  function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({f:dockF,fs:dockFs,to:dockTo,split:split,ahf:ahf,ap:actPos,cd:cDir,mod:modOn}))}catch(e){}}
+  function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({f:dockF,fs:dockFs,to:dockTo,split:split,ahf:ahf,ap:actPos,cd:cDir,mod:modOn,stats:statsOn}))}catch(e){}}
   function order(t,list){list.sort(function(a,b){return (+a.dataset.t||0)-(+b.dataset.t||0)});if(cDir==="down")list.reverse();list.forEach(function(m){t.appendChild(m)})}
   function layout(){var h=document.documentElement.classList;h.toggle("act-bottom",actPos==="bottom");h.toggle("cdown",cDir==="down");
     if(newBtn)newBtn.textContent=cDir==="down"?"↑ New messages":"↓ New messages";
@@ -727,14 +795,17 @@ function overlay(){
     sp.innerHTML='<div class="row"><span>Text size</span><span class="sz"><button type="button" data-z="-1" aria-label="Smaller text">A−</button><b class="fsv"></b><button type="button" data-z="1" aria-label="Bigger text">A+</button></span></div>'+
       '<div class="row"><span>Newest messages</span><span class="sg" data-k="cd"><button type="button" data-v="up">At the bottom</button><button type="button" data-v="down">At the top</button></span></div>'+
       '<div class="row"><span>Mod actions (bans, timeouts, deletes)</span><span class="sg" data-k="mod"><button type="button" data-v="on">Show</button><button type="button" data-v="off">Hide</button></span></div>'+
+      '<div class="row"><span>Stream stats at the top</span><span class="sg" data-k="stats"><button type="button" data-v="on">Show</button><button type="button" data-v="off">Hide</button></span><button type="button" class="rst">Reset this stream\u2019s counts</button></div>'+
       '<div class="row"><span>Activity panel (when split)</span><span class="sg" data-k="ap"><button type="button" data-v="top">Top</button><button type="button" data-v="bottom">Bottom</button></span></div>';
     document.body.appendChild(sp);
     var gear=bar.querySelector(".gear");
     gear.addEventListener("click",function(){sp.hidden=!sp.hidden;gear.setAttribute("aria-expanded",!sp.hidden)});
     document.addEventListener("click",function(e){if(!sp.hidden&&!sp.contains(e.target)&&!gear.contains(e.target)){sp.hidden=true;gear.setAttribute("aria-expanded","false")}});
     function paintSet(){sp.querySelector(".fsv").textContent=dockFs;
-      sp.querySelectorAll(".sg").forEach(function(g){var v=g.dataset.k==="cd"?cDir:g.dataset.k==="mod"?(modOn?"on":"off"):actPos;g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)})})}
+      sp.querySelectorAll(".sg").forEach(function(g){var v=g.dataset.k==="cd"?cDir:g.dataset.k==="mod"?(modOn?"on":"off"):g.dataset.k==="stats"?(statsOn?"on":"off"):actPos;g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)})})}
     sp.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var g=b.closest(".sg");
+      if(b.classList.contains("rst")){statReset("all");b.textContent="Counts reset";setTimeout(function(){b.textContent="Reset this stream\u2019s counts"},1500);return}
+      if(g&&g.dataset.k==="stats"){statsOn=b.dataset.v==="on";saveDock();paintSet();drawStats();return}
       if(g){if(g.dataset.k==="cd")cDir=b.dataset.v;else if(g.dataset.k==="mod"){modOn=b.dataset.v==="on";[].slice.call(document.querySelectorAll(".m.ev-mod")).forEach(function(m){m.hidden=!modOn})}else actPos=b.dataset.v;saveDock();paintSet();layout();return}
       if(b.dataset.z){dockFs=Math.max(11,Math.min(28,dockFs+(+b.dataset.z)));saveDock();paint();paintSet();toNewest(box)}});
     var f=bar.querySelector(".flt");
@@ -745,6 +816,8 @@ function overlay(){
       document.documentElement.style.setProperty("--ahf",ahf)}
     f.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;dockF=b.dataset.f;saveDock();paint();toNewest(box);toNewest(alist);newBtn.hidden=true});
     document.body.appendChild(bar);
+    strip=el("div","stats");strip.hidden=true;document.body.appendChild(strip);
+    if(window.ResizeObserver)new ResizeObserver(fitTop).observe(strip);
     // activity panel, shown when the dock is split
     act=el("div","act");act.innerHTML='<div class="ahd"><span>Activity</span><button type="button" class="clr">Clear</button></div><div class="alist"></div><div class="grip" title="Drag to resize"></div>';
     alist=act.querySelector(".alist");document.body.appendChild(act);
@@ -752,7 +825,7 @@ function overlay(){
     act.querySelector(".clr").addEventListener("click",function(){alist.innerHTML="";[].slice.call(box.querySelectorAll(":scope>.m.ev")).forEach(function(m){m.remove()});evStore=[];try{localStorage.removeItem("cc_dock_ev")}catch(e){}});
     var grip=act.querySelector(".grip");
     grip.addEventListener("pointerdown",function(e){e.preventDefault();grip.setPointerCapture(e.pointerId);
-      function mv(ev){var y=actPos==="bottom"?innerHeight-52-ev.clientY:ev.clientY-44;ahf=Math.max(.15,Math.min(.75,y/Math.max(1,innerHeight-96)));document.documentElement.style.setProperty("--ahf",ahf)}
+      function mv(ev){var tp=topPx(),y=actPos==="bottom"?innerHeight-52-ev.clientY:ev.clientY-tp;ahf=Math.max(.15,Math.min(.75,y/Math.max(1,innerHeight-tp-52)));document.documentElement.style.setProperty("--ahf",ahf)}
       function up(){grip.removeEventListener("pointermove",mv);grip.removeEventListener("pointerup",up);saveDock();toNewest(box)}
       grip.addEventListener("pointermove",mv);grip.addEventListener("pointerup",up)});
     newBtn=el("button","newb");newBtn.type="button";newBtn.textContent="↓ New messages";newBtn.hidden=true;document.body.appendChild(newBtn);
@@ -784,13 +857,15 @@ function overlay(){
     ["Twitch","ChatMessageDeleted"],["Twitch","ChatCleared"],["Twitch","UserTimedOut"],["Twitch","UserBanned"],["Kick","ChatMessageDeleted"],["Kick","UserTimedOut"],["Kick","UserBanned"],
     ["YouTube","MessageDeleted"],["YouTube","UserBanned"],["YouTube","UserTimedout"]];
   var MODS=[["Twitch","UserUnbanned"],["Twitch","UserUntimedOut"]];
+  var STATS=[["Twitch","ViewerCountUpdate"],["Twitch","StreamOnline"],["Twitch","StreamOffline"],["Kick","ViewerCountUpdate"],["Kick","StreamOnline"],["Kick","StreamOffline"],
+    ["YouTube","StatisticsUpdated"],["YouTube","BroadcastStarted"],["YouTube","BroadcastEnded"]];
   var EVS=[["Twitch","Follow"],["Twitch","Sub"],["Twitch","ReSub"],["Twitch","GiftSub"],["Twitch","GiftBomb"],["Twitch","Cheer"],["Twitch","Raid"],["Twitch","RewardRedemption"],["Twitch","WatchStreak"],["Kick","RewardRedemption"],
     ["Kick","Follow"],["Kick","Subscription"],["Kick","Resubscription"],["Kick","GiftSubscription"],["Kick","MassGiftSubscription"],["Kick","KicksGifted"],
     ["YouTube","NewSubscriber"],["YouTube","NewSponsor"],["YouTube","MemberMileStone"],["YouTube","MembershipGift"],["YouTube","SuperChat"],["YouTube","SuperSticker"]];
   function subscribe(){
     if(live)return;live=true;status(true,"Connected");
     // one request per event, so an event a Streamer.bot version doesn't have can't block the others
-    CHAT.concat(cfg.ev.length?EVS:[],cfg.dock?MODS:[]).forEach(function(e,i){var ev={};ev[e[0]]=[e[1]];send({request:"Subscribe",id:"cc-"+i,events:ev})});
+    CHAT.concat(cfg.ev.length?EVS:[],cfg.dock?MODS.concat(STATS):[]).forEach(function(e,i){var ev={};ev[e[0]]=[e[1]];send({request:"Subscribe",id:"cc-"+i,events:ev})});
   }
   function connect(){
     live=false;
@@ -804,6 +879,7 @@ function overlay(){
       var src=String(m.event.source||"").toLowerCase(),type=String(m.event.type||"");
       if(!PL[src])return;
       if(type==="ChatMessage"||(src==="youtube"&&type==="Message"))add(norm(src,m.data));
+      else if(cfg.dock&&statEvent(src,type,m.data))return;
       else if(/delet|clear|ban|timeout|timedout|untimed/i.test(type))moderation(src,type,m.data);
       else handleEv(src,type,m.data);
     };
@@ -824,6 +900,8 @@ function overlay(){
     for(var k=0;k<6;k++)next();setInterval(next,1800)}
   read();
   if(cfg.dock){dockUi();
+    if(cfg.demo)ST={twitch:{v:142,live:true,f:12,s:4,b:500,k:0,m:0,cur:"",seen:1,off:0,start:0,t:0},kick:{v:38,live:true,f:6,s:5,b:0,k:100,m:0,cur:"",seen:1,off:0,start:0,t:0},youtube:{v:21,live:true,f:3,s:1,b:0,k:0,m:5,cur:"£",seen:1,off:0,start:0,t:0}};
+    drawStats();
     if(!cfg.demo){try{evStore=JSON.parse(localStorage.getItem("cc_dock_ev")||"[]");if(!Array.isArray(evStore))evStore=[]}catch(e){evStore=[]}
       restoring=true;evStore.forEach(function(a){if(a&&a.name&&EVCAT[a.type])evLine(a)});restoring=false;toNewest(box);toNewest(alist)}}
   if(cfg.demo){status(true,"Preview");demo();return}
