@@ -50,6 +50,14 @@ a.card:hover{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc-soft),0 20px
 .start p{margin:0;font-size:15px;max-width:40em}
 .start .arr{margin-left:auto;font:700 30px "Space Grotesk",sans-serif;color:var(--acc);padding-left:8px}
 @media (max-width:560px){.start{flex-direction:column;align-items:flex-start}.start .arr{display:none}}
+.helpers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 26px}
+.helper{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;border:1px solid var(--edge);background:var(--tile);color:inherit;text-decoration:none;min-width:0;transition:border-color .15s,background .15s}
+.helper:hover{border-color:var(--edge2);background:var(--tile2)}
+.helper img{width:48px;height:48px;border-radius:12px;flex:0 0 auto}
+.helper b{display:block;font:700 16px "Space Grotesk",Inter,sans-serif;color:var(--fg);margin-bottom:2px}
+.helper span{display:block;font-size:13.5px;color:var(--mute);line-height:1.4}
+.helper .go{margin-left:auto;font:700 20px "Space Grotesk",sans-serif;color:var(--acc);padding-left:6px}
+@media (max-width:640px){.helpers{grid-template-columns:1fr}}
 .tools-bar{margin-top:30px;display:flex;flex-direction:column;gap:12px}
 .find{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .find input{flex:1 1 260px;min-width:0;font:500 15px Inter,sans-serif;color:var(--fg);background:var(--tile);border:1px solid var(--edge2);border-radius:12px;padding:11px 14px}
@@ -75,7 +83,10 @@ footer{margin-top:56px;font-size:13.5px;color:var(--mute)}
 
   <a class="start" href="start/"><img src="start/img/logo.png?v=1" alt=""><div><span class="badge new">New to streaming?</span><h2>Start here</h2><p>A step-by-step path through everything on this site: get set up, look the part, go live properly, build a community and grow. Tick things off as you go.</p></div><span class="arr">→</span></a>
 
-  <p class="lead" style="font-size:15px;margin:-6px 0 18px">Using a few of these? <a href="profile/">Set up your profile</a> once and every tool fills itself in. Overlays not reacting? Run the <a href="check/">Streamer.bot Check</a>.</p>
+  <div class="helpers">
+    <a class="helper" href="profile/"><img src="profile/img/logo.png?v=1" alt=""><div><b>My Profile</b><span>Fill in your name, colour and socials once. Every tool fills itself in.</span></div><span class="go">→</span></a>
+    <a class="helper" href="check/"><img src="check/img/logo.png?v=1" alt=""><div><b>Streamer.bot Check</b><span>Overlays not reacting? Test your Streamer.bot setup in one click.</span></div><span class="go">→</span></a>
+  </div>
   <div id="follow-hero"></div>
 
   <div class="tools-bar">

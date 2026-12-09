@@ -263,9 +263,18 @@ function report(h,p,R,opened,auth){
     else{warn++;li(B,"warn","Streamer.bot "+ver,"Kick needs version 1.0 or newer.","In Streamer.bot open <b>Menu → Check for Updates</b>.",["https://streamer.bot/downloads","Download"])}}
   // platforms
   var bc=R.bc||{},pf=bc.platforms||{},conn=Array.isArray(bc.connected)?bc.connected.map(norm):null,any=0;
-  PLS.forEach(function(x){var k=x[0],d=pf[k]||pf[x[1]]||null,user=d&&(d.broadcastUserName||d.broadcastUser||d.broadcastUserLogin||d.name);
+  // Streamer.bot doesn't name the broadcaster the same way for every platform, so look through what it sent
+  function findUser(d){if(!d||typeof d!=="object")return "";
+    var keys=["broadcastUserName","broadcastUser","broadcastUserLogin","displayName","userName","username","login","slug","channelName","name"],q=[[d,0]];
+    while(q.length){var it=q.shift(),o=it[0];
+      for(var i=0;i<keys.length;i++){var v=o[keys[i]];if(typeof v==="string"&&v.trim()&&!/^\d+$/.test(v))return v.trim()}
+      if(it[1]<3)for(var k in o)if(o[k]&&typeof o[k]==="object")q.push([o[k],it[1]+1])}
+    return ""}
+  function profileHandle(k){try{var s=(P&&P.socials)||[];for(var i=0;i<s.length;i++)if(s[i].p===k&&s[i].h)return String(s[i].h).replace(/^@/,"")}catch(e){}return ""}
+  PLS.forEach(function(x){var k=x[0],d=pf[k]||pf[x[1]]||pf[x[1].toLowerCase()]||null,user=findUser(d);
     var on=conn?conn.indexOf(k)>=0:!!user;
-    if(on){any++;li(B,"ok",x[1]+" connected",user?"Logged in as "+user+".":"")}
+    var ph=!user&&on?profileHandle(k):"";
+    if(on){any++;li(B,"ok",x[1]+" connected",user?"Logged in as "+user+".":ph?"Your channel: "+ph+" (from your profile).":"")}
     else li(B,"off",x[1]+" not connected","Fine if you don't stream there.",k==="kick"?"To add it: <b>Platforms → Kick</b>, log in as the broadcaster, then connect Kick on the streamer.bot website (Account Settings → Connections) and restart Streamer.bot.":k==="youtube"?"To add it: <b>Platforms → YouTube</b> and sign in with Google.":"To add it: <b>Platforms → Twitch → Accounts</b> and log in your broadcaster account.",["../streamerbot/","How to"])});
   if(!any){bad++;B.lastChild.className="it bad"}
   // actions
