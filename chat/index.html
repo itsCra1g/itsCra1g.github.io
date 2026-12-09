@@ -324,6 +324,85 @@ html.dock.f-twitch .alist>.m:not([data-p=twitch]),html.dock.f-kick .alist>.m:not
 h3{font:700 20px/1.25 var(--display);color:var(--fg);margin:26px 0 10px}
 pre.code{font:13px/1.5 var(--mono);color:var(--fg);background:var(--tile);border:1px solid var(--edge);border-radius:12px;padding:14px;overflow-x:auto;max-height:340px;margin:10px 0}
 .evrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 14px}
+
+/* ===== Pilot 2 polish layer (v2.18) ===== */
+html.ov.dock{--d0:#060708;--d1:#0B0C0F;--d2:#111318;--d3:#171A21;--hl:#1C2028;--ed:#262B35;--mu:#8A94A6;--fg:#E8ECF2;--ac:#4DA3FF;--acr:77,163,255;--bot:96px}
+html.ov.dock,html.ov.dock body{background:var(--d0)!important}
+html.ov.dock *{scrollbar-width:thin;scrollbar-color:#2A303B transparent}
+/* header */
+.dbar{height:44px;background:var(--d1);border-bottom:1px solid var(--hl);gap:6px;padding:0 8px 0 12px}
+.dbar .brandc{font:700 15px "Space Grotesk",Inter,sans-serif;color:var(--fg);letter-spacing:.01em}
+.dbar .st{gap:6px;font:600 11px var(--text);color:var(--mu)}
+.dbar .st i{width:7px;height:7px;box-shadow:0 0 0 3px rgba(255,176,32,.15)}
+.dbar .st.ok i{box-shadow:0 0 0 3px rgba(61,220,151,.16),0 0 8px rgba(61,220,151,.7)}
+.dbar .st.ok span{display:none}
+.dbar .flt{gap:2px;background:var(--d0);border:1px solid var(--hl);border-radius:10px;padding:2px}
+.dbar .flt button{border:0;border-radius:8px;padding:4px 8px;height:26px;color:var(--mu);background:transparent;display:inline-flex;align-items:center;gap:5px}
+.dbar .flt button:hover{color:var(--fg);background:var(--d3)}
+.dbar .flt button[aria-pressed=true]{background:var(--d3);color:#fff;box-shadow:inset 0 0 0 1px rgba(var(--acr),.55),0 0 12px rgba(var(--acr),.18)}
+.dbar .flt .cnt{margin-left:0}
+.dbar .spl,.dbar .gear{border:1px solid var(--hl);background:transparent;color:var(--mu);height:30px;border-radius:9px}
+.dbar .spl{padding:0 10px}.dbar .spl:hover,.dbar .gear:hover{color:var(--fg);border-color:var(--ed)}
+.dbar .spl[aria-pressed=true],.dbar .gear[aria-expanded=true]{color:#fff;border-color:rgba(var(--acr),.6);background:rgba(var(--acr),.12)}
+.dbar .gear{width:32px}
+/* top block */
+.dtop{background:var(--d1);border-bottom:1px solid var(--hl)}
+.dtop .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:6px;padding:8px 8px 0;background:transparent;font:600 13px var(--text)}
+.stats .tot{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;padding:0 2px;background:none;border:0;border-radius:0;font:700 20px "Space Grotesk",Inter,sans-serif;color:#fff;line-height:1.2}
+.stats .tot small{font:700 10px var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.stats .tot small:last-child{letter-spacing:.02em;text-transform:none;font:500 11.5px var(--text);margin-left:auto}
+.stats .tot i{display:none}
+.stile{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:8px 10px 7px;background:linear-gradient(180deg,var(--d3),var(--d2));border:1px solid var(--hl);border-left:1px solid var(--hl);border-radius:12px;position:relative;overflow:hidden;white-space:normal}
+.stile:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--pc);box-shadow:0 0 10px var(--pc)}
+.stile .r1{display:flex;align-items:center;gap:7px;min-width:0}
+.stile .r2{display:flex;flex-wrap:wrap;gap:2px 9px;font:600 12px var(--text);color:#C3CAD5}
+.stile .pf{width:18px;height:18px;border-radius:5px}.stile .pf svg{width:11px;height:11px}
+.stile .vw{font:700 21px "Space Grotesk",Inter,sans-serif;letter-spacing:-.01em;line-height:1}
+.stile .vw svg{width:14px;height:14px;stroke:#FF5C5C}
+.stile .pk{margin-left:auto;font:600 10.5px var(--text);color:var(--mu);white-space:nowrap;align-self:center}
+.stile .r2 .sv svg{width:12px;height:12px}
+.stile.off .vw{font:600 14px var(--text)}
+/* tools row */
+.dtl{padding:8px;gap:6px}
+.dtl input{height:32px;background:var(--d0);border-color:var(--hl);border-radius:10px}
+.dtl input:focus{border-color:rgba(var(--acr),.7);box-shadow:0 0 0 3px rgba(var(--acr),.15)}
+.dtl .vb{height:32px;border-radius:10px;border-color:var(--hl);color:var(--mu);background:transparent}
+.dtl .vb:hover{color:var(--fg);border-color:var(--ed)}
+.dtl .vb[aria-pressed=true]{color:#fff;border-color:rgba(var(--acr),.6);background:rgba(var(--acr),.12)}
+.onst{margin:0 8px 8px;border:1px solid rgba(255,77,77,.4);border-radius:10px;background:linear-gradient(90deg,rgba(255,77,77,.14),rgba(255,77,77,.04))}
+/* chat */
+html.ov.dock #ovr{padding:8px 6px 18px;gap:2px}
+.dock .m{padding:.36em .55em;border-radius:8px;line-height:1.45}
+.dock .m:hover{background:var(--d2)}
+.dock .m .ts{font-size:.72em;color:#4C5566}
+.dock .m .who{font-weight:700}
+.dock .m.ev{background:linear-gradient(90deg,rgba(var(--gr),.16),rgba(var(--gr),.04) 70%);border-left:0;box-shadow:inset 3px 0 0 rgb(var(--gr));border-radius:10px;margin:4px 0;padding:.5em .7em}
+.dock .m.ev.big{border:1px solid rgba(var(--gr),.7);box-shadow:inset 3px 0 0 rgb(var(--gr)),0 0 14px rgba(var(--gr),.35);border-radius:12px}
+.dock .m.sys{color:var(--mu)}
+.newb{bottom:calc(var(--bot) + 12px);background:var(--ac);box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 16px rgba(var(--acr),.35)}
+/* activity split */
+html.dock.split .act{background:var(--d1)}
+.grip{background:var(--d0);border-top:1px solid var(--hl);border-bottom:1px solid var(--hl)}
+.act .ahd{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:.14em}
+/* compose */
+.cmp{background:var(--d1);border-top:1px solid var(--hl);padding:8px;row-gap:7px;align-content:center}
+.cmp .to{gap:2px;background:var(--d0);border:1px solid var(--hl);border-radius:10px;padding:2px;width:100%;box-sizing:border-box}
+.cmp .to button{flex:1 1 0;justify-content:center;height:26px;border:0;border-radius:8px;color:var(--mu);background:transparent}
+.cmp .to button:hover{color:var(--fg)}
+.cmp .to button[aria-pressed=true]{background:var(--d3);color:#fff;box-shadow:inset 0 0 0 1px rgba(var(--acr),.55),0 0 12px rgba(var(--acr),.18)}
+.cmp input{height:36px;background:var(--d0);border-color:var(--hl);border-radius:10px;padding:0 12px}
+.cmp input:focus{border-color:rgba(var(--acr),.7);box-shadow:0 0 0 3px rgba(var(--acr),.15)}
+.cmp button[type=submit],.cmp>button:last-child{height:36px;border-radius:10px;padding:0 16px;box-shadow:0 0 14px rgba(var(--acr),.3)}
+/* panels and menus */
+.vpan{background:var(--d0);padding:8px}
+.vpan h4{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:.14em}
+.vpan .vr,.qpan .qi{background:var(--d2);border-color:var(--hl);border-radius:10px}
+.vpan .vr:hover{border-color:rgba(var(--acr),.6);background:var(--d3)}
+.mmenu,.dset{background:var(--d2);border-color:var(--ed);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.02)}
+.mmenu .mh{font-family:"Space Grotesk",Inter,sans-serif;font-size:15px}
+.mmenu button,.dset button{background:var(--d0);border-color:var(--hl);border-radius:9px}
+.mmenu .pri{background:var(--ac);border-color:var(--ac);color:#000;box-shadow:0 0 14px rgba(var(--acr),.3)}
+.mmenu .hist{background:var(--d0);border-color:var(--hl);border-radius:9px}
 </style>
 <script>/* keep the Streamer.bot link alive: if it stops answering, drop it so the overlay reconnects.
    Also checks Streamer.bot confirms each event subscription; if it doesn't (e.g. it was still starting up), ask again, then reconnect. */
@@ -621,7 +700,7 @@ public class CPHInline
 "use strict";
 var GLOWS=[["platform","Platform colours"],["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
 var BOTS=["streamelements","streamlabs","nightbot","moobot","fossabot","wizebot","soundalerts","sery_bot","botrixoficial","kicbot","streamerbot","commanderroot"];
-var BASE=location.origin+location.pathname+"?v=19";   // the version stops browsers and OBS using an old cached copy
+var BASE=location.origin+location.pathname+"?v=20";   // the version stops browsers and OBS using an old cached copy
 var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
@@ -1038,17 +1117,18 @@ function overlay(){
     strip.hidden=!statsOn;strip.innerHTML="";
     if(statsOn){var tot=0,nl=0;
       ps.forEach(function(p){var o=sp0(p),P=PL[p],t=el("div","stile "+P.c+(o.live===false?" off":""));t.style.setProperty("--pc","#"+P.col);
-        var ic=el("span","pf");ic.innerHTML=P.svg;t.appendChild(ic);
+        var r1=el("div","r1"),r2=el("div","r2");t.appendChild(r1);t.appendChild(r2);
+        var ic=el("span","pf");ic.innerHTML=P.svg;r1.appendChild(ic);
         var v=o.live===false?"Offline":o.v==null?"–":fmt(o.v);if(o.live!==false&&o.v!=null){tot+=o.v;nl++}
-        var w=sv("eye",v,P.n+" viewers right now");w.classList.add("vw");t.appendChild(w);
-        if(o.pk&&o.live!==false){var pk=el("span","pk");pk.title="Most viewers at once this stream";pk.textContent="peak "+fmt(o.pk);t.appendChild(pk)}
-        t.appendChild(sv("f","+"+o.f,(p==="youtube"?"New subscribers":"New followers")+" this stream",!o.f));
-        t.appendChild(sv("s","+"+o.s,(p==="youtube"?"New members":"Subs")+" this stream (gifts included)",!o.s));
-        if(p==="twitch"&&o.b)t.appendChild(sv("t",fmt(o.b),"Bits this stream"));
-        if(p==="kick"&&o.k)t.appendChild(sv("t",fmt(o.k),"Kicks this stream"));
-        if(p==="youtube"&&o.m)t.appendChild(sv("t",(o.cur||"")+o.m.toFixed(2).replace(/\.00$/,""),"Super Chats this stream"));
-        strip.appendChild(t)});
-      if(nl>1){var tt=el("div","tot");tt.title="Everyone watching, all platforms";tt.innerHTML="<small>Total</small>";tt.appendChild(document.createTextNode(fmt(tot)));strip.insertBefore(tt,strip.firstChild)}}
+        var w=sv("eye",v,P.n+" viewers right now");w.classList.add("vw");r1.appendChild(w);
+        if(o.pk&&o.live!==false){var pk=el("span","pk");pk.title="Most viewers at once this stream";pk.textContent="peak "+fmt(o.pk);r2._pk=pk}
+        r2.appendChild(sv("f","+"+o.f,(p==="youtube"?"New subscribers":"New followers")+" this stream",!o.f));
+        r2.appendChild(sv("s","+"+o.s,(p==="youtube"?"New members":"Subs")+" this stream (gifts included)",!o.s));
+        if(p==="twitch"&&o.b)r2.appendChild(sv("t",fmt(o.b),"Bits this stream"));
+        if(p==="kick"&&o.k)r2.appendChild(sv("t",fmt(o.k),"Kicks this stream"));
+        if(p==="youtube"&&o.m)r2.appendChild(sv("t",(o.cur||"")+o.m.toFixed(2).replace(/\.00$/,""),"Super Chats this stream"));
+        if(r2._pk)r2.appendChild(r2._pk);strip.appendChild(t)});
+      if(nl>1){var tt=el("div","tot");tt.title="Everyone watching, all platforms";tt.innerHTML="<small>Watching now</small><i></i>";tt.appendChild(document.createTextNode(fmt(tot)));tt.appendChild(Object.assign(el("small"),{textContent:"across "+nl+" platforms"}));strip.insertBefore(tt,strip.firstChild)}}
     fitTop()}
   // ---------- dock controls ----------
   function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({f:dockF,fs:dockFs,to:dockTo,split:split,ahf:ahf,ap:actPos,cd:cDir,mod:modOn,stats:statsOn}))}catch(e){}}
@@ -1065,7 +1145,7 @@ function overlay(){
   }
   function dockUi(){
     bar=el("div","dbar");
-    bar.innerHTML='<span class="st" title="Streamer.bot"><i></i><span>Connecting…</span></span><span class="flt"></span><button type="button" class="spl" aria-pressed="false" title="Show activity in its own panel">Split</button><button type="button" class="gear" aria-label="Dock settings" aria-expanded="false" title="Dock settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>';
+    bar.innerHTML='<span class="brandc">Chat</span><span class="st" title="Streamer.bot"><i></i><span>Connecting…</span></span><span class="flt"></span><button type="button" class="spl" aria-pressed="false" title="Show activity in its own panel">Split</button><button type="button" class="gear" aria-label="Dock settings" aria-expanded="false" title="Dock settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>';
     // settings panel
     var sp=el("div","dset");sp.hidden=true;
     sp.innerHTML='<div class="row"><span>Text size</span><span class="sz"><button type="button" data-z="-1" aria-label="Smaller text">A−</button><b class="fsv"></b><button type="button" data-z="1" aria-label="Bigger text">A+</button></span></div>'+
