@@ -1,6 +1,7 @@
 // Credits for Streamer.bot, free from itsCRA1G (itscra1g.github.io/credits)
 // Collects everyone who took part this stream, and hands the list to the Credits overlay.
 // v2 (Nov 2026): counts Twitch gift bombs, and keeps the list when the stream drops and comes back.
+// v3 (Dec 2026): YouTube chatters, subscribers, members, gifted memberships and Super Chats.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -31,9 +32,20 @@ public class CPHInline
         string ev = EventName();
         string user = Arg("user", Arg("userName", ""));
         long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-        if (ev.Contains("StreamOffline")) { CPH.SetGlobalVar(Var + "offAt", now, true); return true; }
-        if (ev.Contains("StreamOnline")) { if (NewStream(now)) Reset(); return true; }
+        if (ev.Contains("StreamOffline") || ev.Contains("BroadcastEnded")) { CPH.SetGlobalVar(Var + "offAt", now, true); return true; }
+        if (ev.Contains("StreamOnline") || ev.Contains("BroadcastStarted")) { if (NewStream(now)) Reset(); return true; }
         if (user == "" || Ignored(user)) return true;
+
+        if (ev.Contains("YouTube"))
+        {
+            if (ev.Contains("NewSubscriber")) { Bump("follows", user, 1); return true; }         // a YouTube subscriber is like a follow
+            if (ev.Contains("Sponsor") || ev.Contains("MileStone") || ev.Contains("Milestone")) { Bump("subs", user, 1); return true; }   // members are like subs
+            if (ev.Contains("Received")) return true;                                             // one per recipient; the gift event counts them
+            if (ev.Contains("Gift")) { Bump("gifts", user, Math.Max(1, Num("count", Num("gifts", Num("total"))))); return true; }
+            if (ev.Contains("SuperChat") || ev.Contains("SuperSticker")) { Bump("tips", user, Pennies()); return true; }
+            if (ev.Contains("Message")) { Bump("chat", user, 1); return true; }
+            return true;
+        }
 
         if (ev.Contains("GiftBomb"))
         {
@@ -89,6 +101,20 @@ public class CPHInline
             catch (Exception) { }
         }
         return Arg("__source", Arg("triggerName", "")).Replace(" ", "");
+    }
+
+    // A Super Chat's value in pennies/cents, so bigger ones sort higher. Currencies are added as they come.
+    private int Pennies()
+    {
+        double v;
+        string d = Arg("decimalAmount", "");
+        if (d != "" && double.TryParse(d, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out v)) return Math.Max(1, (int)Math.Round(v * 100));
+        long micro;
+        if (long.TryParse(Arg("microAmount", ""), out micro) && micro > 0) return Math.Max(1, (int)(micro / 10000));
+        var sb = new StringBuilder();
+        foreach (char c in Arg("amount", "")) if (char.IsDigit(c) || c == '.') sb.Append(c);
+        if (double.TryParse(sb.ToString(), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out v)) return Math.Max(1, (int)Math.Round(v * 100));
+        return 1;
     }
 
     // A stream that drops and comes back keeps its credits. Only clear the list when you've been

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Squad Picker: pick viewers to play with, from Twitch and Kick chat</title>
-<meta name="description" content="A free squad picker for OBS by itsCRA1G: viewers type !join with their in-game ID, you press Pick, and a slot-machine reveal picks your squad fairly. Twitch and Kick.">
+<title>Squad Picker: pick viewers to play with, from Twitch, Kick and YouTube chat</title>
+<meta name="description" content="A free squad picker for OBS by itsCRA1G: viewers type !join with their in-game ID, you press Pick, and a slot-machine reveal picks your squad fairly. Twitch, Kick and YouTube.">
 <meta property="og:title" content="Squad Picker: pick viewers to play with, fairly">
-<meta property="og:description" content="Viewers type !join with their in-game ID and a slot-machine reveal picks your squad. Twitch and Kick. Free, by itsCRA1G.">
+<meta property="og:description" content="Viewers type !join with their in-game ID and a slot-machine reveal picks your squad. Twitch, Kick and YouTube. Free, by itsCRA1G.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itsCRA1G">
 <meta property="og:url" content="https://itscra1g.github.io/squad/">
@@ -137,7 +137,7 @@ html.ov #ovr{display:block;position:fixed;left:0;top:0;width:640px;transform-ori
 .sq .pool span.new{animation:chipIn .5s cubic-bezier(.2,1.3,.4,1)}
 @keyframes chipIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .sq .pool span.more{color:#AEB6C4;background:transparent}
-.sq .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}.dot.tw{background:#9146FF}.dot.kk{background:#53FC18}
+.sq .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}.dot.tw{background:#9146FF}.dot.kk{background:#53FC18}.dot.yt{background:#FF0033}
 .sq .slotw{margin-top:16px}
 .sq .slotl{font:700 12px var(--text);letter-spacing:.16em;color:#AEB6C4;text-transform:uppercase;margin-bottom:7px}
 .sq .slot{position:relative;height:84px;border-radius:16px;background:rgba(0,0,0,.45);border:1px solid rgba(var(--gr),.35);display:grid;place-items:center;overflow:hidden}
@@ -161,7 +161,7 @@ html.ov #ovr{display:block;position:fixed;left:0;top:0;width:640px;transform-ori
 .sq .pl .nm{display:flex;align-items:center;gap:8px;font:700 22px/1.15 var(--display);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sq .pl .id{font:600 15px/1.3 var(--mono);color:rgb(var(--gr));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .sq .pf{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;flex:0 0 auto}
-.sq .pf svg{width:12px;height:12px}.sq .pf.tw{background:#9146FF}.sq .pf.tw svg{fill:#fff}.sq .pf.kk{background:#53FC18}.sq .pf.kk svg{fill:#000}
+.sq .pf svg{width:12px;height:12px}.sq .pf.tw{background:#9146FF}.sq .pf.tw svg{fill:#fff}.sq .pf.kk{background:#53FC18}.sq .pf.kk svg{fill:#000}.sq .pf.yt{background:#FF0033}.sq .pf.yt svg{fill:#fff}
 @media (prefers-reduced-motion:reduce){.sq.in,.sq .pl.new,.sq .pool span.new,.sq .reel.spin{animation:none}}
 
 /* ---------- dock ---------- */
@@ -222,8 +222,8 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
     <div class="eyebrow">Free OBS overlay + dock · by itsCRA1G</div>
     <h1>Pick viewers to play with, fairly.</h1>
     <p class="lead">Viewers type <code>!join</code> with their in-game ID, you press Pick, and the overlay spins through the names and lands on your squad. People who've already played go to the back, so everyone gets a turn.</p>
-    <div class="chips"><span class="chip">Twitch + Kick</span><span class="chip">Gamertags with !join</span><span class="chip">Slot-machine reveal</span><span class="chip">Extra luck for subs and VIPs</span><span class="chip">OBS dock</span></div>
-  <p class="sbnew" style="margin:16px 0 0;font-size:14.5px;color:var(--mute,#8A94A6)">Twitch and Kick together need <a href="../streamerbot/">Streamer.bot</a>. Twitch only works without it.</p>
+    <div class="chips"><span class="chip">Twitch + Kick + YouTube</span><span class="chip">Gamertags with !join</span><span class="chip">Slot-machine reveal</span><span class="chip">Extra luck for subs and VIPs</span><span class="chip">OBS dock</span></div>
+  <p class="sbnew" style="margin:16px 0 0;font-size:14.5px;color:var(--mute,#8A94A6)">Kick and YouTube need <a href="../streamerbot/">Streamer.bot</a>. Twitch only works without it.</p>
   </div>
   <div class="stage"><iframe id="heroFrame" title="Squad Picker preview" tabindex="-1"></iframe></div>
 </div></div>
@@ -231,14 +231,14 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
 <main class="wrap">
   <section id="setup">
     <div class="sec-head"><span class="num">1</span><h2>Connect it to chat</h2></div>
-    <div class="seg" id="modeSeg" style="margin-bottom:18px"><button data-v="sb" aria-pressed="true">Streamer.bot: Twitch + Kick</button><button data-v="tw" aria-pressed="false">Twitch only: no Streamer.bot</button></div>
+    <div class="seg" id="modeSeg" style="margin-bottom:18px"><button data-v="sb" aria-pressed="true">Streamer.bot: Twitch, Kick, YouTube</button><button data-v="tw" aria-pressed="false">Twitch only: no Streamer.bot</button></div>
 
     <div id="sbBox">
-      <p>The overlay reads <code>!join</code> straight from Streamer.bot (1.0 or later), connected to Twitch, Kick or both. A small action posts the picks in chat and links the dock to the overlay.</p>
+      <p>The overlay reads <code>!join</code> straight from Streamer.bot (1.0 or later), connected to Twitch, Kick, YouTube or any mix. A small action posts the picks in chat and links the dock to the overlay.</p>
       <div id="impBox">
         <ol class="steps">
-          <li>In Streamer.bot, press <strong>Import</strong> (top of the window), paste this into <strong>Import String</strong> and press <strong>Import</strong>. It adds one action, <code>Squad Picker</code>.
-            <textarea id="sqImp" class="code imp" readonly rows="3" aria-label="Squad Picker import string" style="margin-top:8px"></textarea>
+          <li>In Streamer.bot, press <strong>Import</strong> (top of the window), paste this into <strong>Import String</strong> and press <strong>Import</strong>. It adds one action, <code>Squad Picker</code>. Made it by hand before? Delete your old <code>Squad Picker</code> action first, so there's only one.
+            <textarea id="sqImp" class="code imp" readonly rows="3" aria-label="Squad Picker import string" style="margin-top:8px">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</textarea>
             <button class="btn ghost" type="button" data-copy="sqImp" style="margin-top:8px">Copy import string</button></li>
           <li>Open <strong>Servers/Clients → WebSocket Server</strong>, tick <strong>Auto Start</strong> and press <strong>Start Server</strong>. Already done this for another overlay here? Then skip it.</li>
         </ol>
@@ -351,20 +351,20 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
       <tr><th>What you see</th><th>What to do</th></tr>
       <tr><td>Nobody can join</td><td>Open it first (dock or <code>!squad open</code>). Check the overlay is in OBS and its source is on.</td></tr>
       <tr><td>The dock says it can't find the overlay</td><td>The dock talks to the overlay, so the overlay must be loaded in OBS. With Streamer.bot, check the <code>Squad Picker</code> action exists and the WebSocket server is running.</td></tr>
-      <tr><td>Nothing posts in chat</td><td>Streamer.bot: check the <code>Squad Picker</code> action and that Streamer.bot is connected to Twitch/Kick. Twitch only: log in in step 1 and copy the link again.</td></tr>
-      <tr><td>Kick viewers can't join</td><td>Kick needs Streamer.bot mode, connected to Kick.</td></tr>
+      <tr><td>Nothing posts in chat</td><td>Streamer.bot: check the <code>Squad Picker</code> action and that Streamer.bot is connected to Twitch, Kick or YouTube. Twitch only: log in in step 1 and copy the link again.</td></tr>
+      <tr><td>Kick or YouTube viewers can't join</td><td>Kick and YouTube need Streamer.bot mode, connected to that platform. YouTube members get the subscriber luck.</td></tr>
       <tr><td>Twitch login says "redirect mismatch"</td><td>Use the page at itscra1g.github.io/squad/ exactly, not a saved copy.</td></tr>
     </table></div>
   </section>
 </main>
 
-<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Not affiliated with Streamer.bot, Twitch or Kick. &copy; 2026 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
+<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Not affiliated with Streamer.bot, Twitch, Kick or YouTube. &copy; 2026 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
 </div>
 
 <script type="text/plain" id="csSrc">
 // Squad Picker for Streamer.bot, free from itscra1g.github.io/squad
 // The overlay does the picking. This action does two small jobs for it:
-//   mode "say":   posts the overlay's message to Twitch and/or Kick chat
+//   mode "say":   posts the overlay's message to Twitch, Kick and YouTube chat
 //   mode "relay": passes messages between the overlay and the OBS dock
 // No triggers needed. The overlay starts it through Streamer.bot's WebSocket server.
 using System;
@@ -385,6 +385,8 @@ public class CPHInline
                 try { CPH.SendMessage(text); } catch (Exception) { }
             if (to == "" || to.Contains("kick") || to == "both")
                 try { CPH.SendKickMessage(text); } catch (Exception) { }
+            if (to == "" || to.Contains("youtube") || to == "both")
+                YouTubeSay(text);
             return true;
         }
 
@@ -405,6 +407,29 @@ public class CPHInline
         if (args.TryGetValue(key, out v) && v != null) return v.ToString();
         return "";
     }
+
+    // Streamer.bot has renamed its YouTube send method between versions, so find whichever one this install has.
+    // Does nothing if Streamer.bot isn't connected to YouTube.
+    private void YouTubeSay(string msg)
+    {
+        try
+        {
+            foreach (string name in new[] { "SendYouTubeMessageToLatestMonitored", "SendYouTubeMessage" })
+                foreach (var m in CPH.GetType().GetMethods())
+                {
+                    if (m.Name != name) continue;
+                    var ps = m.GetParameters();
+                    if (ps.Length == 0 || ps[0].ParameterType != typeof(string)) continue;
+                    if (ps.Length > 1 && ps[1].ParameterType == typeof(string)) continue;   // the version that needs a broadcast ID
+                    var call = new object[ps.Length];
+                    call[0] = msg;
+                    for (int i = 1; i < ps.Length; i++) call[i] = ps[i].HasDefaultValue ? ps[i].DefaultValue : (ps[i].ParameterType == typeof(bool) ? (object)true : null);
+                    m.Invoke(CPH, call);
+                    return;
+                }
+        }
+        catch (Exception) { }
+    }
 }
 </script>
 <script>
@@ -415,6 +440,7 @@ var BASE=location.origin+location.pathname;
 var TW_CID="zknz506nc6j1bzvv8uihyn1j84fz9z",TW_SCOPES="user:write:chat";
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
+var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var DEF_OPEN="🎮 Squad Picker is open! Type !{jw} with your in-game ID to get in.";
 var DEF_PICK="🎮 Squad picked: {names}. See you in the lobby!";
 function hx2rgb(h){return parseInt(h.slice(0,2),16)+","+parseInt(h.slice(2,4),16)+","+parseInt(h.slice(4,6),16)}
@@ -606,14 +632,14 @@ function overlay(){
   function saveAv(){try{var k=Object.keys(AV);if(k.length>500)k.slice(0,k.length-500).forEach(function(x){delete AV[x]});localStorage.setItem("sq_av",JSON.stringify(AV))}catch(e){}}
   function avatar(s){
     var url=AV[s.k]||"",fall=el("span","avi",(s.name||"?").charAt(0).toUpperCase());
-    fall.style.background=s.src==="kick"?"#2B7A0B":"#5B2DB3";
+    fall.style.background=s.src==="kick"?"#2B7A0B":s.src==="youtube"?"#B3002A":"#5B2DB3";
     if(url){var i=el("img","av");i.alt="";i.src=url;i.onerror=function(){if(i.parentNode)i.parentNode.replaceChild(fall,i)};return i}
     if(s.src==="twitch"&&s.login&&!cfg.demo&&AV[s.k]===undefined){AV[s.k]="";
       fetch("https://decapi.me/twitch/avatar/"+encodeURIComponent(s.login)).then(function(r){return r.ok?r.text():""}).then(function(t){
         t=String(t||"").trim();if(!/^https:\/\//.test(t))return;AV[s.k]=t;saveAv();render(true)}).catch(function(){})}
     return fall;
   }
-  function pf(src){var s=el("span","pf "+(src==="kick"?"kk":"tw"));s.innerHTML=src==="kick"?KK_SVG:TW_SVG;return s}
+  function pf(src){var c=src==="kick"?"kk":src==="youtube"?"yt":"tw";var s=el("span","pf "+c);s.innerHTML=c==="kk"?KK_SVG:c==="yt"?YT_SVG:TW_SVG;return s}
   function style(c){c.style.setProperty("--gr",hx2rgb(cfg.g));c.style.setProperty("--ink",lum(cfg.g)>.35?"#000":"#fff");c.style.setProperty("--o",cfg.o/100)}
   function render(keepSlot){
     var show=ST.open||ST.squad.length||ST.picking;
@@ -628,7 +654,7 @@ function overlay(){
     if(ST.open&&!ST.picking){
       var how=el("div","how");how.appendChild(document.createTextNode("Type "));how.appendChild(el("b",null,"!"+cfg.jw));how.appendChild(document.createTextNode(cfg.tg?" + your ID to play":" to play"));card.appendChild(how);
       if(cfg.list&&ST.pool.length){var pl=el("div","pool"),max=14,list=ST.pool.slice(-max);
-        list.forEach(function(p){var c=el("span",p.fresh?"new":null);c.appendChild(el("i","dot "+(p.src==="kick"?"kk":"tw")));c.appendChild(document.createTextNode(p.name));pl.appendChild(c);delete p.fresh});
+        list.forEach(function(p){var c=el("span",p.fresh?"new":null);c.appendChild(el("i","dot "+(p.src==="kick"?"kk":p.src==="youtube"?"yt":"tw")));c.appendChild(document.createTextNode(p.name));pl.appendChild(c);delete p.fresh});
         if(ST.pool.length>max)pl.appendChild(el("span","more","+"+(ST.pool.length-max)+" more"));card.appendChild(pl)}
       else if(!ST.pool.length)card.appendChild(el("div","sub","Waiting for the first player…"));
     }
@@ -645,10 +671,11 @@ function overlay(){
   /* ---- connections ---- */
   if(cfg.demo)demo();
   else if(cfg.mode==="sb"){
-    sb=SB(cfg,[["Twitch","ChatMessage"],["Kick","ChatMessage"],["General","Custom"],["Twitch","StreamOnline"],["Kick","StreamOnline"]],function(src,type,d){
+    sb=SB(cfg,[["Twitch","ChatMessage"],["Kick","ChatMessage"],["YouTube","Message"],["General","Custom"],["Twitch","StreamOnline"],["Kick","StreamOnline"],["YouTube","BroadcastStarted"]],function(src,type,d){
       if(type==="Custom"){var c=d.data&&d.data.squadPicker||d.squadPicker;if(c)link.got(c);return}
-      if(type==="StreamOnline"){if(cfg.ron&&Date.now()-(ST.last||0)>3600000){ST.pool=[];ST.squad=[];ST.played={};ST.open=false;changed()}return}
+      if(type==="StreamOnline"||type==="BroadcastStarted"){if(cfg.ron&&Date.now()-(ST.last||0)>3600000){ST.pool=[];ST.squad=[];ST.played={};ST.open=false;changed()}return}
       if(type==="ChatMessage"){var s=src.toLowerCase();if(s==="twitch"||s==="kick")onChat(norm(s,d))}
+      if(type==="Message"&&src.toLowerCase()==="youtube")onChat(norm("youtube",d));
     },function(){push()});
     link.sb=function(o){if(o.to==="dock")sb.action({mode:"relay",data:JSON.stringify(o)})};
   }else{
@@ -658,13 +685,14 @@ function overlay(){
     var m=d.message&&typeof d.message==="object"?d.message:null,u=d.user||d.sender||{};
     var name=u.name||u.displayName||u.display_name||u.username||(m&&(m.displayName||m.username))||d.displayName||d.userName||d.user_name||"";
     var login=String(u.login||u.username||u.slug||(m&&m.username)||d.userLogin||name).toLowerCase();
+    if(src==="youtube")login=String(u.id||d.userId||name);   // YouTube names aren't unique, channel IDs are
     var text=typeof d.text==="string"?d.text:m&&typeof m.message==="string"?m.message:typeof d.message==="string"?d.message:typeof d.content==="string"?d.content:"";
     var b=(u.badges||(m&&m.badges)||(u.identity&&u.identity.badges)||[]).map(function(x){return String(x.name||x.type||x.text||x.setId||"").toLowerCase()}).join(" ");
     var role=+(u.role||(m&&m.role)||0);
     var av=String(u.profilePicture||u.profileImageUrl||u.profile_pic||u.avatar||"");if(!/^https:\/\//.test(av))av="";
     return {src:src,name:name,login:login,text:text,av:av,
-      host:/broadcaster/.test(b)||role===4||!!u.isBroadcaster,mod:/moderator/.test(b)||role===3||!!(u.isModerator||u.moderator),
-      vip:/vip/.test(b)||role===2||!!(u.isVip||u.vip),sub:/subscriber|founder/.test(b)||!!(u.subscribed||u.isSubscribed||u.subscriber||(m&&m.subscriber))};
+      host:/broadcaster/.test(b)||role===4||!!(u.isBroadcaster||u.isOwner),mod:/moderator/.test(b)||role===3||!!(u.isModerator||u.moderator),
+      vip:/vip/.test(b)||role===2||!!(u.isVip||u.vip),sub:/subscriber|founder|member/.test(b)||!!(u.subscribed||u.isSubscribed||u.subscriber||u.isSponsor||(m&&m.subscriber))};
   }
   function irc(){
     if(!cfg.ch)return;var s;try{s=new WebSocket("wss://irc-ws.chat.twitch.tv:443")}catch(e){setTimeout(irc,5000);return}
@@ -683,8 +711,8 @@ function overlay(){
   /* ---- preview ---- */
   function demo(){
     var FAKE=[["twitch","NightOwlTV","NightOwl#2231",1,0],["kick","Kezza_Plays","Kezza#99812",0,1],["twitch","Morag","MoragPlays#5521",1,0],["kick","pixelpete","pete#40023",0,0],
-      ["twitch","LateShift","LateShift#7781",0,0],["twitch","ChattyCath","Cath#11420",1,0],["kick","Big_Dave","BigDave#3000",0,0],["twitch","Sniper_Sue","SueSnipes#808",0,1],
-      ["kick","Rook","Rook#12345",0,0],["twitch","AimLabAndy","Andy#6060",0,0],["twitch","TacoTuesday","Taco#2468",1,0],["kick","GrizzlyG","Grizz#1357",0,0]];
+      ["twitch","LateShift","LateShift#7781",0,0],["youtube","ChattyCath","Cath#11420",1,0],["kick","Big_Dave","BigDave#3000",0,0],["twitch","Sniper_Sue","SueSnipes#808",0,1],
+      ["youtube","Rook","Rook#12345",0,0],["twitch","AimLabAndy","Andy#6060",0,0],["twitch","TacoTuesday","Taco#2468",1,0],["kick","GrizzlyG","Grizz#1357",0,0]];
     var fi=0;
     function join(n){for(var i=0;i<n;i++){var f=FAKE[fi++%FAKE.length];onChat({src:f[0],login:f[1].toLowerCase(),name:f[1],text:"!"+cfg.jw+" "+f[2],sub:!!f[3],vip:!!f[4]})}}
     addEventListener("message",function(e){var d=e.data||{};
@@ -716,7 +744,7 @@ function dock(){
   function b(txt,cls,fn,dis){var x=el("button",cls||null,txt);x.type="button";if(dis)x.disabled=true;x.addEventListener("click",fn);return x}
   function copy(t,btn){var o=btn.textContent;var done=function(){btn.textContent="Copied";setTimeout(function(){btn.textContent=o},1200)};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});}
-  function who(p,extra){var li=el("li");var d=el("i","dot");d.style.background=p.src==="kick"?"#53FC18":"#9146FF";li.appendChild(d);
+  function who(p,extra){var li=el("li");var d=el("i","dot");d.style.background=p.src==="kick"?"#53FC18":p.src==="youtube"?"#FF0033":"#9146FF";li.appendChild(d);
     var w=el("div","w"),nm=el("b",null,p.name);if(p.pl)nm.appendChild(el("em",null,"played "+p.pl+"×"));if(p.lk>1)nm.appendChild(el("em",null,p.lk+" entries"));w.appendChild(nm);
     if(p.tag){var s=el("small",null,p.tag);s.title="Click to copy";s.style.cursor="copy";s.addEventListener("click",function(){copy(p.tag,s)});w.appendChild(s)}
     li.appendChild(w);extra.forEach(function(x){li.appendChild(x)});return li}
@@ -832,7 +860,7 @@ function setup(){
     $("lsS").value=S.ls;$("lvS").value=S.lv;$("lmS").value=S.lm;
     $("optNr").checked=!!S.nr;$("optTg").checked=!!S.tg;$("optList").checked=!!S.list;$("optSay").checked=!!S.say;$("optSnd").checked=!!S.snd;$("optRon").checked=!!S.ron;
     var jw="!"+(S.jw||"join");$("jwEx").textContent=jw;$("jwEx2").textContent=jw+" CRA1G#4815162";$("jwT").textContent=jw;
-    $("obsUrl").value=tw&&!S.ch?"Type your Twitch channel name in step 1 first":BASE+"#"+hash({});
+    $("obsUrl").value=tw&&!S.ch?"Type your Twitch channel name in step 1 first":BASE+"?v=yt1#"+hash({});
     var dp=new URLSearchParams();dp.set("dock","1");common(dp,false);$("dockUrl").value=BASE+"#"+dp.toString();
     var pf=$("prevFrame");
     if(pf.dataset.on&&pf.contentWindow)pf.contentWindow.postMessage({sqHash:hash({demo:"1"})},"*");

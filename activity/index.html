@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Activity Feed: recent Twitch and Kick supporters on stream</title>
-<meta name="description" content="A free OBS overlay by itsCRA1G that lists your latest follows, subs, gifts, cheers, Kicks and raids from Twitch and Kick together, through Streamer.bot.">
-<meta property="og:title" content="Activity Feed: Twitch and Kick supporters on stream">
-<meta property="og:description" content="Your latest follows, subs, gifts, cheers, Kicks and raids from Twitch and Kick. Free, by itsCRA1G.">
+<title>Activity Feed: recent Twitch, Kick and YouTube supporters on stream</title>
+<meta name="description" content="A free OBS overlay by itsCRA1G that lists your latest follows, subs, gifts, cheers, Kicks, raids, members and Super Chats from Twitch, Kick and YouTube together, through Streamer.bot.">
+<meta property="og:title" content="Activity Feed: Twitch, Kick and YouTube supporters on stream">
+<meta property="og:description" content="Your latest follows, subs, gifts, cheers, Kicks, raids and Super Chats from Twitch, Kick and YouTube. Free, by itsCRA1G.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itsCRA1G">
 <meta property="og:url" content="https://itscra1g.github.io/activity/">
@@ -127,7 +127,7 @@ html.ov.ly-list.up #ovr{justify-content:flex-end}
 .it .ic svg{width:1em;height:1em;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .it .pf{flex:0 0 auto;display:inline-grid;place-items:center;width:1em;height:1em;border-radius:.25em}
 .it .pf svg{width:.68em;height:.68em}
-.it .pf.tw{background:#9146FF}.it .pf.tw svg{fill:#fff}.it .pf.kk{background:#53FC18}.it .pf.kk svg{fill:#000}
+.it .pf.tw{background:#9146FF}.it .pf.tw svg{fill:#fff}.it .pf.kk{background:#53FC18}.it .pf.kk svg{fill:#000}.it .pf.yt{background:#FF0033}.it .pf.yt svg{fill:#fff}
 .it .tx{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .it .nm{font-weight:700;color:#fff}
 .it .ac{color:#C9D0DB;margin-left:.3em}
@@ -180,8 +180,8 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
   <div>
     <div class="eyebrow">Free OBS overlay · by itsCRA1G</div>
     <h1>Your latest supporters, always on screen.</h1>
-    <p class="lead">A running list of who's followed, subbed, gifted, cheered, sent Kicks or raided, from Twitch and Kick together. Show it as a stacked list in a corner or a ticker scrolling along the bottom.</p>
-    <div class="chips"><span class="chip">Twitch + Kick</span><span class="chip">List or ticker</span><span class="chip">Your own wording</span><span class="chip">Survives OBS restarts</span><span class="chip">Pairs with Alerts</span><span class="chip">No Streamer.bot action needed</span></div>
+    <p class="lead">A running list of who's followed, subbed, gifted, cheered, sent Kicks, raided, joined as a member or sent a Super Chat, from Twitch, Kick and YouTube together. Show it as a stacked list in a corner or a ticker scrolling along the bottom.</p>
+    <div class="chips"><span class="chip">Twitch, Kick + YouTube</span><span class="chip">List or ticker</span><span class="chip">Your own wording</span><span class="chip">Survives OBS restarts</span><span class="chip">Pairs with Alerts</span><span class="chip">No Streamer.bot action needed</span></div>
   <p class="sbnew" style="margin:16px 0 0;font-size:14.5px;color:var(--mute,#8A94A6)">New to Streamer.bot? <a href="../streamerbot/">Set it up first with the Streamer.bot Starter guide</a> (about 20 minutes).</p>
   </div>
   <div class="stage" id="heroStage"><iframe id="heroFrame" title="Activity feed preview" tabindex="-1"></iframe></div>
@@ -254,7 +254,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
     <div class="tw"><table>
       <tr><th>What you see</th><th>What to do</th></tr>
       <tr><td>Nothing shows</td><td>The feed starts empty and fills as people support you. If nothing appears after a follow or sub, check Streamer.bot is running, its WebSocket server is started, and it's connected to Twitch or Kick. If you changed the address, port or set a password, enter them in step 3 and copy the link again.</td></tr>
-      <tr><td>Only one platform shows</td><td>Check Streamer.bot is connected to both Twitch and Kick (Platforms tab).</td></tr>
+      <tr><td>Only one platform shows</td><td>Check Streamer.bot is connected to each platform you use: Twitch, Kick and YouTube (Platforms tab).</td></tr>
       <tr><td>Last stream's list is still there</td><td>Tick <strong>Start fresh each stream</strong>. It clears when Streamer.bot sees you go live. To clear it now, right-click the source in OBS, choose <strong>Properties</strong> and press <strong>Refresh cache of current page</strong>.</td></tr>
       <tr><td>The ticker looks squashed</td><td>Make the browser source taller, or lower the text size.</td></tr>
     </table></div>
@@ -276,12 +276,25 @@ var TYPES=[
   ["bomb","Gift bomb","Twitch + Kick","gifted {amount} subs",""],
   ["cheer","Cheer","Twitch","cheered {amount} bits","bits"],
   ["kicks","Kicks","Kick","sent {amount} Kicks","Kicks"],
-  ["raid","Raid","Twitch + Kick","raided with {amount}","viewers"]];
+  ["raid","Raid","Twitch + Kick","raided with {amount}","viewers"],
+  ["ytsub","YouTube subscriber","YouTube","subscribed",""],
+  ["member","Member","YouTube","became a member",""],
+  ["milestone","Member milestone","YouTube","member for {months} months",""],
+  ["ytgift","Gifted memberships","YouTube","gifted {amount} memberships",""],
+  ["superchat","Super Chat","YouTube","sent a {amount} Super Chat",""],
+  ["sticker","Super Sticker","YouTube","sent a {amount} Super Sticker",""]];
 var MINK={cheer:"mb",kicks:"mk",raid:"mr"};
 var BASE=location.origin+location.pathname;
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
+var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
 var ICON={
+  ytsub:'<path d="M15 14h6M18 11v6"/><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.9 2.9-6.5 6.5-6.5 1.6 0 3 .5 4.1 1.3"/>',
+  member:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/><circle cx="12" cy="12.4" r="1.6"/>',
+  milestone:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+  ytgift:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11"/><path d="M12 9c-1.5-3.5-5.5-4.5-5.5-2S10 9 12 9zm0 0c1.5-3.5 5.5-4.5 5.5-2S14 9 12 9z"/>',
+  superchat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M12 7.5v6M14 9h-3a1.2 1.2 0 0 0 0 2.4h2a1.2 1.2 0 0 1 0 2.4h-3.2"/>',
+  sticker:'<path d="M5 3h10l4 4v10a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M15 3v4h4"/><path d="M9 14c1.5 1.6 4.5 1.6 6 0M9.5 10h.01M14.5 10h.01"/>',
   follow:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   sub:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
   resub:'<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/>',
@@ -292,7 +305,8 @@ var ICON={
   raid:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.2 4.5 2.4 4.5 5.3"/>'};
 var SAMPLE={follow:["twitch","NightOwlTV",{}],sub:["kick","Kezza_Plays",{}],resub:["twitch","Morag",{months:14}],
   gift:["kick","Big_Dave",{to:"LateShift"}],bomb:["twitch","ChattyCath",{amount:10}],cheer:["twitch","pixelpete",{amount:500}],
-  kicks:["kick","Loco_Lou",{amount:100}],raid:["kick","SquadUpSam",{amount:42}]};
+  kicks:["kick","Loco_Lou",{amount:100}],raid:["kick","SquadUpSam",{amount:42}],
+  ytsub:["youtube","RetroRach",{}],member:["youtube","DougieDrops",{}],milestone:["youtube","TartanTam",{months:6}],ytgift:["youtube","BigSpenderBob",{amount:5}],superchat:["youtube","RetroRach",{amount:"£5.00"}],sticker:["youtube","NessieNat",{amount:"£2.00"}]};
 function hx2rgb(h){return parseInt(h.slice(0,2),16)+","+parseInt(h.slice(2,4),16)+","+parseInt(h.slice(4,6),16)}
 function lum(h){var c=[0,2,4].map(function(i){var v=parseInt(h.slice(i,i+2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
@@ -320,10 +334,10 @@ function overlay(){
     return tpl.replace(/\{(amount|months|to)\}/gi,function(_,k){k=k.toLowerCase();var v=a[k];return v==null||v===""?"":String(v)}).replace(/\s{2,}/g," ").trim()}
   function ago(ts){var s=Math.max(0,Math.round((Date.now()-ts)/1000));if(s<60)return "now";var m=Math.round(s/60);if(m<60)return m+"m";var h=Math.floor(m/60);return h+"h"}
   function row(a,isNew){
-    var pc=a.src==="kick"?"53FC18":"9146FF",g=cfg.g==="platform"?pc:cfg.g.toUpperCase();
+    var pc=a.src==="kick"?"53FC18":a.src==="youtube"?"FF0033":"9146FF",g=cfg.g==="platform"?pc:cfg.g.toUpperCase();
     var r=el("div","it"+(isNew?" new":""));r.style.setProperty("--gr",hx2rgb(g));r.style.setProperty("--o",cfg.o);r.style.setProperty("--ink",lum(g)>.35?"#000":"#fff");
     var ic=el("span","ic");ic.innerHTML='<svg viewBox="0 0 24 24">'+ICON[a.type]+'</svg>';r.appendChild(ic);
-    if(cfg.pf){var pf=el("span","pf "+(a.src==="kick"?"kk":"tw"));pf.innerHTML=a.src==="kick"?KK_SVG:TW_SVG;r.appendChild(pf)}
+    if(cfg.pf){var pf=el("span","pf "+(a.src==="kick"?"kk":a.src==="youtube"?"yt":"tw"));pf.innerHTML=a.src==="kick"?KK_SVG:a.src==="youtube"?YT_SVG:TW_SVG;r.appendChild(pf)}
     var tx=el("span","tx"),n=el("span","nm");n.textContent=a.name;tx.appendChild(n);
     var ac=el("span","ac");ac.textContent=fill(cfg.t[a.type],a);tx.appendChild(ac);r.appendChild(tx);
     if(cfg.ago){var ag=el("span","ag");ag.dataset.ts=a.ts;ag.textContent=ago(a.ts);r.appendChild(ag)}
@@ -422,16 +436,29 @@ function overlay(){
     }
     return null;
   }
+  function money(d){if(typeof d.amount==="string"&&d.amount)return d.amount;var v=parseFloat(d.decimalAmount);if(!isNaN(v)&&v>0)return (d.currencyCode?d.currencyCode+" ":"")+v.toFixed(2);var mi=parseInt(d.microAmount,10);if(mi>0)return (d.currencyCode?d.currencyCode+" ":"")+(mi/1e6).toFixed(2);return ""}
+  function youtube(type,d){
+    switch(type){
+      case "NewSubscriber":return {type:"ytsub",name:who(d)};
+      case "NewSponsor":return {type:"member",name:who(d),level:d.levelName||""};
+      case "MemberMileStone":return {type:"milestone",name:who(d),months:num(d.months,d.memberMonth,d.memberMonths,d.duration),msg:txt(d)};
+      case "MembershipGift":return {type:"ytgift",name:who(d),amount:num(d.count,d.total)||1};
+      case "SuperChat":return {type:"superchat",name:who(d),amount:money(d),msg:txt(d)};
+      case "SuperSticker":return {type:"sticker",name:who(d),amount:money(d)};
+    }
+    return null;
+  }
   function handle(src,type,d){
-    if(type==="StreamOnline"){if(cfg.fresh&&!d.isTest)clearAll();return}
+    if(type==="StreamOnline"||type==="BroadcastStarted"){if(cfg.fresh&&!d.isTest)clearAll();return}
     if(!onceOnly(d))return;
-    var a=src==="kick"?kick(type,d):twitch(type,d);
+    var a=src==="kick"?kick(type,d):src==="youtube"?youtube(type,d):twitch(type,d);
     if(!a||a==="held")return;a.src=src;push(a);
   }
   async function sha(s){var d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return btoa(String.fromCharCode.apply(null,new Uint8Array(d)))}
   function send(o){try{ws.send(JSON.stringify(o))}catch(e){}}
   var EVENTS=[["Twitch","Follow"],["Twitch","Sub"],["Twitch","ReSub"],["Twitch","GiftSub"],["Twitch","GiftBomb"],["Twitch","Cheer"],["Twitch","Raid"],["Twitch","StreamOnline"],
-    ["Kick","Follow"],["Kick","Subscription"],["Kick","Resubscription"],["Kick","GiftSubscription"],["Kick","MassGiftSubscription"],["Kick","KicksGifted"],["Kick","StreamOnline"]];
+    ["Kick","Follow"],["Kick","Subscription"],["Kick","Resubscription"],["Kick","GiftSubscription"],["Kick","MassGiftSubscription"],["Kick","KicksGifted"],["Kick","StreamOnline"],
+    ["YouTube","NewSubscriber"],["YouTube","NewSponsor"],["YouTube","MemberMileStone"],["YouTube","MembershipGift"],["YouTube","SuperChat"],["YouTube","SuperSticker"],["YouTube","BroadcastStarted"]];
   var lastOnline=0;
   function subscribe(){
     if(live)return;live=true;
@@ -447,7 +474,7 @@ function overlay(){
       if(!m.event||!m.data)return;
       var src=String(m.event.source||"").toLowerCase(),type=String(m.event.type||"");
       if(type==="StreamOnline"){if(Date.now()-lastOnline<600000)return;lastOnline=Date.now()}   // going live on both platforms clears once
-      if(src==="twitch"||src==="kick")handle(src,type,m.data);
+      if(src==="twitch"||src==="kick"||src==="youtube")handle(src,type,m.data);
     };
     ws.onclose=function(){clearTimeout(helloT);live=false;setTimeout(connect,3000)};
     ws.onerror=function(){try{ws.close()}catch(x){}};
@@ -455,7 +482,7 @@ function overlay(){
   function sample(type){var s=SAMPLE[type],a={type:type,src:s[0],name:s[1]};for(var k in s[2])a[k]=s[2][k];return a}
   read();
   if(cfg.demo){
-    var order=["bomb","cheer","sub","follow","kicks","resub","gift","raid"];
+    var order=["bomb","superchat","cheer","sub","member","follow","kicks","resub","gift","raid"];
     order.slice().reverse().forEach(function(t,i){var a=sample(t);items.push({type:t,src:a.src,name:a.name,amount:a.amount||0,months:a.months||0,to:a.to||"",ts:Date.now()-(i+1)*240000})});
     items.reverse();render(null);
     window.addEventListener("message",function(e){var d=e.data;if(!d||typeof d.af!=="string"||!SAMPLE[d.af])return;push(sample(d.af),true)});

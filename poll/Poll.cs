@@ -1,5 +1,5 @@
 // Poll for Streamer.bot, free from itsCRA1G (itscra1g.github.io/poll)
-// One poll for Twitch and Kick chat together. Viewers vote by typing the option's number.
+// One poll for Twitch, Kick and YouTube chat together. Viewers vote by typing the option's number.
 // Works with the "Poll Timer" action (closes the poll when time's up) and the Poll overlay.
 using System;
 using System.Collections.Generic;
@@ -29,6 +29,9 @@ public class CPHInline
     private const bool AnnounceResult = true;
     private const string AnnounceColour = "purple";
 
+    // Post poll messages in YouTube chat too (needs Streamer.bot connected to YouTube; does nothing if it isn't).
+    private const bool PostToYouTube = true;
+
     // ===== Nothing to change below here =====
 
     private const char SEP = '\u001F';
@@ -56,6 +59,7 @@ public class CPHInline
         string plat = Platform(ev);
         string user = Arg("user", Arg("userName", ""));
         string login = Arg("userName", user).ToLower();
+        if (plat == "youtube") login = Arg("userId", login);            // YouTube names aren't unique, channel IDs are
 
         if (args.ContainsKey("command"))
         {
@@ -164,9 +168,9 @@ public class CPHInline
         int total = Count(opts.Length, out tw, out kk);
         if (total == 0) return NoVotesLine;
         int best = 0;
-        for (int i = 0; i < opts.Length; i++) best = Math.Max(best, tw[i] + kk[i]);
+        for (int i = 0; i < opts.Length; i++) best = Math.Max(best, tw[i] + kk[i] + yv[i]);
         var win = new List<string>();
-        for (int i = 0; i < opts.Length; i++) if (tw[i] + kk[i] == best) win.Add(opts[i]);
+        for (int i = 0; i < opts.Length; i++) if (tw[i] + kk[i] + yv[i] == best) win.Add(opts[i]);
         int pct = (int)Math.Round(best * 100.0 / total);
         string tpl = win.Count > 1 ? TieLine : WinLine;
         string line = tpl.Replace("{winner}", string.Join(" and ", win.ToArray())).Replace("{votes}", best.ToString())
@@ -186,7 +190,7 @@ public class CPHInline
         int[] tw, kk;
         int total = Count(opts.Length, out tw, out kk);
         var list = new List<string>();
-        for (int i = 0; i < opts.Length; i++) list.Add((i + 1) + " " + opts[i] + ": " + (tw[i] + kk[i]));
+        for (int i = 0; i < opts.Length; i++) list.Add((i + 1) + " " + opts[i] + ": " + (tw[i] + kk[i] + yv[i]));
         long left = Math.Max(0, CPH.GetGlobalVar<long>("poll_ends", false) - Now());
         Reply(plat, Get("poll_question") + "  " + string.Join("  ", list.ToArray()) + "  (" + total + (total == 1 ? " vote, " : " votes, ") + left + "s left)");
     }
@@ -207,7 +211,7 @@ public class CPHInline
         for (int i = 0; i < opts.Length; i++)
         {
             if (i > 0) sb.Append(',');
-            sb.Append("{\"text\":\"").Append(Esc(opts[i])).Append("\",\"twitch\":").Append(tw[i]).Append(",\"kick\":").Append(kk[i]).Append('}');
+            sb.Append("{\"text\":\"").Append(Esc(opts[i])).Append("\",\"twitch\":").Append(tw[i]).Append(",\"kick\":").Append(kk[i]).Append(",\"youtube\":").Append(yv[i]).Append('}');
         }
         sb.Append("]}}");
         CPH.WebsocketBroadcastJson(sb.ToString());
@@ -236,14 +240,16 @@ public class CPHInline
         return d;
     }
 
+    private int[] yv = new int[0];   // YouTube votes per option, filled by Count
+
     private int Count(int n, out int[] tw, out int[] kk)
     {
-        tw = new int[n]; kk = new int[n];
+        tw = new int[n]; kk = new int[n]; yv = new int[n];
         int total = 0;
         foreach (var kv in Votes())
         {
             if (kv.Value < 0 || kv.Value >= n) continue;
-            if (kv.Key.StartsWith("kick|")) kk[kv.Value]++; else tw[kv.Value]++;
+            if (kv.Key.StartsWith("kick|")) kk[kv.Value]++; else if (kv.Key.StartsWith("youtube|")) yv[kv.Value]++; else tw[kv.Value]++;
             total++;
         }
         return total;
@@ -283,6 +289,7 @@ public class CPHInline
     private string Platform(string ev)
     {
         string t = (Arg("userType", "") + Arg("commandSource", "") + Arg("broadcastingService", "") + ev).ToLower();
+        if (t.Contains("youtube")) return "youtube";
         return t.Contains("kick") ? "kick" : "twitch";
     }
 
@@ -315,14 +322,44 @@ public class CPHInline
         }
         if (!sent) CPH.SendMessage(msg);
         try { CPH.SendKickMessage(msg); } catch (Exception) { }
+        YouTubeSay(msg);
     }
 
-    private void Say(string msg) { CPH.SendMessage(msg); try { CPH.SendKickMessage(msg); } catch (Exception) { } }
-    private void Reply(string plat, string msg) { if (plat == "kick") CPH.SendKickMessage(msg); else CPH.SendMessage(msg); }
+    private void Say(string msg) { CPH.SendMessage(msg); try { CPH.SendKickMessage(msg); } catch (Exception) { } YouTubeSay(msg); }
+    private void Reply(string plat, string msg)
+    {
+        if (plat == "kick") CPH.SendKickMessage(msg);
+        else if (plat == "youtube") YouTubeSay(msg);
+        else CPH.SendMessage(msg);
+    }
+
+    // Streamer.bot has renamed its YouTube send method between versions, so find whichever one this install has.
+    private void YouTubeSay(string msg)
+    {
+        if (!PostToYouTube) return;
+        try
+        {
+            foreach (string name in new[] { "SendYouTubeMessageToLatestMonitored", "SendYouTubeMessage" })
+                foreach (var m in CPH.GetType().GetMethods())
+                {
+                    if (m.Name != name) continue;
+                    var ps = m.GetParameters();
+                    if (ps.Length == 0 || ps[0].ParameterType != typeof(string)) continue;
+                    if (ps.Length > 1 && ps[1].ParameterType == typeof(string)) continue;   // the version that needs a broadcast ID
+                    var call = new object[ps.Length];
+                    call[0] = msg;
+                    for (int i = 1; i < ps.Length; i++) call[i] = ps[i].HasDefaultValue ? ps[i].DefaultValue : (ps[i].ParameterType == typeof(bool) ? (object)true : null);
+                    m.Invoke(CPH, call);
+                    return;
+                }
+        }
+        catch (Exception) { }
+    }
 
     private bool IsMod()
     {
         if (Arg("isModerator", "False").ToLower() == "true" || Arg("isBroadcaster", "False").ToLower() == "true") return true;
+        if (Arg("isOwner", "False").ToLower() == "true") return true;   // YouTube: the channel owner
         string me = Arg("broadcastUserName", Arg("broadcastUser", "")).ToLower();
         return me != "" && me == Arg("userName", Arg("user", "")).ToLower();
     }

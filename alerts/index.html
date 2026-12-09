@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alerts: Twitch and Kick alerts in one OBS overlay</title>
-<meta name="description" content="Free OBS alerts by itsCRA1G for Twitch and Kick together: follows, subs, gifts, cheers, Kicks, raids and watch streaks, through Streamer.bot.">
-<meta property="og:title" content="Alerts: Twitch and Kick alerts in one overlay">
-<meta property="og:description" content="Follows, subs, gifts, cheers, Kicks and raids from Twitch and Kick. Free, by itsCRA1G.">
+<title>Alerts: Twitch, Kick and YouTube alerts in one OBS overlay</title>
+<meta name="description" content="Free OBS alerts by itsCRA1G for Twitch, Kick and YouTube together: follows, subs, gifts, cheers, Kicks, raids, watch streaks, members and Super Chats, through Streamer.bot.">
+<meta property="og:title" content="Alerts: Twitch, Kick and YouTube alerts in one overlay">
+<meta property="og:description" content="Follows, subs, gifts, cheers, Kicks, raids, members and Super Chats from Twitch, Kick and YouTube. Free, by itsCRA1G.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itsCRA1G">
 <meta property="og:url" content="https://itscra1g.github.io/alerts/">
@@ -139,7 +139,7 @@ html.ov.ly-slide #ovr{justify-content:flex-start}
 .al .tt>span:not(.pf):not(.tier){min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .al .pf{flex:0 0 auto;display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:.35em}
 .al .pf svg{width:1em;height:1em}
-.al .pf.tw{background:#9146FF}.al .pf.tw svg{fill:#fff}.al .pf.kk{background:#53FC18}.al .pf.kk svg{fill:#000}
+.al .pf.tw{background:#9146FF}.al .pf.tw svg{fill:#fff}.al .pf.kk{background:#53FC18}.al .pf.kk svg{fill:#000}.al .pf.yt{background:#FF0033}.al .pf.yt svg{fill:#fff}
 .al .tier{flex:0 0 auto;font-size:.9em;letter-spacing:.08em;color:#000;background:rgb(var(--gr));border-radius:.35em;padding:0 .4em}
 .al .nm{font:700 1.45em/1.15 var(--display);color:#fff;white-space:nowrap;overflow:hidden}
 .al .ms{font-size:.68em;line-height:1.35;color:#D3D9E2;margin-top:.25em;max-width:24em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
@@ -196,9 +196,9 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
 <div class="wrap"><div class="hero">
   <div>
     <div class="eyebrow">Free OBS overlay · by itsCRA1G</div>
-    <h1>Twitch and Kick alerts, in one place.</h1>
-    <p class="lead">Follows, subs, resubs, gifted subs, cheers, Kicks, raids and Twitch watch streaks, one after another in a single alert box, each marked with where it came from.</p>
-    <div class="chips"><span class="chip">Twitch + Kick</span><span class="chip">9 alert types</span><span class="chip">Your own wording</span><span class="chip">Built-in sounds</span><span class="chip">Gift bombs grouped</span><span class="chip">No Streamer.bot action needed</span></div>
+    <h1>Twitch, Kick and YouTube alerts, in one place.</h1>
+    <p class="lead">Follows, subs, resubs, gifted subs, cheers, Kicks, raids, Twitch watch streaks, and YouTube subscribers, members, gifted memberships and Super Chats, one after another in a single alert box, each marked with where it came from.</p>
+    <div class="chips"><span class="chip">Twitch, Kick + YouTube</span><span class="chip">15 alert types</span><span class="chip">Your own wording</span><span class="chip">Built-in sounds</span><span class="chip">Gift bombs grouped</span><span class="chip">No Streamer.bot action needed</span></div>
   <p class="sbnew" style="margin:16px 0 0;font-size:14.5px;color:var(--mute,#8A94A6)">New to Streamer.bot? <a href="../streamerbot/">Set it up first with the Streamer.bot Starter guide</a> (about 20 minutes).</p>
   </div>
   <div class="stage"><iframe id="heroFrame" title="Alert preview" tabindex="-1"></iframe></div>
@@ -207,7 +207,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
 <main class="wrap">
   <section id="setup">
     <div class="sec-head"><span class="num">1</span><h2>Connect your alerts</h2></div>
-    <div class="seg" id="modeSeg" style="margin-bottom:18px"><button data-v="sb" aria-pressed="true">Streamer.bot: Twitch + Kick</button><button data-v="tw" aria-pressed="false">Twitch only: no Streamer.bot</button></div>
+    <div class="seg" id="modeSeg" style="margin-bottom:18px"><button data-v="sb" aria-pressed="true">Streamer.bot: Twitch, Kick + YouTube</button><button data-v="tw" aria-pressed="false">Twitch only: no Streamer.bot</button></div>
     <div id="modeSb">
       <p>Alerts come straight from <a href="https://streamer.bot" target="_blank" rel="noopener">Streamer.bot</a> (1.0 or later), connected to Twitch, Kick or both. There's no action or code to add.</p>
       <ol class="steps">
@@ -254,7 +254,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
             <div class="hint">My sound files: Streamer.bot plays them from your PC as each alert appears.</div></div>
           <div id="sfBox" class="sfbox">
             <ol class="steps">
-              <li>Put your sounds in one folder and name them after the alert: <code>follow</code>, <code>sub</code>, <code>resub</code>, <code>gift</code>, <code>bomb</code>, <code>cheer</code>, <code>kicks</code>, <code>raid</code>, <code>streak</code> (.mp3 or .wav). Add <code>all.mp3</code> to play for any alert without its own sound.</li>
+              <li>Put your sounds in one folder and name them after the alert: <code>follow</code>, <code>sub</code>, <code>resub</code>, <code>gift</code>, <code>bomb</code>, <code>cheer</code>, <code>kicks</code>, <code>raid</code>, <code>streak</code>, and for YouTube <code>ytsub</code>, <code>member</code>, <code>milestone</code>, <code>ytgift</code>, <code>superchat</code>, <code>sticker</code> (.mp3 or .wav). Add <code>all.mp3</code> to play for any alert without its own sound.</li>
               <li>In Streamer.bot, press <strong>Import</strong> (top of the window), paste this into <strong>Import String</strong> and press <strong>Import</strong>. It adds an action called <code>Alerts Sound</code> with no triggers.
                 <textarea id="asImp" class="tin code" readonly rows="3" aria-label="Alerts Sound import string" style="margin-top:8px;white-space:pre-wrap;word-break:break-all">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</textarea>
                 <button class="btn ghost" type="button" data-copy="asImp" style="margin-top:8px">Copy import string</button>
@@ -360,7 +360,7 @@ public class CPHInline
       <tr><th>What you see</th><th>What to do</th></tr>
       <tr><td>No alerts show</td><td>Check Streamer.bot is running, its WebSocket server is started, and it's connected to Twitch or Kick. If you changed the address, port or set a password, enter them in step 3 and copy the link again.</td></tr>
       <tr><td>Twitch only: "Twitch login expired" shows</td><td>Come back to this page, press <strong>Log in with Twitch</strong> and paste the new link into OBS.</td></tr>
-      <tr><td>Only one platform alerts</td><td>Check Streamer.bot is connected to both Twitch and Kick (Platforms tab).</td></tr>
+      <tr><td>Only one platform alerts</td><td>Check Streamer.bot is connected to each platform you use: Twitch, Kick and YouTube (Platforms tab).</td></tr>
       <tr><td>No sound on stream</td><td>Tick <strong>Control audio via OBS</strong> on the browser source and check it isn't muted in the audio mixer.</td></tr>
       <tr><td>My sound files don't play</td><td>Check the action is named exactly <strong>Alerts Sound</strong> and compiled, the folder location is right (copy the OBS link again after changing it), and the files are named like <code>raid.mp3</code>. You hear the chime if the action can't be found; nothing plays if the folder or file is missing, and Streamer.bot's log says which.</td></tr>
       <tr><td>Alerts double up with another tool</td><td>Turn that alert type off here, or in the other tool, so only one shows it.</td></tr>
@@ -385,15 +385,28 @@ var TYPES=[
   ["cheer","Cheer","Twitch","Cheered {amount} bits","bits"],
   ["kicks","Kicks","Kick","Sent {amount} Kicks","Kicks"],
   ["raid","Raid","Twitch + Kick","Raiding with {amount} viewers","viewers"],
-  ["streak","Watch streak","Twitch","Watched {amount} streams in a row","streams"]];
-var NOTW=["kicks","streak"]; // not available when logged in with Twitch only
+  ["streak","Watch streak","Twitch","Watched {amount} streams in a row","streams"],
+  ["ytsub","YouTube subscriber","YouTube","New subscriber",""],
+  ["member","Member","YouTube","New member",""],
+  ["milestone","Member milestone","YouTube","Member for {months} months",""],
+  ["ytgift","Gifted memberships","YouTube","Gifted {amount} memberships",""],
+  ["superchat","Super Chat","YouTube","Sent a {amount} Super Chat",""],
+  ["sticker","Super Sticker","YouTube","Sent a {amount} Super Sticker",""]];
+var NOTW=["kicks","streak","ytsub","member","milestone","ytgift","superchat","sticker"]; // not available when logged in with Twitch only
 var DEF={};TYPES.forEach(function(t){DEF[t[0]]=t[3]});
 var MINK={cheer:"mb",kicks:"mk",raid:"mr",streak:"mw"};
-var BASE=location.origin+location.pathname,OLINK=BASE+"?v=6";
+var BASE=location.origin+location.pathname,OLINK=BASE+"?v=7";
 var TW_CID="zknz506nc6j1bzvv8uihyn1j84fz9z",TW_SCOPES="moderator:read:followers channel:read:subscriptions bits:read";
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
+var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
 var ICON={
+  ytsub:'<path d="M15 14h6M18 11v6"/><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.9 2.9-6.5 6.5-6.5 1.6 0 3 .5 4.1 1.3"/>',
+  member:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/><circle cx="12" cy="12.4" r="1.6"/>',
+  milestone:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+  ytgift:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11"/><path d="M12 9c-1.5-3.5-5.5-4.5-5.5-2S10 9 12 9zm0 0c1.5-3.5 5.5-4.5 5.5-2S14 9 12 9z"/>',
+  superchat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M12 7.5v6M14 9h-3a1.2 1.2 0 0 0 0 2.4h2a1.2 1.2 0 0 1 0 2.4h-3.2"/>',
+  sticker:'<path d="M5 3h10l4 4v10a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M15 3v4h4"/><path d="M9 14c1.5 1.6 4.5 1.6 6 0M9.5 10h.01M14.5 10h.01"/>',
   follow:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   sub:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
   resub:'<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/>',
@@ -406,7 +419,9 @@ var ICON={
 var SAMPLE={follow:["twitch","NightOwlTV",{}],sub:["kick","Kezza_Plays",{}],resub:["twitch","Morag",{months:14,msg:"14 months and still not missed a stream"}],
   gift:["kick","Big_Dave",{to:"LateShift"}],bomb:["twitch","ChattyCath",{amount:10}],cheer:["twitch","pixelpete",{amount:500,msg:"that clutch was unreal"}],
   kicks:["kick","Loco_Lou",{amount:100,msg:"GG [emote:37227:LULW]"}],raid:["kick","SquadUpSam",{amount:42}],
-  streak:["twitch","Morag_Mac",{amount:7,msg:"never missing a Corporation meeting"}]};
+  streak:["twitch","Morag_Mac",{amount:7,msg:"never missing a Corporation meeting"}],
+  ytsub:["youtube","RetroRach",{}],member:["youtube","DougieDrops",{level:"Member"}],milestone:["youtube","TartanTam",{months:6,msg:"half a year in the Corporation"}],
+  ytgift:["youtube","BigSpenderBob",{amount:5}],superchat:["youtube","RetroRach",{amount:"£5.00",msg:"get the dub!"}],sticker:["youtube","NessieNat",{amount:"£2.00"}]};
 function hx2rgb(h){return parseInt(h.slice(0,2),16)+","+parseInt(h.slice(2,4),16)+","+parseInt(h.slice(4,6),16)}
 function lum(h){var c=[0,2,4].map(function(i){var v=parseInt(h.slice(i,i+2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
@@ -442,7 +457,7 @@ function overlay(){
 
   /* ---- sound: a short chime made in the browser, different per alert ---- */
   var actx=null;
-  var NOTES={follow:[659,880],sub:[523,659,784],resub:[523,784,1047],gift:[587,740,880],bomb:[587,740,880,1175,1480],cheer:[784,988,1319],kicks:[698,880,1047,1397],raid:[392,523,659,784,1047],streak:[440,554,659,880,1109]};
+  var NOTES={ytsub:[659,880],member:[523,659,784],milestone:[523,784,1047],ytgift:[587,740,880,1175,1480],superchat:[784,988,1319],sticker:[698,880,1047],follow:[659,880],sub:[523,659,784],resub:[523,784,1047],gift:[587,740,880],bomb:[587,740,880,1175,1480],cheer:[784,988,1319],kicks:[698,880,1047,1397],raid:[392,523,659,784,1047],streak:[440,554,659,880,1109]};
   var sndN=0,sndWait={};
   function chime(type){
     if(!cfg.snd)return;
@@ -470,16 +485,16 @@ function overlay(){
   function fill(tpl,a){
     if(a.type==="gift"&&!a.to)tpl=tpl.replace(/\s*(to\s*)?\{to\}/i,"");if(a.type==="streak"&&!(+a.amount>0)&&/\{amount\}/i.test(tpl))tpl="Shared their watch streak";return tpl.replace(/\{(amount|months|to|name)\}/gi,function(_,k){k=k.toLowerCase();var v=a[k];return v==null||v===""?"":String(v)}).replace(/\s{2,}/g," ").trim()}
   function show(a){
-    var pc=a.src==="kick"?"53FC18":"9146FF",g=cfg.g==="platform"?pc:cfg.g.toUpperCase();
+    var pc=a.src==="kick"?"53FC18":a.src==="youtube"?"FF0033":"9146FF",g=cfg.g==="platform"?pc:cfg.g.toUpperCase();
     var c=el("div","al");c.style.setProperty("--gr",hx2rgb(g));c.style.setProperty("--o",cfg.o);c.style.setProperty("--ink",lum(g)>.35?"#000":"#fff");c.style.setProperty("--dur",cfg.dur+"s");
     var ic=el("div","ic");ic.innerHTML='<svg viewBox="0 0 24 24">'+ICON[a.type]+'</svg>';
     if(a.type==="note")ic.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>';
     if(cfg.im[a.type]){var svgHtml=ic.innerHTML;ic.className="ic img"+(cfg.ims==="l"?" big":"");ic.innerHTML="";var im=el("img");im.alt="";
       im.onerror=function(){ic.className="ic";ic.innerHTML=svgHtml};im.src=cfg.im[a.type];ic.appendChild(im)}
-    if(a.type==="bomb"&&a.amount){var n=el("b");n.textContent="×"+a.amount;ic.appendChild(n)}
+    if((a.type==="bomb"||a.type==="ytgift")&&a.amount){var n=el("b");n.textContent="×"+a.amount;ic.appendChild(n)}
     c.appendChild(ic);
     var tx=el("div","tx"),tt=el("div","tt");
-    if(cfg.pf){var pf=el("span","pf "+(a.src==="kick"?"kk":"tw"));pf.innerHTML=a.src==="kick"?KK_SVG:TW_SVG;tt.appendChild(pf)}
+    if(cfg.pf){var pf=el("span","pf "+(a.src==="kick"?"kk":a.src==="youtube"?"yt":"tw"));pf.innerHTML=a.src==="kick"?KK_SVG:a.src==="youtube"?YT_SVG:TW_SVG;tt.appendChild(pf)}
     var line=el("span");line.textContent=a.line||fill(cfg.t[a.type],a);tt.appendChild(line);
     if(a.tier){var ti=el("span","tier");ti.textContent=a.tier;tt.appendChild(ti)}
     var nm=el("div","nm");nm.textContent=a.name;
@@ -562,15 +577,28 @@ function overlay(){
     }
     return null;
   }
+  function money(d){if(typeof d.amount==="string"&&d.amount)return d.amount;var v=parseFloat(d.decimalAmount);if(!isNaN(v)&&v>0)return (d.currencyCode?d.currencyCode+" ":"")+v.toFixed(2);var mi=parseInt(d.microAmount,10);if(mi>0)return (d.currencyCode?d.currencyCode+" ":"")+(mi/1e6).toFixed(2);return ""}
+  function youtube(type,d){
+    switch(type){
+      case "NewSubscriber":return {type:"ytsub",name:who(d)};
+      case "NewSponsor":return {type:"member",name:who(d),level:d.levelName||""};
+      case "MemberMileStone":return {type:"milestone",name:who(d),months:num(d.months,d.memberMonth,d.memberMonths,d.duration),msg:txt(d)};
+      case "MembershipGift":return {type:"ytgift",name:who(d),amount:num(d.count,d.total)||1};
+      case "SuperChat":return {type:"superchat",name:who(d),amount:money(d),msg:txt(d)};
+      case "SuperSticker":return {type:"sticker",name:who(d),amount:money(d)};
+    }
+    return null;
+  }
   function handle(src,type,d){
     if(!onceOnly(d))return;
-    var a=src==="kick"?kick(type,d):twitch(type,d);
+    var a=src==="kick"?kick(type,d):src==="youtube"?youtube(type,d):twitch(type,d);
     if(!a||a==="held")return;a.src=src;push(a);
   }
   async function sha(s){var d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return btoa(String.fromCharCode.apply(null,new Uint8Array(d)))}
   function send(o){try{ws.send(JSON.stringify(o))}catch(e){}}
   var EVENTS=[["Twitch","Follow"],["Twitch","Sub"],["Twitch","ReSub"],["Twitch","GiftSub"],["Twitch","GiftBomb"],["Twitch","Cheer"],["Twitch","Raid"],["Twitch","WatchStreak"],
-    ["Kick","Follow"],["Kick","Subscription"],["Kick","Resubscription"],["Kick","GiftSubscription"],["Kick","MassGiftSubscription"],["Kick","KicksGifted"]];
+    ["Kick","Follow"],["Kick","Subscription"],["Kick","Resubscription"],["Kick","GiftSubscription"],["Kick","MassGiftSubscription"],["Kick","KicksGifted"],
+    ["YouTube","NewSubscriber"],["YouTube","NewSponsor"],["YouTube","MemberMileStone"],["YouTube","MembershipGift"],["YouTube","SuperChat"],["YouTube","SuperSticker"]];
   function subscribe(){
     if(live)return;live=true;
     // one request per event, so an event a Streamer.bot version doesn't have can't block the others
@@ -586,7 +614,7 @@ function overlay(){
       if(m.id&&sndWait[m.id]){var st=sndWait[m.id];delete sndWait[m.id];if(m.status&&m.status!=="ok")builtIn(st,cfg.vol*(cfg.tv[st]==null?1:cfg.tv[st]));return}
       if(!m.event||!m.data)return;
       var src=String(m.event.source||"").toLowerCase();
-      if(src==="twitch"||src==="kick")handle(src,String(m.event.type||""),m.data);
+      if(src==="twitch"||src==="kick"||src==="youtube")handle(src,String(m.event.type||""),m.data);
     };
     ws.onclose=function(){clearTimeout(helloT);live=false;setTimeout(connect,3000)};
     ws.onerror=function(){try{ws.close()}catch(x){}};
@@ -748,7 +776,7 @@ function setup(){
   // test buttons
   var tests=$("tests");
   TYPES.forEach(function(t){var b=document.createElement("button");b.type="button";var src=SAMPLE[t[0]][0];
-    b.dataset.k=t[0];b.innerHTML='<i style="background:'+(src==="kick"?"#53FC18":"#9146FF")+'"></i>'+t[1];b.title="Test a "+(src==="kick"?"Kick":"Twitch")+" "+t[1].toLowerCase();
+    b.dataset.k=t[0];b.innerHTML='<i style="background:'+(src==="kick"?"#53FC18":src==="youtube"?"#FF0033":"#9146FF")+'"></i>'+t[1];b.title="Test a "+(src==="kick"?"Kick":src==="youtube"?"YouTube":"Twitch")+" "+t[1].toLowerCase().replace(/^youtube /,"");
     b.addEventListener("click",function(){var f=$("prevFrame");if(f.contentWindow)f.contentWindow.postMessage({al:t[0]},"*")});tests.appendChild(b)});
   document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var el=$(b.dataset.copy),o=b.textContent;
     var done=function(){b.textContent="Copied";setTimeout(function(){b.textContent=o},1400)};

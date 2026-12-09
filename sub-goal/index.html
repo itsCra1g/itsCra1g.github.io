@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sub Goal: free sub goal bar for OBS</title>
-<meta name="description" content="A free sub goal bar for OBS by itsCRA1G. Counts Twitch and Kick subs through Streamer.bot, with chat commands to set the goal.">
+<meta name="description" content="A free sub goal bar for OBS by itsCRA1G. Counts Twitch and Kick subs and YouTube members through Streamer.bot, with chat commands to set the goal.">
 <meta property="og:title" content="Sub Goal: free sub goal bar for OBS">
-<meta property="og:description" content="A live sub goal bar for Twitch and Kick, powered by Streamer.bot. Free, by itsCRA1G.">
+<meta property="og:description" content="A live sub goal bar for Twitch, Kick and YouTube, powered by Streamer.bot. Free, by itsCRA1G.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itsCRA1G">
 <meta property="og:url" content="https://itscra1g.github.io/sub-goal/">
@@ -178,9 +178,9 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
 <div class="wrap"><div class="hero">
   <div>
     <div class="eyebrow">Free OBS overlay · by itsCRA1G</div>
-    <h1>A sub goal bar for Twitch and Kick.</h1>
-    <p class="lead">It counts subs, resubs and gift subs from both platforms through Streamer.bot, thanks each one as it lands and celebrates when you hit the goal. Mods set the goal from chat.</p>
-    <div class="chips"><span class="chip">Twitch + Kick combined</span><span class="chip">Gift subs counted once</span><span class="chip">Chat commands</span><span class="chip">Twitch purple / Kick green flash</span><span class="chip">Adjustable background</span></div>
+    <h1>A sub goal bar for Twitch, Kick and YouTube.</h1>
+    <p class="lead">It counts subs, resubs and gift subs (and YouTube members, milestones and gifted memberships) through Streamer.bot, thanks each one as it lands and celebrates when you hit the goal. Mods set the goal from chat.</p>
+    <div class="chips"><span class="chip">Twitch + Kick + YouTube</span><span class="chip">Gift subs counted once</span><span class="chip">Chat commands</span><span class="chip">Platform colour flash</span><span class="chip">Adjustable background</span></div>
   <p class="sbnew" style="margin:16px 0 0;font-size:14.5px;color:var(--mute,#8A94A6)">New to Streamer.bot? <a href="../streamerbot/">Set it up first with the Streamer.bot Starter guide</a> (about 20 minutes).</p>
   </div>
   <div class="stage"><span class="tag">Preview</span><iframe id="heroFrame" title="Overlay preview" tabindex="-1"></iframe></div>
@@ -189,7 +189,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
 <main class="wrap">
   <section id="sb">
     <div class="sec-head"><span class="num">1</span><h2>Add it to Streamer.bot</h2></div>
-    <p>Streamer.bot does the counting and sends each new total to the overlay. You need <a href="https://streamer.bot" target="_blank" rel="noopener">Streamer.bot</a> 1.0 or later, connected to Twitch, Kick or both.</p>
+    <p>Streamer.bot does the counting and sends each new total to the overlay. You need <a href="https://streamer.bot" target="_blank" rel="noopener">Streamer.bot</a> 1.0 or later, connected to Twitch, Kick, YouTube or any mix.</p>
     <h3>Turn on the WebSocket server</h3>
     <ol class="steps">
       <li>In Streamer.bot, open <strong>Servers/Clients → WebSocket Server</strong>.</li>
@@ -197,11 +197,12 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
     </ol>
     <h3>Import the actions</h3>
     <p>One string brings in everything: the <strong>Sub Goal</strong> and <strong>Sub Goal Reset</strong> actions with their triggers, and the four chat commands.</p>
-    <div class="code"><div class="top"><span>Sub Goal import string</span><button class="btn" data-copy="imp">Copy import string</button></div><pre id="imp" class="imp">U0JBRR+LCAAAAAAABADtXFmTm0qWfp+I+Q8ev3Zzm1USEzEPEiUhVFWytYHEuGOCTYgSCLXQ3tH/fc7JBAQIlcs997qnZ64jynaRSS4nv7Of5K//+i+fPn2OvL31+d8//RV/gV83VuTBr5+1faLsLM7/xHyaHOxPamyFn74cvV1oXT7/Me1rHfareIe9g33iYO+8CXomQbzBNu4X9hc2b3A96Bls92ljcax4fNi0nbRlcwjDrC0KNkF0iPR8TGzEtr+RHp9dq7QFi4yRwJP/pE8+ZU2kOXBxYrnZcsWW7TG85HGM2GxZjM3LFuMITbnpshIn2/miyWt/OXgHQhk2/cPU/JX9Kb3pbSw79HDW/e7glVrOTnhwvd4ujvpBso93F+i0tMLkUa+v3sYNNn5dr+zgstMqLcHfxYdtsbV6lpRw4cm6JHAKdePvrI0bR/n53LU78cY57HbeZl/Xut8Fvg/nVzyUysHQfgHtxDX+WGmhx8YuHVmyJYvxGpYMx9ZoMtZStJmGteQsm2VFT7I/V1/dX7ZIGo4Vqi0Pj+ZG+CTD0p+LrX/749+3C4AyPGe4u+fWufZ5umvLavCS6DC83HAYkWs5jG03ZEbil5zMcYLTWC4f71r8p9t1crCndPXs3SvxZr9K1GC5JxvgpHqK2UtWkpoSyywlx2ZE1mkxMttqMZ4kL6WmyLmyZT2m2N2gvxHF/j40tCSvaYsOYIBrgugSbY5pISR4t8G1lrwoO9xDNAgSyzV/0u7oaqWmzIstvsEsRUFkRJ5rwmo5l7E8y+VB2rYEi31vtT8LvXS1ludajmQ3GN5yPUaUZY6RHVg8IAjw43iyJ3nvrfZnIYeuttGSbanpwhobPNIW/kJ4M0uBtxquvBQbcuu91d4x6m+0WieOIlAfGll0U5CspeC1GFtigbAuCHPbaS0ZzuGXrrh0lp5wz5p0v5wDG3JkhxHcFs+IntMErrYlRm4KNu+2BN4V+Uf7Fdk7dvoZuxUbjZbYcCXGbYmwZF4QGKvFCozncrBojpWBGg92KywFUVyywN2yJACfOzIjA3MzdmvZdCTQd5bzEIv/oN0uAYyuxIGcteQlA5LJYVqWbDOC04RF87yztO5FE92tK4iWANtlvFYLOW8pAKqbLtOUW63GEuhmuc3/ZbsVG7xl8S2OkTwZ2M+WPFDLzpJpShzHLuGP22g82C3P2i3eFmXEv4RyBgSiK4K6smxZ4kRWEjjpH7/bn6LRU9bmW61Wc9liHA5F2RLsHIt3ecAAJ3BeA9Q5/xDsHPsrCrLbL38uGrCwgfa9X1FHtNQQLzgweVPZ+anrsfOWHtjQjnc3DWn+5Zdv34o/RgBG+Sn59u01cHZxEi/3vwy702/fejtYxCnerRvit29HETwwgRU4+du3KHHiXRjYv7hh+Lk8/J+ra7Eve0+JXeJVvFxa/kzQA63rHhfGyTcj+aL1hqwT6Svb0C8v0eDoKvB8MwjNSSdyInmvqSHrsMPJaNrra8pq6/aHb07UPZsXaWPNx7FraAfLaB0dGPfFIONun0bx8eXSebIF/eD2X329725ddRhrau9gKp0XyxjutP6QW2xe6Rr64xjmm8JY/piXV7bSObqRfrHVnvSidFZ2NPItfFc9h86lw1rqzF/wq5WrdN5sntsvDGntXMShErSOWn9xgXV+sYWF//rWvgyDdUNTh0fXkFh4d+byIbvgfd/kwwjeD+D9gLy70a+WIW2AHpIjjEN7mtw/m0hPNn9OTGPIWoZ8cC5S3zSk0InCty8n9vlptD25xiCxjFdY33nlCK/+iOtoE0OCZ1II7U2gja8pbR/P4uuUleHHH8Fe7MgNCR3mQ/z3iPSx5iPfM2TOCTpXtz8IFwabvTNUfPYZx9EU2HOP0G9j870kfZddzAesRujuH7TuMAYabaDP1kV6bta+q4Z7/N0OOm9A26yvr8H8rkrxAfQDmuIcnRPskV/MxyHS0t4MWcDFAcaaumrvAmMdTJa+83XSPr8+JeX14fywF8DZyVZDOEPR93h6JstJW86w4PAtwEPvAmfeNBEHfdjvhJ43+R2w6fHn0NyMZe2J9RFzcKZXmD8BzBxMQ1+bxuiQ0djpD7Zu1GNhn4AT6QrrRTpu7cgBPhiv3L5+neGa+mtcd0B4g+69ofX3bxS/7NHj8dlZfgk6TVvVI3gG9IO18q2V9pY8plEfeQtoc+n08WxgrhXgNjR7g9BRzxLuQQth7wE9uy8w/oKXORv29yLsybPlRMx44mIaPTgrfQ30YZEfrEtHsoXZR9cwNefjiTnvJB7SXBkQfqN07XCOCvSAsR+sIaD4vmF3pspIzyJ+YtMQgS6rMKWhb81f8czpnp9a/lTVV24EZ2lwJxdorgUa5X9VOmoqFzrCcGXysw+dH6FJD3liCPOOn8gaCD3dntYdD8ZKZ6ArXV/H9fRvNNZUOYKzTffV2QJ+UIYALnWYR8T+wIsJ4TuQV4Cr7t3eM76dRjKcA6Eta18IHQ6wfn8R6YktOCCz9IsJtCb9R7cx3tuXDvgfEfqPCCYR4+SMejLFo6I1PzoOxQ056yvIJbLnOcHyieyJ8Ge/c7HmJpw9ylSQaQLwqTC+ULlnrpxwGOK5VtZyBV47fBB3r3A+G3M+MBZzrTpOKn/JnvKxchkayUfAZs9T9TcXxn5W1lmfnAZ0D/lce5uHNQAORvPB5lkZ0N+DE2Jtm++Z/HS2ZtCObUNekzMi6woPoD22Wj/xR5sB0Gn8tpgPWRjn6hnSWzpOoj21E03Rgudpgvhm3fngAHL34hqzptZn0zXSH8tY+M8qdzSBvogZDXSrw+usFqx9j/Ik1ZOKf8LxKvNeUB/AmZP5XpT2CX4CeBfmGYQgvy7Af6yz0cMvl458o2Fx7t7FFF4PgKkDyOotnM2LOV/HWgTnZHCoW4Pnyfq2j27+PH6eFuU4+UG9TvW3yhH9RvToU+wD/uDsdR70IeiG8xYwRHBozs3Q2ZDx36w50BzaX/z7cwB9tQF9CvpVYhdGeHDYfehN/KD03lv74AI9nHW4Rvot+yf/x96TwM6Z4X5LdPJKuMhoh/vorU2QiYgnotOCch9NNY8OrJ32JTrkBOew1Z5O/nBK//98SbYlrCo1+C385LynhusCjkH2D7cO6E6QCwctaO9wvudLO3gBGwV4a2AiRrpw1pfK3kHGPuOalASwK4F/rl+mUQ90P8UU0OLhWih+yDpk2reDY6+saw0tCmc5jsIL7GNmGRzw7GCHePmSrsNU1tuMrkCbmrkJjqvPOqY6AhtmjPo93yc5U+RH0GUgR0KCwWCNv28sw2QJv0b77YJPAoLl6pqrPFSWD3f8hLJ/wodvoHeJXWgTuwTtSPHjfAf8v+DDk2Ugz9PzmBjIg53WEmwzJ3KvL2uUoeMVzHGd8LpUPf8fxfJHMHXjq9M77XTOVAZV5Gk9ZrT+uaV1za0DOkEnNqcfWEjDaxwgJi1jtIW9k/N9neRzE7qQ8wtRHulHO8K94nm6W3MzImsg41yqcj3dc0Uul/UFWyfXqr7BFX2b0ntqGIFv8YEzGiM/bsneP4KDHuHhLwvgF6Rrea11uM31HfAT6PcavkdMgZ3YcSLnnbmoXqznjXwOwksm0d3peFHvALwm2eibXAj/qWAfX0GmbF/C8XGqygL0j59TvQo2CQdt/leQVyNDArqFe9B5V5Bjje/wcp18IDIGcONrqE9BrgyCha/NyhhzU5+zJHfe5fcCfnvAh5vxV3M9AOxpMcED2HIlPVmHq4KsQixn7yFWKabI/tgUZ7+aTLr514Q30G7aL96qOhl1FfWlXH51RNlF+gU/ILsI742v39O9MC7Kiz7iBvCxfR6V9lBHs9xuzWhWkFNgi8gHz+CO7vyV8P046iUOj/JAmtns+eiCrADbMLWvyLkEGvgb2rqEUx98m5QfkAeIPRXMeHlvgi+P2K3HA9KO7hv1OcpCvT+QZkAjWEOcrnGT7hV16onoIFXmQIakz2txTHAywjNY0/Gf6TzAByl2+q/bFyXnv7Je24wFaz5+s5RfTf59MecO8alh7RfEIYnpKJ0jYDHEWA/KAPBbwVcALEVsWTZ2Qacr/vkmc+ppjL+TOWAPs9tY8Z0d8ogPimsv+i7UV3jK4kEf8BXebGNUkGk3ezjVbwddlV9twYXz8FGugQ7laLxD8TfaxLnzJ9Bns9/KPJ2uC+zb4RfX4IJUjj7CETzvcO5TO1tDhqMDyNJoEHQO2pMog//RrLf1h3vUByUfS6H+TBrnQNsMfNpV5nNsyXg0Hojy+k/0/+dJFmvI4iPAO7h3wNQwjSGA/r90wD8Zc04Efj/KePBflqN7216bhdcp+FnPD2RwjY6lZ0P4OY9Hgb2wiDTwzx1W4mwD8BnkNPFfFeJPPc26/mEG/tWYPx8XICfQD35GP3ZNxgB6iknKE9vUZyrMraNcuacljEdjTVTXgJ9/nW70Pfj5oBM6Ta0Ha+zSeNazKn583Ah5ZIy++fWRP1ihZ2j3MT54O08NcOlN2itcIz3v9uVVOdE4XhpXG0466KesKvN9yIes+sHmPOOPk0/muferU3ysVMs4J89ImzTe9T/lcTeSQY9TuVn0z14K+oPaEaeCzbuH5+Az3Pj+ZAOOMe5kTx7IiNTOM9VxCGfVQr8OzjnDerUvxkED00A5NkPeznmrQpfC2a7y/mCbpPNUaNMdXGy+t17wvSv0Bx9Kwn0Suxhj4vSdU1Ee18Y3AKORLQxC9ElpPAh4HvkowyvqzTe20laWASMSa2+vELOAm+/6GxjzfgmHoR2Nh+Z8eF0YbvgMPoCtnuK6uF29D4qYKPH0weyiL7f/8JiAIx/oR2z6564uLnj95Koh6DMyrnynE4OqjVWMa5FzvsnNflKMmYwmitSH8+3bqhwA7TDW1UKMfg1W8P9B+t6Jykm6tvs5+uYR7VqUX2kMMMW5SGNSKV3drpvYPNhFKNcq49vBd+ag+yDx6Ic6kvbZEBsM51y75Tnfzqi//lCSq5lMLWMw1w/mpf0H0FvgA+C4MYm/g40NvOmStXyQ9xUnkgH7w5UjjOJ3eDzjE6KT87jBj8iAW9+/OGAHk9jyZu+APuIWEeEPR3vbNufKgMZle6cg9TVuGCExF+iX96c+743X6uIoWgJjhm6UjhmC3sN4T1e/Li5UDoCe3oEt6JCxafwH1+JodP6ew7/GVA7SGNGcjkllxm2dmXzb1cR/ghfod5Mt3N34RblD9gnrXM7ZoHL+hHd1HnQnL79ZiOuCPplswOYKVoS+N1+opIPQLu0hX6c2OKyX+OXI1wf0rRHX5qSDPtUb/Iu2Ko1PKqs8RgNr3sN8V4wfYI5pkcbXiXwjeZU8zoE+E46z0lQOsENyAjU8BH4hD/K0GOcq+eSP+Op8RB0F/oyAeBojBnXgAUP/akYm6taDDjb9FNrRj9YNaev1SPsU1gjvgo9Q1RO3eWlM/jHPZjqS8i2N64M9ZK7QpkDbD/1zrWK/umA/AX+F5ryNuu2APsJUDa/uU2G86ppS+gB/cZi7hfciEh+o+LvIf/QM2gVexpzbQEIZBHvDNR5mQiex5qN4cE02PxC7Jfkg9H1BjxymYLO5XaCTqotTfhEP2Pam1v9OdT/ou5b21N3SfMYYsVAbLwB5T/I/D2MJSg/OQNqg/+DpGFcAWqd7fMHc3yY7PzLnDudEn8udj3xXoX42wYvCwu8oQxdoi2C+h4V9clWaFvaAcSiwDaUp2nvpWcVosy3moy2Jz6khyJJOhPKKxJEexzR2gK3Tyxp9vGzcKg5r8h5KLx177QPvh44ipbbbiMilkULkycEW7nypx3Z8htsc99KzzYeHZ0Vrok1K51nfcF2hT66zs7U91cmde16fzIdDmx/FeSyjEpcj+01jWRbpC3581GNtQftwzKJgY2b+1HtzFHThOIudfSQO95042M2Wto1ZwT8u2KOVGGLquwaF9eh5/Bbji+U9P/IB9uYkszGJX7enebliPOFuTu4j8yxH5fytzq+2aBMWdJi/mOR6ZZ/VvnwJ2nkcUQuID5XFnOty1LfagmJc4wFecnmHefP5gOQsn4ux0HAsOWoea0c+uT8HzD1z0Hdjwn5q+obyEnQr4GmYx3pRV6e0Q/7ZmPf5oFLc45E95/IrwPesECN8jfNcC8YR0rwPifEWYp4ftPMyH/KGxflw8+vTMov5jKcgCy61NPw+vcu8Vsez6bqKOYPnnD7rbeo/gI6X1iS/xOa1EDHZd1VvEh4v+kWP+j+QaTebgfroBRvisXxDnfpa8m9fUh8hs2cfYcW5SOQ8wY7DfGBeX4KYXFyAZ7lsfh95uNQ3rQPCOCTq0OMsPWuMJb2EJK6wgrMA+bBPwKdml4jjLrfCuqep0ROfMVevOv4L6EwiH4pzfZxOBAsFfyP0JsUYA+ga9Qx+33D3iH5gh/0F68a0/qI21kBySmgjzMBu66Hu0sFOoPMAvfE96pv3FyTvAfZIYitETvIVuoCtA5gQxnEWF7vFghfI29PMFnioGwv7+R6/OlhHpYZvBVpR/yDnydc8n+U9wMdzH3B1bRH5VDrTEPwbkgM8O3PwRyrYcDSq80gbxmtJTEztvWH+Z66KlD+VuzFTfdEOHvsc7f3LhIWfR/WCaXsem8MaPJQlQA8eadi5gr8SQn/048BWojF8YtOq3TTvArYg+ApYHwmy9qB1ae6G1qD1riDLQlvFeCXWGOkX6Av2/1lKx6U1kOX8za3mstSO7w1DWjOmo029s8CWd1VSP4mxcgmeoR+emJMsX5HWftK6zCvRuXluAu1FLa3zkkKvP/JfQVejLeqq+rWoZ59pvSe7MPYh1l2ZQVZ7SOYGWxh1p77W1C2HdUd5rIrOS2id+Wz2rdYKa7YSW8AaRKwdo3Es8O991NULWj/2KO6h4Jhjmlsp8PMt71LM9zzkZWrzo92K8rCL45O84wz2iPFqRdLBZvgC7chvuh2FImnXhyHWWJkwd5X3qJ91Dmk+94w+clo3pcVo/1f7kzVwe1dTZ00qQ3zgWX19L0NueyNyRJ1hvp3oSDvSBeqTuvYc49goK4m8lI7upSPX5TfAvkSfbU1rCFf4bGvqyWl+p/fS+CzZT1Uep3lE8Glu41V9SKBFb5/mvgbuw/WSOVIfqc+Wx+gNV4CvGx2x5uShzINxan0BWhuAdnKhxhExmMcXqvlXF2wFrB3EWhmzv07jDSR2gTx/IrW5WIeYy4LHMQbMD7ldOSJ5wmB1lyf9HaMljILMkBMiE0DumjS/FxrXnkt04VONbXbrC76+br/qINenSWZjwbsd965OCfuFpDYZ6ftd3Fb9uBnf480Z9FPRxl4lOPcj2wnOgkfb8bt+ane8XWDNHS+BXF23MtkGcp/EHwyO/cPdmd0w8khH81izSc4bZD3Qu2ulte+AYelrrvNP+Vl/DVapfeFiLhaxDnuUvjoRxnp7ycRwDyjjR8Aj5l0MIbchLos5wS2xcceVOEA+71WMwdZZow+j07pxGmearDN7onI26JNhPbLvF2xeUptP402DlXuRpmArbDHHCzbEh+JNGa2Bxr5DaHWGvc5ucSvuzA7qawBIjsZRJDgTaUPq78G2GypEZhzQ33gQjyFnCvIDsA42UH/0cGzNIDHHUq7Z6SXneWZXql1ap1QXp+p3EOdZDjqtUWuvKG4kkInhCM4X6L06GdehW4hbfTduRnkPebgNdgbwadA+v761v/se8NYJeXI+yTGZ4RtzOitYA/oK7J0uqMSnbnJ/VBsnKPj1vM2H66ouGYPNS3JJgDtvmsdCk1xWTUX/YRy4j3kbsKuCfA9Tbz4EG4YFWayLIJszHlJcI0xMtSZuUsIyGW/nBqQeH2N6MLbUcfqdEOt4LWFxwBq1ih3M5nZwxa62iV2t+cS3XfdODvoTyA/9EfBDeVzgu8Q1QB722I/31X+gb1jpizxZkacP8mLFunOMFwYVP6kmRoiydSvfXVHb7jwnjrZB6NV8FiG9FBZal8ne2tV9OIHePbOO3thLDuF+GuvWLsCrbe/1LfWqu2WW3pFvOJ7UaAiM5eFXBRqiwNiSuGQkTnJkSeCbHMfd7efkBf4KV8r+cneTL72OJ+OfOzpY+GkIcm+ybkXv39cLNq6H9wrZj9zUc+IwtLaJ56r40YvyDb/bdcf7L4IIluS5fKPFNEWJZ0RBtBm7wQsMUMgTvKUgs678T/1FkE+AIW//z/ldEHpEjiBzvGTbQFmrwYhNzmPwgweM54pCi+Ub3lK8v3CbXRKVfu7dfNdjBYkTRMb2PJERYXmMJXs2Iy45RxKWouuw736l4Wd9q4Su1uNEzxY4m2k2WyzIghbP2LInMfZSatmNpdfwpIdfaeCkn/yNhqYsLOWmyDSclgT0ZB1Ya1NiWi3ZYj2bYyXBfY+y/O+XhX/uZWFaPDb6rS8N9625SQJAeHlwkTob+XyTDibKqcHe7X0Z4wXU9GLslKeXbDGJaRkuKv5rWvRMCoO0Phg48zEGmMDgDI/u5Hap1ubFQzr/jF4uTgsEeBkvHJNAKLlY+9QmiQ8wsvDiJQl+OhgUSRPj6AiYRm+PRigawhi0yoIG1Yu8Zn9wdPq4R2lNjF5Dh/UOwDhL0ovMGFRYgUEHhrFyC7Dh5Sl3PkwvsYZXeLb/0cvHTl8PbAzaZoUM81W4ELDYwX/kCKYOBzHYwfknl0VJ4cOUNyMMer6EOrtgsR2D7PrBmq9I+4zXMVm9di53CYJbMGO+wMtTWRHsci6AUz4fvJFk5eOEVSVZgAZrbUFiVkhGnFnbWJccS70fnnDftGCCC4HmRzA0A+J0AhbBGZl58w5JoNG+Us+ed1hPx6SSfsUizfSSH6y1iwY9Z6snUrBFAiZ9UvC7tybSwN6YRwuLfdFgVTrg3J2T/H3oVwnsXyoGK73wsJbSyzCd0EUHoq9Vg/r+ctKBdYDDgkEpZdXz1GHo9DE4QAvJio5OIQkB4xWK+S9+gGdrY9CV0LrTzBNV5UK3uFAUtbThnREpEiWBhWKxbW2xcG2BDIzxTiELweLXwC9eJD2CXOiQCxb1hWj1BQWli7FyZK57xCl67T4saCNONeC1nPhcy4eMTiRJowCGogVJ7gPv4sUuEoh7mXToc7xQOG37z0Gbf60rir6kSYX+cEWSCje5gvIsskC2YYGefeESIi/VHr00oWJRlJyYSgeDRleUnXcFvbXOkl930ZgG2h7QIZWP9ILxuwWQpbHpJexCkWINDmmfpxMWum+zy+T5hwXu9uKGi83wuOD3sKdCsra7vQLe4+8W7b21sTiOYkDRGvRyJZ2TXLCEPiaVA7QILr3AmxbVkQIEfG+eFeRFtCgZn732OfnuEtMPFj3nSQqS0L4FgC28dPajycbb3H9vwvFPd0nECSb4tXJif8P+xz+TE92weN5yHYnxpKXAgFUPZr7Ac4xgCZxrS6689MT/a040/U/Wn/rBtEv2KP1M0ne+wfmjXwLLPdp/Az/Wr37j8rb7Oy8z2BB/ua4pojYrW948Wf3DmXae7527520YOMFesbb7w6527DB2rNR8L40f+Jt453Xifdtx4gNxjKtxANoFBJC328Ds9x2S+LCjhj/Pyk1OKrqLn7f4pdRkr+Dg3q5uaWmPWeLt3unlWIk38TZJsA+OtTv0w9i2QiWOQ/As7vZ5IKPXt+WRh9fYrYQkrM2+5ltRuOQo2O89Fxddglu5+YbYItBxHm9n7WN49QHm/+sQaKfT67DdfmmtxCdhYUx7ajBw1KeFa5fA8JFw0o9++K0EbnAgk58D7ruZfgd31uH/H7gJGD4C7h/9zt8N3Dvv58G7fq7fAZ51+H8G8BscPia/f+zjjgX5fbB/lnFSM9Pv8M46/Arw/nqwgY6/FcJ/VECnp/3IDj95dhI7a28/8XbHyhJujUoYgA9RbtwHUdYfn6Sf1b99w5+nAf7P3nkb72ALmHj6nH7aP/0o6/1H+umH/xkr3K6sXzhY9d/+G3t+of5xYAAA</pre></div>
+    <div class="code"><div class="top"><span>Sub Goal import string</span><button class="btn" data-copy="imp">Copy import string</button></div><pre id="imp" class="imp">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</pre></div>
     <ol class="steps">
       <li>In Streamer.bot, press <strong>Import</strong> in the top bar, paste the string into <strong>Import String</strong> and press <strong>Import</strong>.</li>
       <li>Open the <strong>Commands</strong> tab. The four commands (<code>!subgoal</code>, <code>!setgoal</code>, <code>!setsubs</code>, <code>!resetsubs</code>) come in switched off, so right-click each one and enable it.</li>
       <li>Want the count to carry over between streams? Untick the <strong>Sub Goal Reset</strong> action. Otherwise it goes back to 0 when you start a new stream (not if your stream drops and comes back within 10 minutes).</li>
+      <li>Streaming on YouTube too? Streamer.bot can't import YouTube settings yet, so add them by hand. In <strong>Sub Goal</strong>, right-click <strong>Triggers</strong> and add <strong>YouTube → New Sponsor</strong>, <strong>Member Milestone</strong> and <strong>Membership Gift</strong> (a member counts as a sub). In <strong>Sub Goal Reset</strong>, add <strong>YouTube → Broadcast Started</strong> and <strong>Broadcast Ended</strong>. Then right-click each command, open <strong>Sources</strong> and tick <strong>YouTube</strong>.</li>
     </ol>
     <p>To change the starting goal or the chat replies, open the Sub Goal action, double-click its <strong>Execute C# Code</strong> step and edit the lines at the top.</p>
     <details class="manual"><summary>Or set it up by hand</summary>
@@ -210,13 +211,14 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
       <li>In <strong>Actions</strong>, right-click and pick <strong>Add</strong>. Name it exactly <strong>Sub Goal</strong>, because the overlay asks for it by name.</li>
       <li>Right-click <strong>Triggers</strong> and add each of these:
         <ul><li><strong>Twitch → Subscriptions:</strong> Subscription, Resubscription, Gift Subscription, Gift Bomb</li>
-        <li><strong>Kick → Subscriptions:</strong> Subscription, Resubscription, Gift Subscription, Mass Gift Subscription</li></ul>
+        <li><strong>Kick → Subscriptions:</strong> Subscription, Resubscription, Gift Subscription, Mass Gift Subscription</li>
+        <li><strong>YouTube:</strong> New Sponsor, Member Milestone, Membership Gift</li></ul>
         Gift bombs are counted once, even on setups that also send each gift on its own.</li>
       <li>Right-click <strong>Sub-Actions</strong> and pick <strong>Core → C# → Execute C# Code</strong>. Paste this code over everything, press <strong>Compile</strong>, then <strong>Save and Compile</strong>.</li>
     </ol>
     <div class="code"><div class="top"><span>SubGoal.cs</span><a class="btn ghost" href="SubGoal.cs" download>Download</a><button class="btn" data-copy="src1">Copy code</button></div><pre id="src1"><span class="c">// Sub Goal for Streamer.bot, free from itsCRA1G (itscra1g.github.io/sub-goal)</span>
-<span class="c">// Counts Twitch and Kick subs for the Sub Goal overlay, and handles the chat commands.</span>
-<span class="c">// v2 (Nov 2026): counts Twitch gift bombs.</span>
+<span class="c">// Counts Twitch and Kick subs and YouTube members for the Sub Goal overlay, and handles the chat commands.</span>
+<span class="c">// v2 (Nov 2026): counts Twitch gift bombs. v3 (Dec 2026): YouTube members, milestones and gifted memberships.</span>
 using System;
 using System.Collections.Generic;
 
@@ -235,6 +237,9 @@ public class CPHInline
 <span class="c">    // Post in chat when the goal is reached? Leave empty "" for no message.</span>
     private const string GoalReachedChat = <span class="s">"WE DID IT! The sub goal of {goal} is complete. Thank you all!"</span>;
 
+<span class="c">    // Post replies and "goal reached" in YouTube chat too (needs Streamer.bot connected to YouTube).</span>
+    private const bool PostToYouTube = true;
+
 <span class="c">    // ===== Nothing to change below here =====</span>
 
     private const string VarCount = <span class="s">"subgoal_count"</span>;
@@ -249,6 +254,21 @@ public class CPHInline
         if (mode == <span class="s">"reset"</span>) { SetCount(0); Broadcast(<span class="s">"reset"</span>, <span class="s">""</span>, 0, <span class="s">""</span>); return true; }
 
         if (args.ContainsKey(<span class="s">"command"</span>)) return Command();
+
+<span class="c">        // YouTube: new member, member milestone (like a resub) or gifted memberships.</span>
+        string ev = EventName();
+        if (ev.Contains(<span class="s">"YouTube"</span>) || Arg(<span class="s">"broadcastingService"</span>, <span class="s">""</span>).ToLower() == <span class="s">"youtube"</span>)
+        {
+            if (ev.Contains(<span class="s">"Gift"</span>))
+            {
+                if (ev.Contains(<span class="s">"Received"</span>)) return true;     // one per recipient; the gift event already counted them
+                int n = 0;
+                foreach (string k in new[] { <span class="s">"count"</span>, <span class="s">"gifts"</span>, <span class="s">"total"</span>, <span class="s">"giftCount"</span>, <span class="s">"amount"</span> }) if (int.TryParse(Arg(k, <span class="s">""</span>), out n) &amp;&amp; n &gt; 0) break;
+                Add(Math.Max(1, n), Arg(<span class="s">"user"</span>, <span class="s">"Someone"</span>), <span class="s">"gift"</span>, <span class="s">"youtube"</span>);
+            }
+            else Add(1, Arg(<span class="s">"user"</span>, <span class="s">"Someone"</span>), <span class="s">"sub"</span>, <span class="s">"youtube"</span>);
+            return true;
+        }
 
 <span class="c">        // Kick mass gift: one event listing every recipient.</span>
         if (args.ContainsKey(<span class="s">"recipient.0.userId"</span>) || args.ContainsKey(<span class="s">"recipient.0.userName"</span>))
@@ -326,6 +346,7 @@ public class CPHInline
         {
             CPH.SendMessage(Fill(GoalReachedChat));
             try { CPH.SendKickMessage(Fill(GoalReachedChat)); } catch (Exception) { }
+            YouTubeSay(Fill(GoalReachedChat));
         }
     }
 
@@ -370,22 +391,36 @@ public class CPHInline
     {
         if (Arg(<span class="s">"isModerator"</span>, <span class="s">"False"</span>).ToLower() == <span class="s">"true"</span>) return true;
         if (Arg(<span class="s">"isBroadcaster"</span>, <span class="s">"False"</span>).ToLower() == <span class="s">"true"</span>) return true;
+        if (Arg(<span class="s">"isOwner"</span>, <span class="s">"False"</span>).ToLower() == <span class="s">"true"</span>) return true;   // YouTube: the channel owner
         string me = Arg(<span class="s">"broadcastUserName"</span>, Arg(<span class="s">"broadcastUser"</span>, <span class="s">""</span>)).ToLower();
         return me != <span class="s">""</span> &amp;&amp; me == Arg(<span class="s">"userName"</span>, Arg(<span class="s">"user"</span>, <span class="s">""</span>)).ToLower();
     }
 
-<span class="c">    // Which platform a sub came from: "twitch" or "kick".</span>
+<span class="c">    // Which platform a sub came from: "twitch", "kick" or "youtube".</span>
     private string Platform()
     {
         string where = (Arg(<span class="s">"userType"</span>, <span class="s">""</span>) + Arg(<span class="s">"broadcastingService"</span>, <span class="s">""</span>) + Arg(<span class="s">"__source"</span>, <span class="s">""</span>) + Arg(<span class="s">"triggerName"</span>, <span class="s">""</span>)).ToLower();
+        if (where.Contains(<span class="s">"youtube"</span>)) return <span class="s">"youtube"</span>;
         return where.Contains(<span class="s">"kick"</span>) ? <span class="s">"kick"</span> : <span class="s">"twitch"</span>;
     }
 
     private void Reply(string msg)
     {
-        string where = (Arg(<span class="s">"userType"</span>, <span class="s">""</span>) + Arg(<span class="s">"commandSource"</span>, <span class="s">""</span>) + Arg(<span class="s">"broadcastingService"</span>, <span class="s">""</span>)).ToLower();
-        if (where.Contains(<span class="s">"kick"</span>)) CPH.SendKickMessage(msg);
+        string where = (Arg(<span class="s">"userType"</span>, <span class="s">""</span>) + Arg(<span class="s">"commandSource"</span>, <span class="s">""</span>) + Arg(<span class="s">"broadcastingService"</span>, <span class="s">""</span>) + EventName()).ToLower();
+        if (where.Contains(<span class="s">"youtube"</span>)) YouTubeSay(msg);
+        else if (where.Contains(<span class="s">"kick"</span>)) CPH.SendKickMessage(msg);
         else CPH.SendMessage(msg);
+    }
+
+    private string EventName()
+    {
+        try
+        {
+            var mi = CPH.GetType().GetMethod(<span class="s">"GetEventType"</span>, Type.EmptyTypes);
+            if (mi != null) { object r = mi.Invoke(CPH, null); string s = r == null ? <span class="s">""</span> : r.ToString(); if (s != <span class="s">""</span> &amp;&amp; s != <span class="s">"None"</span> &amp;&amp; s != <span class="s">"Unknown"</span>) return s; }
+        }
+        catch (Exception) { }
+        return (Arg(<span class="s">"__source"</span>, <span class="s">""</span>) + Arg(<span class="s">"triggerName"</span>, <span class="s">""</span>)).Replace(<span class="s">" "</span>, <span class="s">""</span>);
     }
 
     private string Fill(string s)
@@ -459,20 +494,44 @@ public class CPHInline
         foreach (var kv in d) sb.Append(kv.Key.Replace(<span class="s">"\t"</span>, <span class="s">" "</span>).Replace(<span class="s">"\n"</span>, <span class="s">" "</span>)).Append('\t').Append(kv.Value[0]).Append('\t').Append(kv.Value[1]).Append('\t').Append(kv.Value[2]).Append('\n');
         CPH.SetGlobalVar(LedgerVar, sb.ToString(), false);
     }
+
+<span class="c">    // Streamer.bot has renamed its YouTube send method between versions, so find whichever one this install has.</span>
+    private void YouTubeSay(string msg)
+    {
+        if (!PostToYouTube) return;
+        try
+        {
+            foreach (string name in new[] { <span class="s">"SendYouTubeMessageToLatestMonitored"</span>, <span class="s">"SendYouTubeMessage"</span> })
+                foreach (var m in CPH.GetType().GetMethods())
+                {
+                    if (m.Name != name) continue;
+                    var ps = m.GetParameters();
+                    if (ps.Length == 0 || ps[0].ParameterType != typeof(string)) continue;
+                    if (ps.Length &gt; 1 &amp;&amp; ps[1].ParameterType == typeof(string)) continue;   // the version that needs a broadcast ID
+                    var call = new object[ps.Length];
+                    call[0] = msg;
+                    for (int i = 1; i &lt; ps.Length; i++) call[i] = ps[i].HasDefaultValue ? ps[i].DefaultValue : (ps[i].ParameterType == typeof(bool) ? (object)true : null);
+                    m.Invoke(CPH, call);
+                    return;
+                }
+        }
+        catch (Exception) { }
+    }
 }</pre></div>
     <h3 style="margin-top:22px">Chat commands</h3>
     <ol class="steps">
-      <li>Open the <strong>Commands</strong> tab and add four commands: <code>!subgoal</code>, <code>!setgoal</code>, <code>!setsubs</code> and <code>!resetsubs</code>. Tick Twitch and Kick as sources for each.</li>
+      <li>Open the <strong>Commands</strong> tab and add four commands: <code>!subgoal</code>, <code>!setgoal</code>, <code>!setsubs</code> and <code>!resetsubs</code>. Tick each platform you stream on as a source for each.</li>
       <li>Back in the Sub Goal action, add a trigger <strong>Core → Commands → Command Triggered</strong> for each of the four.</li>
     </ol>
     <p>The code checks who's asking, so only mods and you can change the goal, even if a command is open to everyone.</p>
     <h3 style="margin-top:22px">Reset each stream (optional)</h3>
     <ol class="steps">
-      <li>Add another action called <strong>Sub Goal Reset</strong>, with a <strong>Stream Offline</strong> and a <strong>Stream Online</strong> trigger for each platform you stream on.</li>
+      <li>Add another action called <strong>Sub Goal Reset</strong>, with a <strong>Stream Offline</strong> and a <strong>Stream Online</strong> trigger for each platform you stream on (on YouTube they're called <strong>Broadcast Ended</strong> and <strong>Broadcast Started</strong>).</li>
       <li>Give it an <strong>Execute C# Code</strong> sub-action with this code. Skip this action if you want the count to carry over between streams.</li>
     </ol>
     <div class="code"><div class="top"><span>SubGoalReset.cs</span><a class="btn ghost" href="SubGoalReset.cs" download>Download</a><button class="btn" data-copy="src2">Copy code</button></div><pre id="src2"><span class="c">// Sub Goal reset for Streamer.bot, free from itsCRA1G (itscra1g.github.io/sub-goal)</span>
-<span class="c">// Give this action Stream Offline AND Stream Online triggers for each platform you stream on.</span>
+<span class="c">// Give this action Stream Offline AND Stream Online triggers for each platform you stream on</span>
+<span class="c">// (on YouTube: Broadcast Ended and Broadcast Started).</span>
 <span class="c">// The count goes back to 0 when you start a new stream, but not when your stream drops and comes back</span>
 <span class="c">// within 10 minutes.</span>
 using System;
@@ -485,11 +544,11 @@ public class CPHInline
         string ev = (Arg(<span class="s">"__source"</span>) + Arg(<span class="s">"triggerName"</span>)).Replace(<span class="s">" "</span>, <span class="s">""</span>);
         try { var mi = CPH.GetType().GetMethod(<span class="s">"GetEventType"</span>, Type.EmptyTypes); if (mi != null) { var r = mi.Invoke(CPH, null); if (r != null &amp;&amp; r.ToString() != <span class="s">"None"</span>) ev = r.ToString(); } } catch (Exception) { }
 
-        if (ev.Contains(<span class="s">"Offline"</span>)) { CPH.SetGlobalVar(<span class="s">"subgoal_offAt"</span>, now, true); return true; }
+        if (ev.Contains(<span class="s">"Offline"</span>) || ev.Contains(<span class="s">"BroadcastEnded"</span>)) { CPH.SetGlobalVar(<span class="s">"subgoal_offAt"</span>, now, true); return true; }
 
         long off = CPH.GetGlobalVar&lt;long&gt;(<span class="s">"subgoal_offAt"</span>, true);
         CPH.SetGlobalVar(<span class="s">"subgoal_offAt"</span>, 0L, true);
-        if (ev.Contains(<span class="s">"Online"</span>) &amp;&amp; (off == 0 || now - off &lt;= 10 * 60)) return true;   // same stream, or first go-live after an old version
+        if ((ev.Contains(<span class="s">"Online"</span>) || ev.Contains(<span class="s">"BroadcastStarted"</span>)) &amp;&amp; (off == 0 || now - off &lt;= 10 * 60)) return true;   // same stream, or first go-live after an old version
 
         CPH.SetGlobalVar(<span class="s">"subgoal_count"</span>, 0, true);
         int goal = CPH.GetGlobalVar&lt;int&gt;(<span class="s">"subgoal_goal"</span>, true);
@@ -516,7 +575,7 @@ public class CPHInline
         <div><div class="lbl">Title</div><input class="tin" id="title" maxlength="40" value="Sub goal"></div>
         <div><div class="lbl">Background <span id="opV" style="color:var(--fg)">95%</span></div><input type="range" id="op" min="0" max="100" step="5" value="95" style="width:100%;accent-color:var(--acc)" aria-label="Background opacity"></div>
         <div class="tog" style="display:flex;flex-direction:column;gap:10px"><label><input type="checkbox" id="optNames" checked>Thank each sub by name</label>
-        <label><input type="checkbox" id="optPf" checked>Flash Twitch purple or Kick green on new subs</label></div>
+        <label><input type="checkbox" id="optPf" checked>Flash Twitch purple, Kick green or YouTube red on new subs</label></div>
         <details><summary>Streamer.bot connection (only if you changed it)</summary>
           <div class="two"><input class="tin" id="host" value="127.0.0.1" aria-label="Address"><input class="tin" id="port" value="8080" aria-label="Port"></div>
           <input class="tin" id="pw" type="password" placeholder="WebSocket password, if you set one" style="margin-top:8px" autocomplete="off">
@@ -524,7 +583,7 @@ public class CPHInline
       </div>
       <div class="prev">
         <div class="stage"><span class="tag">Preview</span><iframe id="prevFrame" title="Overlay preview" tabindex="-1"></iframe></div>
-        <div class="row"><button class="btn ghost" data-test="sub-twitch">Test Twitch sub</button><button class="btn ghost" data-test="sub-kick">Test Kick sub</button><button class="btn ghost" data-test="gift-twitch">Test 5 gift subs</button><button class="btn ghost" data-test="reset">Reset preview</button></div>
+        <div class="row"><button class="btn ghost" data-test="sub-twitch">Test Twitch sub</button><button class="btn ghost" data-test="sub-kick">Test Kick sub</button><button class="btn ghost" data-test="sub-youtube">Test YouTube member</button><button class="btn ghost" data-test="gift-twitch">Test 5 gift subs</button><button class="btn ghost" data-test="reset">Reset preview</button></div>
       </div>
     </div>
   </section>
@@ -566,7 +625,7 @@ public class CPHInline
   </section>
 </main>
 
-<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Not affiliated with Streamer.bot, Twitch or Kick. &copy; 2026 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
+<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Not affiliated with Streamer.bot, Twitch, Kick or YouTube. &copy; 2026 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
 </div>
 
 <script>
@@ -594,7 +653,7 @@ function overlay(){
     if(!doneT)$("lab").textContent=cfg.t;
     fit();
   }
-  var flashT=null,PF={twitch:"9146FF",kick:"53FC18"};
+  var flashT=null,PF={twitch:"9146FF",kick:"53FC18",youtube:"FF0033"};
   function glow(h){sg.style.setProperty("--g","#"+h);sg.style.setProperty("--gr",hx2rgb(h))}
   function flash(pl){if(!cfg.pf||!PF[pl])return;clearTimeout(flashT);glow(PF[pl]);flashT=setTimeout(function(){flashT=null;glow(cfg.g)},2800)}
   function fit(){var s=SIZES[cfg.l];ovr.style.transform="scale("+Math.min(innerWidth/s[0],innerHeight/s[1])+")";ovr.style.width=s[0]+"px";ovr.style.height=s[1]+"px"}
@@ -714,7 +773,7 @@ function setup(){
     nm.textContent=isC?"Custom #"+S.g:(GLOWS.find(function(g){return g[0]===S.g})||["",""])[1];
     $("optNames").checked=!!S.n;$("optPf").checked=!!S.pf;$("op").value=S.o;$("opV").textContent=S.o+"%";
     frame($("prevFrame"),hash({demo:"1"}),S.l);
-    $("obsUrl").value=BASE+"#"+hash({});
+    $("obsUrl").value=BASE+"?v=yt1#"+hash({});
     var sz=SIZES[S.l];$("obsSize").textContent=sz[0]+" × "+sz[1];
   }
   frame($("heroFrame"),"ov=1&demo=1&auto=1&l=bar&g=4DA3FF","bar");

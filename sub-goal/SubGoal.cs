@@ -1,6 +1,6 @@
 // Sub Goal for Streamer.bot, free from itsCRA1G (itscra1g.github.io/sub-goal)
-// Counts Twitch and Kick subs for the Sub Goal overlay, and handles the chat commands.
-// v2 (Nov 2026): counts Twitch gift bombs.
+// Counts Twitch and Kick subs and YouTube members for the Sub Goal overlay, and handles the chat commands.
+// v2 (Nov 2026): counts Twitch gift bombs. v3 (Dec 2026): YouTube members, milestones and gifted memberships.
 using System;
 using System.Collections.Generic;
 
@@ -19,6 +19,9 @@ public class CPHInline
     // Post in chat when the goal is reached? Leave empty "" for no message.
     private const string GoalReachedChat = "WE DID IT! The sub goal of {goal} is complete. Thank you all!";
 
+    // Post replies and "goal reached" in YouTube chat too (needs Streamer.bot connected to YouTube).
+    private const bool PostToYouTube = true;
+
     // ===== Nothing to change below here =====
 
     private const string VarCount = "subgoal_count";
@@ -33,6 +36,21 @@ public class CPHInline
         if (mode == "reset") { SetCount(0); Broadcast("reset", "", 0, ""); return true; }
 
         if (args.ContainsKey("command")) return Command();
+
+        // YouTube: new member, member milestone (like a resub) or gifted memberships.
+        string ev = EventName();
+        if (ev.Contains("YouTube") || Arg("broadcastingService", "").ToLower() == "youtube")
+        {
+            if (ev.Contains("Gift"))
+            {
+                if (ev.Contains("Received")) return true;     // one per recipient; the gift event already counted them
+                int n = 0;
+                foreach (string k in new[] { "count", "gifts", "total", "giftCount", "amount" }) if (int.TryParse(Arg(k, ""), out n) && n > 0) break;
+                Add(Math.Max(1, n), Arg("user", "Someone"), "gift", "youtube");
+            }
+            else Add(1, Arg("user", "Someone"), "sub", "youtube");
+            return true;
+        }
 
         // Kick mass gift: one event listing every recipient.
         if (args.ContainsKey("recipient.0.userId") || args.ContainsKey("recipient.0.userName"))
@@ -110,6 +128,7 @@ public class CPHInline
         {
             CPH.SendMessage(Fill(GoalReachedChat));
             try { CPH.SendKickMessage(Fill(GoalReachedChat)); } catch (Exception) { }
+            YouTubeSay(Fill(GoalReachedChat));
         }
     }
 
@@ -154,22 +173,36 @@ public class CPHInline
     {
         if (Arg("isModerator", "False").ToLower() == "true") return true;
         if (Arg("isBroadcaster", "False").ToLower() == "true") return true;
+        if (Arg("isOwner", "False").ToLower() == "true") return true;   // YouTube: the channel owner
         string me = Arg("broadcastUserName", Arg("broadcastUser", "")).ToLower();
         return me != "" && me == Arg("userName", Arg("user", "")).ToLower();
     }
 
-    // Which platform a sub came from: "twitch" or "kick".
+    // Which platform a sub came from: "twitch", "kick" or "youtube".
     private string Platform()
     {
         string where = (Arg("userType", "") + Arg("broadcastingService", "") + Arg("__source", "") + Arg("triggerName", "")).ToLower();
+        if (where.Contains("youtube")) return "youtube";
         return where.Contains("kick") ? "kick" : "twitch";
     }
 
     private void Reply(string msg)
     {
-        string where = (Arg("userType", "") + Arg("commandSource", "") + Arg("broadcastingService", "")).ToLower();
-        if (where.Contains("kick")) CPH.SendKickMessage(msg);
+        string where = (Arg("userType", "") + Arg("commandSource", "") + Arg("broadcastingService", "") + EventName()).ToLower();
+        if (where.Contains("youtube")) YouTubeSay(msg);
+        else if (where.Contains("kick")) CPH.SendKickMessage(msg);
         else CPH.SendMessage(msg);
+    }
+
+    private string EventName()
+    {
+        try
+        {
+            var mi = CPH.GetType().GetMethod("GetEventType", Type.EmptyTypes);
+            if (mi != null) { object r = mi.Invoke(CPH, null); string s = r == null ? "" : r.ToString(); if (s != "" && s != "None" && s != "Unknown") return s; }
+        }
+        catch (Exception) { }
+        return (Arg("__source", "") + Arg("triggerName", "")).Replace(" ", "");
     }
 
     private string Fill(string s)
@@ -242,5 +275,28 @@ public class CPHInline
         var sb = new System.Text.StringBuilder();
         foreach (var kv in d) sb.Append(kv.Key.Replace("\t", " ").Replace("\n", " ")).Append('\t').Append(kv.Value[0]).Append('\t').Append(kv.Value[1]).Append('\t').Append(kv.Value[2]).Append('\n');
         CPH.SetGlobalVar(LedgerVar, sb.ToString(), false);
+    }
+
+    // Streamer.bot has renamed its YouTube send method between versions, so find whichever one this install has.
+    private void YouTubeSay(string msg)
+    {
+        if (!PostToYouTube) return;
+        try
+        {
+            foreach (string name in new[] { "SendYouTubeMessageToLatestMonitored", "SendYouTubeMessage" })
+                foreach (var m in CPH.GetType().GetMethods())
+                {
+                    if (m.Name != name) continue;
+                    var ps = m.GetParameters();
+                    if (ps.Length == 0 || ps[0].ParameterType != typeof(string)) continue;
+                    if (ps.Length > 1 && ps[1].ParameterType == typeof(string)) continue;   // the version that needs a broadcast ID
+                    var call = new object[ps.Length];
+                    call[0] = msg;
+                    for (int i = 1; i < ps.Length; i++) call[i] = ps[i].HasDefaultValue ? ps[i].DefaultValue : (ps[i].ParameterType == typeof(bool) ? (object)true : null);
+                    m.Invoke(CPH, call);
+                    return;
+                }
+        }
+        catch (Exception) { }
     }
 }

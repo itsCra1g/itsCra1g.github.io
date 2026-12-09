@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Goal Bars: follower, bits and Kicks goals for Twitch and Kick</title>
-<meta name="description" content="Free OBS goal bars by itsCRA1G: follower, bits, Kicks or bits + Kicks goals for Twitch and Kick together, up to three in one overlay, through Streamer.bot.">
+<title>Goal Bars: follower, bits, Kicks and Super Chat goals for Twitch, Kick and YouTube</title>
+<meta name="description" content="Free OBS goal bars by itsCRA1G: follower, bits, Kicks or bits + Kicks goals for Twitch, Kick and YouTube together, up to three in one overlay, through Streamer.bot.">
 <meta property="og:title" content="Goal Bars: follower, bits and Kicks goals">
-<meta property="og:description" content="Up to three goal bars for followers, bits and Kicks across Twitch and Kick. Free, by itsCRA1G.">
+<meta property="og:description" content="Up to three goal bars for followers, bits, Kicks and Super Chats across Twitch, Kick and YouTube. Free, by itsCRA1G.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itsCRA1G">
 <meta property="og:url" content="https://itscra1g.github.io/goals/">
@@ -175,9 +175,9 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
 <div class="wrap"><div class="hero">
   <div>
     <div class="eyebrow">Free OBS overlay · by itsCRA1G</div>
-    <h1>Follower, bits and Kicks goals.</h1>
-    <p class="lead">Up to three goal bars in one overlay, counting Twitch and Kick together: followers, bits, Kicks, bits and Kicks combined. Pairs with <a href="../sub-goal/">Sub Goal</a>.</p>
-    <div class="chips"><span class="chip">Twitch + Kick</span><span class="chip">Up to 3 bars</span><span class="chip">Bits + Kicks combined</span><span class="chip">Fix counts from chat</span><span class="chip">No Streamer.bot action needed</span></div>
+    <h1>Follower, bits, Kicks and Super Chat goals.</h1>
+    <p class="lead">Up to three goal bars in one overlay, counting Twitch, Kick and YouTube together: followers (YouTube subscribers count too), bits, Kicks, bits and Kicks combined, or Super Chat money. Pairs with <a href="../sub-goal/">Sub Goal</a>.</p>
+    <div class="chips"><span class="chip">Twitch + Kick + YouTube</span><span class="chip">Up to 3 bars</span><span class="chip">Bits + Kicks combined</span><span class="chip">Fix counts from chat</span><span class="chip">No Streamer.bot action needed</span></div>
   <p class="sbnew" style="margin:16px 0 0;font-size:14.5px;color:var(--mute,#8A94A6)">New to Streamer.bot? <a href="../streamerbot/">Set it up first with the Streamer.bot Starter guide</a> (about 20 minutes).</p>
   </div>
   <div class="stage"><iframe id="heroFrame" title="Goal bars preview" tabindex="-1"></iframe></div>
@@ -218,7 +218,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
       </div>
       <div class="sticky">
         <div class="stage"><iframe id="prevFrame" title="Goal bars preview" tabindex="-1"></iframe></div>
-        <div class="tests"><button type="button" data-t="follow"><i style="background:#9146FF"></i>Follow</button><button type="button" data-t="cheer"><i style="background:#9146FF"></i>100 bits</button><button type="button" data-t="kicks"><i style="background:#53FC18"></i>100 Kicks</button><button type="button" data-t="kfollow"><i style="background:#53FC18"></i>Kick follow</button></div>
+        <div class="tests"><button type="button" data-t="follow"><i style="background:#9146FF"></i>Follow</button><button type="button" data-t="cheer"><i style="background:#9146FF"></i>100 bits</button><button type="button" data-t="kicks"><i style="background:#53FC18"></i>100 Kicks</button><button type="button" data-t="kfollow"><i style="background:#53FC18"></i>Kick follow</button><button type="button" data-t="ytsub"><i style="background:#FF0033"></i>YouTube sub</button><button type="button" data-t="sc"><i style="background:#FF0033"></i>£5 Super Chat</button></div>
         <p class="hint">Press one to see the bars count up. The preview uses made-up names.</p>
       </div>
     </div>
@@ -238,7 +238,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
 
   <section id="chat">
     <div class="sec-head"><span class="num">5</span><h2>Fix a count from chat</h2></div>
-    <p>Missed something, or want to top a bar up? You and your mods can set it from Twitch or Kick chat. Bars are numbered top to bottom.</p>
+    <p>Missed something, or want to top a bar up? You and your mods can set it from Twitch, Kick or YouTube chat. Bars are numbered top to bottom.</p>
     <div class="tw"><table>
       <tr><th>Type</th><th>What it does</th></tr>
       <tr><td><code>!goalset 1 150</code></td><td>Sets bar 1 to 150.</td></tr>
@@ -252,7 +252,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
     <div class="sec-head"><span class="num">?</span><h2>If something's not right</h2></div>
     <div class="tw"><table>
       <tr><th>What you see</th><th>What to do</th></tr>
-      <tr><td>The bars don't move</td><td>Check Streamer.bot is running, its WebSocket server is started, and it's connected to Twitch or Kick. If you changed the address, port or set a password, enter them in step 3 and copy the link again.</td></tr>
+      <tr><td>The bars don't move</td><td>Check Streamer.bot is running, its WebSocket server is started, and it's connected to Twitch, Kick or YouTube. If you changed the address, port or set a password, enter them in step 3 and copy the link again.</td></tr>
       <tr><td>Things count twice</td><td>You probably have two separate copies of the source. Delete one and use <strong>Paste (Reference)</strong> instead.</td></tr>
       <tr><td>A count is wrong</td><td>Use <code>!goalset</code> from chat (step 5).</td></tr>
       <tr><td>Kicks don't count</td><td>Kick's gift events are new in Streamer.bot; update Streamer.bot to the latest version.</td></tr>
@@ -260,20 +260,20 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
   </section>
 </main>
 
-<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Not affiliated with Streamer.bot, Twitch or Kick. &copy; 2026 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
+<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Not affiliated with Streamer.bot, Twitch, Kick or YouTube. &copy; 2026 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
 </div>
 
 <script>
 (function(){
 "use strict";
 var GLOWS=[["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
-var KINDS=[["follow","Followers","Follower goal"],["bits","Bits","Bits goal"],["kicks","Kicks","Kicks goal"],["bk","Bits + Kicks","Support goal"]];
+var KINDS=[["follow","Followers","Follower goal"],["bits","Bits","Bits goal"],["kicks","Kicks","Kicks goal"],["bk","Bits + Kicks","Support goal"],["sc","Super Chats (amount)","Super Chat goal"]];
 var KLAB={};KINDS.forEach(function(k){KLAB[k[0]]=k[2]});
 var BASE=location.origin+location.pathname;
 function hx2rgb(h){return parseInt(h.slice(0,2),16)+","+parseInt(h.slice(2,4),16)+","+parseInt(h.slice(4,6),16)}
 function lum(h){var c=[0,2,4].map(function(i){var v=parseInt(h.slice(i,i+2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-function fmtN(n){return Math.round(n).toLocaleString("en-GB")}
+function fmtN(n){return Math.abs(n-Math.round(n))<0.005?Math.round(n).toLocaleString("en-GB"):n.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})}
 if(document.documentElement.className==="ov"){overlay();return}
 setup();
 
@@ -329,6 +329,7 @@ function overlay(){
       if(a.type==="follow"&&k==="follow")n=1;
       else if(a.type==="cheer"&&(k==="bits"||k==="bk"))n=+a.amount||0;
       else if(a.type==="kicks"&&(k==="kicks"||k==="bk"))n=+a.amount||0;
+      else if(a.type==="superchat"&&k==="sc")n=+a.value||0;
       if(n>0)bump(i,n,a.name);
     });
   }
@@ -390,7 +391,7 @@ function overlay(){
   }
   function isMod(d){
     var u=d.user||{},role=+u.role||0;if(role>=3)return true;
-    if(u.isModerator||u.isBroadcaster||d.isModerator||d.isBroadcaster)return true;
+    if(u.isModerator||u.isBroadcaster||u.isOwner||d.isModerator||d.isBroadcaster)return true;
     return (u.badges||d.badges||[]).some(function(b){var n=String(b.name||b.type||b.setId||"").toLowerCase();return n==="moderator"||n==="broadcaster"});
   }
   function chat(d){
@@ -401,6 +402,11 @@ function overlay(){
     if(op==="set")setTo(i,n);else if(op==="add"){if(n>0)bump(i,n,"");else setTo(i,bars[i].c+n)}else setTo(i,bars[i].g.start);
   }
   function handle(src,type,d){
+    if(src==="youtube"){if(type==="BroadcastStarted")type="StreamOnline";else if(type==="Message")type="ChatMessage";
+      else{if(!onceOnly(d))return;var y=null;
+        if(type==="NewSubscriber")y={type:"follow",name:who(d)};
+        else if(type==="SuperChat"||type==="SuperSticker"){var v=parseFloat(d.decimalAmount);if(isNaN(v)){var mi=parseInt(d.microAmount,10);v=mi>0?mi/1e6:parseFloat(String(d.amount||"").replace(/[^0-9.]/g,""))}y={type:"superchat",name:who(d),value:v||0}}
+        if(y){y.src=src;push(y)}return}}
     if(type==="StreamOnline"){if(cfg.fresh&&!d.isTest&&Date.now()-lastOnline>600000){lastOnline=Date.now();bars.forEach(function(b,i){setTo(i,b.g.start)})}return}
     if(type==="ChatMessage"){chat(d);return}
     if(!onceOnly(d))return;
@@ -409,7 +415,8 @@ function overlay(){
   }
   async function sha(s){var d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return btoa(String.fromCharCode.apply(null,new Uint8Array(d)))}
   function send(o){try{ws.send(JSON.stringify(o))}catch(e){}}
-  var EVENTS=[["Twitch","Follow"],["Twitch","Cheer"],["Twitch","ChatMessage"],["Twitch","StreamOnline"],["Kick","Follow"],["Kick","KicksGifted"],["Kick","ChatMessage"],["Kick","StreamOnline"]];
+  var EVENTS=[["Twitch","Follow"],["Twitch","Cheer"],["Twitch","ChatMessage"],["Twitch","StreamOnline"],["Kick","Follow"],["Kick","KicksGifted"],["Kick","ChatMessage"],["Kick","StreamOnline"],
+    ["YouTube","NewSubscriber"],["YouTube","SuperChat"],["YouTube","SuperSticker"],["YouTube","Message"],["YouTube","BroadcastStarted"]];
   function subscribe(){
     if(live)return;live=true;
     EVENTS.forEach(function(e,i){var ev={};ev[e[0]]=[e[1]];send({request:"Subscribe",id:"gb-"+i,events:ev})});
@@ -423,7 +430,7 @@ function overlay(){
       if(m.id==="gb-auth"){subscribe();return}
       if(!m.event||!m.data)return;
       var src=String(m.event.source||"").toLowerCase();
-      if(src==="twitch"||src==="kick")handle(src,String(m.event.type||""),m.data);
+      if(src==="twitch"||src==="kick"||src==="youtube")handle(src,String(m.event.type||""),m.data);
     };
     ws.onclose=function(){clearTimeout(helloT);live=false;setTimeout(connect,3000)};
     ws.onerror=function(){try{ws.close()}catch(x){}};
@@ -431,6 +438,7 @@ function overlay(){
   var NAMES=["NightOwlTV","Kezza_Plays","pixelpete","Morag","Loco_Lou","LateShift"],ni=0;
   function demo(t){var n=NAMES[ni++%NAMES.length];
     if(t==="follow")push({type:"follow",name:n});else if(t==="kfollow")push({type:"follow",name:n});
+    else if(t==="ytsub")push({type:"follow",name:n});else if(t==="sc")push({type:"superchat",name:n,value:5});
     else if(t==="cheer")push({type:"cheer",name:n,amount:100});else if(t==="kicks")push({type:"kicks",name:n,amount:100})}
   read();fit();addEventListener("resize",fit);build();
   if(cfg.demo){
@@ -440,7 +448,7 @@ function overlay(){
     window.addEventListener("message",function(e){var d=e.data;if(!d)return;
       if(typeof d.gbHash==="string"){try{history.replaceState(null,"","#"+d.gbHash)}catch(x){}read();build();bars.forEach(function(b,i){setTo(i,Math.max(b.g.start,Math.round(b.g.start+(b.g.goal-b.g.start)*(.55-i*.15))))});return}
       if(typeof d.gb==="string"){auto=false;demo(d.gb)}});
-    var cyc=["follow","cheer","kfollow","kicks"],ci=0;
+    var cyc=["follow","cheer","kfollow","kicks","ytsub","sc"],ci=0;
     setInterval(function(){if(auto)demo(cyc[ci++%cyc.length])},2600);
     return;
   }

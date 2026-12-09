@@ -12,6 +12,9 @@ public class CPHInline
     private const string HintLine = "Hint: {hint}";
     private const string TimeUpLine = "Time's up! The answer was {answer}.";
 
+    // Post in YouTube chat too (needs Streamer.bot connected to YouTube; does nothing if it isn't).
+    private const bool PostToYouTube = true;
+
     // ===== Nothing to change below here =====
 
     public bool Execute()
@@ -50,5 +53,28 @@ public class CPHInline
         return sb.ToString();
     }
 
-    private void Say(string msg) { CPH.SendMessage(msg); try { CPH.SendKickMessage(msg); } catch (Exception) { } }
+    private void Say(string msg) { CPH.SendMessage(msg); try { CPH.SendKickMessage(msg); } catch (Exception) { } YouTubeSay(msg); }
+
+    // Streamer.bot has renamed its YouTube send method between versions, so find whichever one this install has.
+    private void YouTubeSay(string msg)
+    {
+        if (!PostToYouTube) return;
+        try
+        {
+            foreach (string name in new[] { "SendYouTubeMessageToLatestMonitored", "SendYouTubeMessage" })
+                foreach (var m in CPH.GetType().GetMethods())
+                {
+                    if (m.Name != name) continue;
+                    var ps = m.GetParameters();
+                    if (ps.Length == 0 || ps[0].ParameterType != typeof(string)) continue;
+                    if (ps.Length > 1 && ps[1].ParameterType == typeof(string)) continue;   // the version that needs a broadcast ID
+                    var call = new object[ps.Length];
+                    call[0] = msg;
+                    for (int i = 1; i < ps.Length; i++) call[i] = ps[i].HasDefaultValue ? ps[i].DefaultValue : (ps[i].ParameterType == typeof(bool) ? (object)true : null);
+                    m.Invoke(CPH, call);
+                    return;
+                }
+        }
+        catch (Exception) { }
+    }
 }

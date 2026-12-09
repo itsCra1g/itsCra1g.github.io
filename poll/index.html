@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chat Poll: one poll for Twitch and Kick chat together</title>
-<meta name="description" content="A free poll for Streamer.bot and OBS by itsCRA1G: start a poll with a command and viewers on Twitch and Kick vote in chat, with live bars on stream.">
-<meta property="og:title" content="Chat Poll: one poll for Twitch and Kick together">
-<meta property="og:description" content="Run one poll across Twitch and Kick chat, with live results on stream. Free, by itsCRA1G.">
+<title>Chat Poll: one poll for Twitch, Kick and YouTube chat together</title>
+<meta name="description" content="A free poll for Streamer.bot and OBS by itsCRA1G: start a poll with a command and viewers on Twitch, Kick and YouTube vote in chat, with live bars on stream.">
+<meta property="og:title" content="Chat Poll: one poll for Twitch, Kick and YouTube together">
+<meta property="og:description" content="Run one poll across Twitch, Kick and YouTube chat, with live results on stream. Free, by itsCRA1G.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itsCRA1G">
 <meta property="og:url" content="https://itscra1g.github.io/poll/">
@@ -121,7 +121,7 @@ html.ov #ovr{display:block;position:fixed;left:0;top:0;width:800px;transform-ori
 .pl .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .pl .tag{font:800 13px/1 var(--text);letter-spacing:.16em;color:var(--ink);background:rgb(var(--gr));border-radius:7px;padding:6px 9px}
 .pl .pf{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px}
-.pl .pf svg{width:15px;height:15px}.pl .pf.tw{background:#9146FF}.pl .pf.tw svg{fill:#fff}.pl .pf.kk{background:#53FC18}.pl .pf.kk svg{fill:#000}
+.pl .pf svg{width:15px;height:15px}.pl .pf.tw{background:#9146FF}.pl .pf.tw svg{fill:#fff}.pl .pf.kk{background:#53FC18}.pl .pf.kk svg{fill:#000}.pl .pf.yt{background:#FF0033}.pl .pf.yt svg{fill:#fff}
 .pl .clock{margin-left:auto;display:flex;align-items:center;gap:8px;font:700 22px var(--display);font-variant-numeric:tabular-nums;color:#fff}
 .pl .clock svg{width:30px;height:30px;transform:rotate(-90deg)}
 .pl .clock circle{fill:none;stroke-width:4}.pl .clock .tr{stroke:rgba(255,255,255,.14)}.pl .clock .rg{stroke:rgb(var(--gr));stroke-linecap:round;transition:stroke-dashoffset .9s linear}
@@ -131,7 +131,7 @@ html.ov #ovr{display:block;position:fixed;left:0;top:0;width:800px;transform-ori
 .op{position:relative;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:12px;background:rgba(255,255,255,.05);overflow:hidden;transition:opacity .5s,box-shadow .5s}
 .op .fill{position:absolute;left:0;top:0;bottom:0;display:flex;width:0;transition:width .6s cubic-bezier(.2,.9,.2,1);z-index:0}
 .op .fill i{display:block;height:100%;transition:flex-grow .6s}
-.op .fill .t{background:linear-gradient(90deg,rgba(145,70,255,.55),rgba(145,70,255,.85))}.op .fill .k{background:linear-gradient(90deg,rgba(83,252,24,.45),rgba(83,252,24,.75))}
+.op .fill .t{background:linear-gradient(90deg,rgba(145,70,255,.55),rgba(145,70,255,.85))}.op .fill .k{background:linear-gradient(90deg,rgba(83,252,24,.45),rgba(83,252,24,.75))}.op .fill .y{background:linear-gradient(90deg,rgba(255,0,51,.5),rgba(255,0,51,.8))}
 .op .fill .s{background:linear-gradient(90deg,rgba(var(--gr),.35),rgba(var(--gr),.7))}
 .op>*:not(.fill){position:relative;z-index:1}
 .op .n{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:800 18px var(--display);color:var(--ink);background:rgb(var(--gr))}
@@ -176,9 +176,9 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
 <div class="wrap"><div class="hero">
   <div>
     <div class="eyebrow">Free Streamer.bot action + OBS overlay · by itsCRA1G</div>
-    <h1>One poll for Twitch and Kick chat.</h1>
-    <p class="lead">Twitch's own polls leave your Kick viewers out. Start a poll with one command and everyone votes by typing a number in either chat, with live bars on stream showing Twitch and Kick votes side by side.</p>
-    <div class="chips"><span class="chip">Twitch + Kick</span><span class="chip">Vote by typing 1, 2, 3</span><span class="chip">Live results on stream</span><span class="chip">Results posted to both chats</span><span class="chip">Up to 6 options</span></div>
+    <h1>One poll for every chat.</h1>
+    <p class="lead">Twitch's own polls leave your Kick and YouTube viewers out. Start a poll with one command and everyone votes by typing a number in any chat, with live bars on stream showing each platform's votes side by side.</p>
+    <div class="chips"><span class="chip">Twitch + Kick + YouTube</span><span class="chip">Vote by typing 1, 2, 3</span><span class="chip">Live results on stream</span><span class="chip">Results posted to every chat</span><span class="chip">Up to 6 options</span></div>
   <p class="sbnew" style="margin:16px 0 0;font-size:14.5px;color:var(--mute,#8A94A6)">New to Streamer.bot? <a href="../streamerbot/">Set it up first with the Streamer.bot Starter guide</a> (about 20 minutes).</p>
   </div>
   <div class="stage"><iframe id="heroFrame" title="Poll preview" tabindex="-1"></iframe></div>
@@ -187,13 +187,14 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
 <main class="wrap">
   <section id="setup">
     <div class="sec-head"><span class="num">1</span><h2>Add it to Streamer.bot</h2></div>
-    <p>Polls run in <a href="https://streamer.bot" target="_blank" rel="noopener">Streamer.bot</a> (1.0 or later), connected to Twitch, Kick or both, so votes count and results post to chat even when the overlay isn't on screen.</p>
+    <p>Polls run in <a href="https://streamer.bot" target="_blank" rel="noopener">Streamer.bot</a> (1.0 or later), connected to Twitch, Kick, YouTube or any mix, so votes count and results post to chat even when the overlay isn't on screen.</p>
     <div id="impBox">
       <ol class="steps">
         <li>In Streamer.bot, press <strong>Import</strong> (top of the window), paste this into <strong>Import String</strong> and press <strong>Import</strong>. It adds two actions, <code>Poll</code> and <code>Poll Timer</code>, and the poll commands.
-          <textarea id="plImp" class="code imp" readonly rows="3" aria-label="Poll import string" style="margin-top:8px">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</textarea>
+          <textarea id="plImp" class="code imp" readonly rows="3" aria-label="Poll import string" style="margin-top:8px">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</textarea>
           <button class="btn ghost" type="button" data-copy="plImp" style="margin-top:8px">Copy import string</button></li>
         <li>Open the <strong>Commands</strong> tab and switch on the imported commands (right-click each one and tick <strong>Enabled</strong>). Commands always arrive switched off.</li>
+        <li>Streaming on YouTube too? Two extra clicks, because Streamer.bot can't import YouTube settings yet: right-click each poll command, open <strong>Sources</strong> and tick <strong>YouTube</strong>. Then open the <code>Poll</code> action, right-click in <strong>Triggers</strong> and add <strong>YouTube → Chat → Message</strong> (that's how plain number votes are counted).</li>
         <li>For the overlay, open <strong>Servers/Clients → WebSocket Server</strong>, tick <strong>Auto Start</strong> and press <strong>Start Server</strong>. Already done this for another overlay here? Then skip it.</li>
       </ol>
     </div>
@@ -201,7 +202,7 @@ K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;
       <ol class="steps" style="margin-top:12px">
         <li>Add an action called exactly <code>Poll</code>. Add a sub-action <strong>Core → C# → Execute C# Code</strong>, paste in this code, then press <strong>Compile</strong> and <strong>Save and Compile</strong>.
           <textarea id="plCode" class="code" readonly rows="5" aria-label="Poll code" style="margin-top:8px">// Poll for Streamer.bot, free from itsCRA1G (itscra1g.github.io/poll)
-// One poll for Twitch and Kick chat together. Viewers vote by typing the option&#x27;s number.
+// One poll for Twitch, Kick and YouTube chat together. Viewers vote by typing the option&#x27;s number.
 // Works with the &quot;Poll Timer&quot; action (closes the poll when time&#x27;s up) and the Poll overlay.
 using System;
 using System.Collections.Generic;
@@ -231,6 +232,9 @@ public class CPHInline
     private const bool AnnounceResult = true;
     private const string AnnounceColour = &quot;purple&quot;;
 
+    // Post poll messages in YouTube chat too (needs Streamer.bot connected to YouTube; does nothing if it isn&#x27;t).
+    private const bool PostToYouTube = true;
+
     // ===== Nothing to change below here =====
 
     private const char SEP = &#x27;\u001F&#x27;;
@@ -258,6 +262,7 @@ public class CPHInline
         string plat = Platform(ev);
         string user = Arg(&quot;user&quot;, Arg(&quot;userName&quot;, &quot;&quot;));
         string login = Arg(&quot;userName&quot;, user).ToLower();
+        if (plat == &quot;youtube&quot;) login = Arg(&quot;userId&quot;, login);            // YouTube names aren&#x27;t unique, channel IDs are
 
         if (args.ContainsKey(&quot;command&quot;))
         {
@@ -366,9 +371,9 @@ public class CPHInline
         int total = Count(opts.Length, out tw, out kk);
         if (total == 0) return NoVotesLine;
         int best = 0;
-        for (int i = 0; i &lt; opts.Length; i++) best = Math.Max(best, tw[i] + kk[i]);
+        for (int i = 0; i &lt; opts.Length; i++) best = Math.Max(best, tw[i] + kk[i] + yv[i]);
         var win = new List&lt;string&gt;();
-        for (int i = 0; i &lt; opts.Length; i++) if (tw[i] + kk[i] == best) win.Add(opts[i]);
+        for (int i = 0; i &lt; opts.Length; i++) if (tw[i] + kk[i] + yv[i] == best) win.Add(opts[i]);
         int pct = (int)Math.Round(best * 100.0 / total);
         string tpl = win.Count &gt; 1 ? TieLine : WinLine;
         string line = tpl.Replace(&quot;{winner}&quot;, string.Join(&quot; and &quot;, win.ToArray())).Replace(&quot;{votes}&quot;, best.ToString())
@@ -388,7 +393,7 @@ public class CPHInline
         int[] tw, kk;
         int total = Count(opts.Length, out tw, out kk);
         var list = new List&lt;string&gt;();
-        for (int i = 0; i &lt; opts.Length; i++) list.Add((i + 1) + &quot; &quot; + opts[i] + &quot;: &quot; + (tw[i] + kk[i]));
+        for (int i = 0; i &lt; opts.Length; i++) list.Add((i + 1) + &quot; &quot; + opts[i] + &quot;: &quot; + (tw[i] + kk[i] + yv[i]));
         long left = Math.Max(0, CPH.GetGlobalVar&lt;long&gt;(&quot;poll_ends&quot;, false) - Now());
         Reply(plat, Get(&quot;poll_question&quot;) + &quot;  &quot; + string.Join(&quot;  &quot;, list.ToArray()) + &quot;  (&quot; + total + (total == 1 ? &quot; vote, &quot; : &quot; votes, &quot;) + left + &quot;s left)&quot;);
     }
@@ -409,7 +414,7 @@ public class CPHInline
         for (int i = 0; i &lt; opts.Length; i++)
         {
             if (i &gt; 0) sb.Append(&#x27;,&#x27;);
-            sb.Append(&quot;{\&quot;text\&quot;:\&quot;&quot;).Append(Esc(opts[i])).Append(&quot;\&quot;,\&quot;twitch\&quot;:&quot;).Append(tw[i]).Append(&quot;,\&quot;kick\&quot;:&quot;).Append(kk[i]).Append(&#x27;}&#x27;);
+            sb.Append(&quot;{\&quot;text\&quot;:\&quot;&quot;).Append(Esc(opts[i])).Append(&quot;\&quot;,\&quot;twitch\&quot;:&quot;).Append(tw[i]).Append(&quot;,\&quot;kick\&quot;:&quot;).Append(kk[i]).Append(&quot;,\&quot;youtube\&quot;:&quot;).Append(yv[i]).Append(&#x27;}&#x27;);
         }
         sb.Append(&quot;]}}&quot;);
         CPH.WebsocketBroadcastJson(sb.ToString());
@@ -438,14 +443,16 @@ public class CPHInline
         return d;
     }
 
+    private int[] yv = new int[0];   // YouTube votes per option, filled by Count
+
     private int Count(int n, out int[] tw, out int[] kk)
     {
-        tw = new int[n]; kk = new int[n];
+        tw = new int[n]; kk = new int[n]; yv = new int[n];
         int total = 0;
         foreach (var kv in Votes())
         {
             if (kv.Value &lt; 0 || kv.Value &gt;= n) continue;
-            if (kv.Key.StartsWith(&quot;kick|&quot;)) kk[kv.Value]++; else tw[kv.Value]++;
+            if (kv.Key.StartsWith(&quot;kick|&quot;)) kk[kv.Value]++; else if (kv.Key.StartsWith(&quot;youtube|&quot;)) yv[kv.Value]++; else tw[kv.Value]++;
             total++;
         }
         return total;
@@ -485,6 +492,7 @@ public class CPHInline
     private string Platform(string ev)
     {
         string t = (Arg(&quot;userType&quot;, &quot;&quot;) + Arg(&quot;commandSource&quot;, &quot;&quot;) + Arg(&quot;broadcastingService&quot;, &quot;&quot;) + ev).ToLower();
+        if (t.Contains(&quot;youtube&quot;)) return &quot;youtube&quot;;
         return t.Contains(&quot;kick&quot;) ? &quot;kick&quot; : &quot;twitch&quot;;
     }
 
@@ -517,14 +525,44 @@ public class CPHInline
         }
         if (!sent) CPH.SendMessage(msg);
         try { CPH.SendKickMessage(msg); } catch (Exception) { }
+        YouTubeSay(msg);
     }
 
-    private void Say(string msg) { CPH.SendMessage(msg); try { CPH.SendKickMessage(msg); } catch (Exception) { } }
-    private void Reply(string plat, string msg) { if (plat == &quot;kick&quot;) CPH.SendKickMessage(msg); else CPH.SendMessage(msg); }
+    private void Say(string msg) { CPH.SendMessage(msg); try { CPH.SendKickMessage(msg); } catch (Exception) { } YouTubeSay(msg); }
+    private void Reply(string plat, string msg)
+    {
+        if (plat == &quot;kick&quot;) CPH.SendKickMessage(msg);
+        else if (plat == &quot;youtube&quot;) YouTubeSay(msg);
+        else CPH.SendMessage(msg);
+    }
+
+    // Streamer.bot has renamed its YouTube send method between versions, so find whichever one this install has.
+    private void YouTubeSay(string msg)
+    {
+        if (!PostToYouTube) return;
+        try
+        {
+            foreach (string name in new[] { &quot;SendYouTubeMessageToLatestMonitored&quot;, &quot;SendYouTubeMessage&quot; })
+                foreach (var m in CPH.GetType().GetMethods())
+                {
+                    if (m.Name != name) continue;
+                    var ps = m.GetParameters();
+                    if (ps.Length == 0 || ps[0].ParameterType != typeof(string)) continue;
+                    if (ps.Length &gt; 1 &amp;&amp; ps[1].ParameterType == typeof(string)) continue;   // the version that needs a broadcast ID
+                    var call = new object[ps.Length];
+                    call[0] = msg;
+                    for (int i = 1; i &lt; ps.Length; i++) call[i] = ps[i].HasDefaultValue ? ps[i].DefaultValue : (ps[i].ParameterType == typeof(bool) ? (object)true : null);
+                    m.Invoke(CPH, call);
+                    return;
+                }
+        }
+        catch (Exception) { }
+    }
 
     private bool IsMod()
     {
         if (Arg(&quot;isModerator&quot;, &quot;False&quot;).ToLower() == &quot;true&quot; || Arg(&quot;isBroadcaster&quot;, &quot;False&quot;).ToLower() == &quot;true&quot;) return true;
+        if (Arg(&quot;isOwner&quot;, &quot;False&quot;).ToLower() == &quot;true&quot;) return true;   // YouTube: the channel owner
         string me = Arg(&quot;broadcastUserName&quot;, Arg(&quot;broadcastUser&quot;, &quot;&quot;)).ToLower();
         return me != &quot;&quot; &amp;&amp; me == Arg(&quot;userName&quot;, Arg(&quot;user&quot;, &quot;&quot;)).ToLower();
     }
@@ -540,7 +578,7 @@ public class CPHInline
 }
 </textarea>
           <button class="btn ghost" type="button" data-copy="plCode" style="margin-top:8px">Copy Poll code</button></li>
-        <li>Give <code>Poll</code> these triggers: <strong>Twitch → Chat → Chat Message</strong>, <strong>Kick → Chat → Chat Message</strong>, and a <strong>Core → Commands → Command Triggered</strong> trigger for each of these commands (make them in the Commands tab, for Twitch and Kick): <code>!poll</code>, <code>!endpoll</code>, <code>!cancelpoll</code>, <code>!pollresults</code>, <code>!vote</code>.</li>
+        <li>Give <code>Poll</code> these triggers: <strong>Twitch → Chat → Chat Message</strong>, <strong>Kick → Chat → Chat Message</strong>, <strong>YouTube → Chat → Message</strong> if you stream there, and a <strong>Core → Commands → Command Triggered</strong> trigger for each of these commands (make them in the Commands tab, ticking each platform you stream on under Sources): <code>!poll</code>, <code>!endpoll</code>, <code>!cancelpoll</code>, <code>!pollresults</code>, <code>!vote</code>.</li>
         <li>Add a second action called exactly <code>Poll Timer</code> with <strong>no triggers</strong>, and paste this code into an Execute C# Code sub-action the same way.
           <textarea id="ptCode" class="code" readonly rows="5" aria-label="Poll Timer code" style="margin-top:8px">// Poll Timer for Streamer.bot, free from itsCRA1G (itscra1g.github.io/poll)
 // Started by the Poll action. Waits until the poll&#x27;s time is up, then asks the Poll action to close it.
@@ -573,10 +611,10 @@ public class CPHInline
 
   <section id="use">
     <div class="sec-head"><span class="num">2</span><h2>Run a poll</h2></div>
-    <p>Start one from either chat. Separate the question and the options with <code>|</code>:</p>
+    <p>Start one from any chat. Separate the question and the options with <code>|</code>:</p>
     <p><code>!poll Best map? | Rebirth | Verdansk | Area 99</code></p>
     <p>Add a time first if you want something other than a minute: <code>!poll 2m Best map? | Rebirth | Verdansk</code> or <code>!poll 30 Quick one? | Yes | No</code>.</p>
-    <p>Streamer.bot posts the poll in both chats, viewers vote by typing <strong>1</strong>, <strong>2</strong>, <strong>3</strong> (or the option's name), and when time's up it posts the winner to both chats.</p>
+    <p>Streamer.bot posts the poll in every chat, viewers vote by typing <strong>1</strong>, <strong>2</strong>, <strong>3</strong> (or the option's name), and when time's up it posts the winner to every chat.</p>
     <div class="tw"><table>
       <tr><th>Command</th><th>Who</th><th>What it does</th></tr>
       <tr><td><code>!poll</code></td><td>You and mods</td><td>Starts a poll. Up to 6 options, 10 seconds to an hour.</td></tr>
@@ -593,7 +631,7 @@ public class CPHInline
     <div class="grid2">
       <div class="ctl">
         <div><div class="lbl">Bars</div><div class="seg" id="barSeg"><button data-v="split" aria-pressed="true">Twitch + Kick split</button><button data-v="single" aria-pressed="false">One colour</button></div>
-          <div class="hint">Split: each bar shows Twitch votes in purple and Kick votes in green.</div></div>
+          <div class="hint">Split: each bar shows Twitch votes in purple, Kick votes in green and YouTube votes in red.</div></div>
         <div><div class="lbl">Accent colour</div><div class="sw" id="glowSw"></div></div>
         <div><div class="lbl">Background <b id="opV">90%</b></div><input type="range" id="op" min="0" max="100" step="5" value="90" aria-label="Background opacity"></div>
         <div class="tog">
@@ -601,6 +639,7 @@ public class CPHInline
           <label><input type="checkbox" id="optCnt" checked>Vote counts</label>
           <label><input type="checkbox" id="optHow" checked>"Type 1, 2 or 3 to vote" line</label>
           <label><input type="checkbox" id="optClock" checked>Countdown</label>
+          <label><input type="checkbox" id="optYt">I stream on YouTube too (show its icon)</label>
         </div>
         <div><div class="lbl">Results stay up for <b id="keepV">15 seconds</b></div><input type="range" id="keep" min="5" max="120" step="5" value="15" aria-label="Seconds results stay on screen"></div>
         <details><summary>Streamer.bot connection (only if you changed it)</summary>
@@ -634,12 +673,12 @@ public class CPHInline
       <tr><td>Nothing happens when I type !poll</td><td>Switch the commands on in Streamer.bot's Commands tab (they import switched off), and check you're a mod or the broadcaster.</td></tr>
       <tr><td>The poll never closes</td><td>Check the <strong>Poll Timer</strong> action is there and named exactly that. You can always close it with <code>!endpoll</code>.</td></tr>
       <tr><td>Chat works but the overlay shows nothing</td><td>Start Streamer.bot's WebSocket server (step 1). If you changed the address, port or set a password, enter them in step 3 and copy the link again.</td></tr>
-      <tr><td>Only one platform's votes count</td><td>Check Streamer.bot is connected to both Twitch and Kick, and the Poll action has both Chat Message triggers.</td></tr>
+      <tr><td>Only one platform's votes count</td><td>Check Streamer.bot is connected to each platform, the Poll action has a chat trigger for each (YouTube's is <strong>YouTube → Chat → Message</strong>), and each command has that platform ticked under Sources.</td></tr>
     </table></div>
   </section>
 </main>
 
-<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Not affiliated with Streamer.bot, Twitch or Kick. &copy; 2026 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
+<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Not affiliated with Streamer.bot, Twitch, Kick or YouTube. &copy; 2026 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
 </div>
 
 <script>
@@ -647,6 +686,7 @@ public class CPHInline
 "use strict";
 var GLOWS=[["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
 var BASE=location.origin+location.pathname;
+var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
 function hx2rgb(h){return parseInt(h.slice(0,2),16)+","+parseInt(h.slice(2,4),16)+","+parseInt(h.slice(4,6),16)}
@@ -664,7 +704,7 @@ function overlay(){
     cfg={bar:p.get("bar")==="single"?"single":"split",g:g.toUpperCase(),o:Math.max(0,Math.min(100,o))/100,
       pct:p.get("pct")!=="0",cnt:p.get("cnt")!=="0",how:p.get("how")!=="0",clock:p.get("clock")!=="0",
       keep:Math.max(3,Math.min(600,parseInt(p.get("keep"),10)||15)),
-      h:p.get("h")||"127.0.0.1",port:p.get("p")||"8080",pw:p.get("pw")||"",demo:p.get("demo")==="1"};
+      h:p.get("h")||"127.0.0.1",port:p.get("p")||"8080",pw:p.get("pw")||"",demo:p.get("demo")==="1",yt:p.get("yt")==="1"};
   }
   function fit(){box.style.setProperty("--k",innerWidth/800)}
   function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
@@ -675,13 +715,14 @@ function overlay(){
     card.style.setProperty("--gr",hx2rgb(cfg.g));card.style.setProperty("--o",cfg.o);card.style.setProperty("--ink",lum(cfg.g)>.35?"#000":"#fff");
     var top=el("div","top");top.appendChild(el("span","tag","POLL"));
     var t=el("span","pf tw");t.innerHTML=TW_SVG;top.appendChild(t);var k=el("span","pf kk");k.innerHTML=KK_SVG;top.appendChild(k);
+    if(cfg.yt||p.options.some(function(o){return o.youtube>0})){var y=el("span","pf yt");y.innerHTML=YT_SVG;top.appendChild(y)}
     var ck=el("div","clock");ck.innerHTML='<svg viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15"/><circle class="rg" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="0"/></svg><span></span>';
     if(!cfg.clock)ck.hidden=true;top.appendChild(ck);card.appendChild(top);
     card.appendChild(el("div","q",p.question));
     var opts=el("div","opts");
     p.options.forEach(function(o,i){
       var r=el("div","op"),f=el("div","fill");
-      if(cfg.bar==="split"){f.appendChild(el("i","t"));f.appendChild(el("i","k"))}else f.appendChild(el("i","s"));
+      if(cfg.bar==="split"){f.appendChild(el("i","t"));f.appendChild(el("i","k"));f.appendChild(el("i","y"))}else f.appendChild(el("i","s"));
       r.appendChild(f);r.appendChild(el("span","n",String(i+1)));r.appendChild(el("span","t2",o.text));
       r.appendChild(el("span","win","WINNER"));var v=el("span","v");v.innerHTML="<span></span><small></small>";r.appendChild(v);opts.appendChild(r);
     });
@@ -691,13 +732,13 @@ function overlay(){
     p._dur=Math.max(1,p.ends-p.now);
   }
   function update(p){
-    var total=0,best=0;p.options.forEach(function(o){var n=(o.twitch||0)+(o.kick||0);total+=n;best=Math.max(best,n)});
+    var total=0,best=0;p.options.forEach(function(o){var n=(o.twitch||0)+(o.kick||0)+(o.youtube||0);total+=n;best=Math.max(best,n)});
     var rows=card.querySelectorAll(".op");
     p.options.forEach(function(o,i){
-      var n=(o.twitch||0)+(o.kick||0),r=rows[i];if(!r)return;
+      var n=(o.twitch||0)+(o.kick||0)+(o.youtube||0),r=rows[i];if(!r)return;
       var pct=total?Math.round(n*100/total):0;
       r.querySelector(".fill").style.width=(total?n/total*100:0)+"%";
-      if(cfg.bar==="split"){r.querySelector(".fill .t").style.flexGrow=o.twitch||0;r.querySelector(".fill .k").style.flexGrow=o.kick||0}
+      if(cfg.bar==="split"){r.querySelector(".fill .t").style.flexGrow=o.twitch||0;r.querySelector(".fill .k").style.flexGrow=o.kick||0;r.querySelector(".fill .y").style.flexGrow=o.youtube||0}
       else r.querySelector(".fill .s").style.flexGrow=1;
       var v=r.querySelector(".v span"),s=r.querySelector(".v small");
       v.textContent=cfg.pct?pct+"%":(cfg.cnt?String(n):"");s.textContent=cfg.pct&&cfg.cnt?(n===1?"1 vote":n+" votes"):"";
@@ -764,20 +805,20 @@ function overlay(){
   var D=null,dn=0;
   function demoPoll(){var now=Math.floor(Date.now()/1000);dn++;
     D={id:"demo"+dn,state:"open",question:"Best map for the next game?",now:now,ends:now+45,closedAt:0,
-      options:[{text:"Rebirth Island",twitch:7,kick:4},{text:"Verdansk",twitch:5,kick:6},{text:"Area 99",twitch:2,kick:1}]};apply(clone(D))}
+      options:[{text:"Rebirth Island",twitch:7,kick:4,youtube:cfg.yt?3:0},{text:"Verdansk",twitch:5,kick:6,youtube:cfg.yt?2:0},{text:"Area 99",twitch:2,kick:1,youtube:0}]};apply(clone(D))}
   function clone(o){return JSON.parse(JSON.stringify(o))}
-  function demoVotes(n){if(!D||D.state!=="open")demoPoll();for(var i=0;i<n;i++){var o=D.options[Math.floor(Math.random()*D.options.length)];if(Math.random()<.5)o.twitch++;else o.kick++}D.now=Math.floor(Date.now()/1000);apply(clone(D))}
+  function demoVotes(n){if(!D||D.state!=="open")demoPoll();for(var i=0;i<n;i++){var o=D.options[Math.floor(Math.random()*D.options.length)];var r=Math.random();if(cfg.yt&&r<.25)o.youtube++;else if(r<.6)o.twitch++;else o.kick++}D.now=Math.floor(Date.now()/1000);apply(clone(D))}
   function demoClose(){if(!D||D.state!=="open")demoPoll();D.state="closed";D.now=D.closedAt=Math.floor(Date.now()/1000);apply(clone(D))}
   read();fit();addEventListener("resize",fit);
   if(cfg.demo){
     var auto=new URLSearchParams(location.hash.slice(1)).get("auto")==="1";
     window.addEventListener("message",function(e){var d=e.data;if(!d)return;
-      if(typeof d.plHash==="string"){try{history.replaceState(null,"","#"+d.plHash)}catch(x){}read();if(D){shownId="";apply(clone(D))}return}
+      if(typeof d.plHash==="string"){try{history.replaceState(null,"","#"+d.plHash)}catch(x){}read();if(D){if(cfg.yt)D.options.forEach(function(o,i){if(!o.youtube)o.youtube=[3,2,1][i]||1});shownId="";apply(clone(D))}return}
       if(d.pl==="start"){auto=false;demoPoll()}else if(d.pl==="votes"){auto=false;demoVotes(6)}else if(d.pl==="close"){auto=false;demoClose()}});
     demoPoll();
     setInterval(function(){if(!auto&&D&&D.state==="closed")return;if(!D)return;
       if(D.state==="open")demoVotes(Math.random()<.6?1:2);
-      if(auto&&D.state==="open"&&D.options.reduce(function(a,o){return a+o.twitch+o.kick},0)>34)demoClose();
+      if(auto&&D.state==="open"&&D.options.reduce(function(a,o){return a+o.twitch+o.kick+(o.youtube||0)},0)>34)demoClose();
       else if(auto&&D.state==="closed")setTimeout(demoPoll,1200)},1400);
     return;
   }
@@ -786,7 +827,7 @@ function overlay(){
 
 function setup(){
   var $=function(id){return document.getElementById(id)};
-  var S={bar:"split",g:"4DA3FF",o:90,pct:1,cnt:1,how:1,clock:1,keep:15,h:"127.0.0.1",p:"8080"};
+  var S={bar:"split",g:"4DA3FF",o:90,pct:1,cnt:1,how:1,clock:1,yt:0,keep:15,h:"127.0.0.1",p:"8080"};
   try{var sv=JSON.parse(ls("pl_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}if(window.HUB)HUB.fill(S,sv);
   if(!$("plImp").value.trim()){$("impBox").hidden=true;$("diyBox").open=true;$("diyBox").querySelector("summary").textContent="Make it in Streamer.bot";}
   var sw=$("glowSw");
@@ -797,7 +838,7 @@ function setup(){
   sw.addEventListener("click",function(e){var b=e.target.closest("button");if(b){S.g=b.dataset.v;sync()}});
   $("barSeg").addEventListener("click",function(e){var b=e.target.closest("button");if(b){S.bar=b.dataset.v;sync()}});
   [["op","o"],["keep","keep"]].forEach(function(x){$(x[0]).addEventListener("input",function(){S[x[1]]=+this.value;sync()})});
-  [["optPct","pct"],["optCnt","cnt"],["optHow","how"],["optClock","clock"]].forEach(function(x){$(x[0]).addEventListener("change",function(){S[x[1]]=this.checked?1:0;sync()})});
+  [["optPct","pct"],["optCnt","cnt"],["optHow","how"],["optClock","clock"],["optYt","yt"]].forEach(function(x){$(x[0]).addEventListener("change",function(){S[x[1]]=this.checked?1:0;sync()})});
   [["host","h"],["port","p"]].forEach(function(x){$(x[0]).addEventListener("input",function(){S[x[1]]=this.value.trim();sync()})});
   $("pw").addEventListener("input",sync);
   document.querySelectorAll("[data-t]").forEach(function(b){b.addEventListener("click",function(){var f=$("prevFrame");if(f.contentWindow)f.contentWindow.postMessage({pl:b.dataset.t},"*")})});
@@ -806,7 +847,7 @@ function setup(){
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(el.value).then(done,function(){el.select()});else el.select()})});
   $("host").value=S.h;$("port").value=S.p;
   function hash(extra){var p=new URLSearchParams();p.set("ov","1");if(S.bar!=="split")p.set("bar",S.bar);p.set("g",S.g);if(S.o!==90)p.set("o",String(S.o));
-    ["pct","cnt","how","clock"].forEach(function(k){if(!S[k])p.set(k,"0")});if(S.keep!==15)p.set("keep",String(S.keep));
+    ["pct","cnt","how","clock"].forEach(function(k){if(!S[k])p.set(k,"0")});if(S.keep!==15)p.set("keep",String(S.keep));if(S.yt)p.set("yt","1");
     if(S.h&&S.h!=="127.0.0.1")p.set("h",S.h);if(S.p&&S.p!=="8080")p.set("p",S.p);var pw=$("pw").value;if(pw&&!extra.demo)p.set("pw",pw);
     for(var k in extra)p.set(k,extra[k]);return p.toString()}
   function sync(){
@@ -816,8 +857,8 @@ function setup(){
     cw.classList.toggle("on",isC);if(isC){ci.value="#"+S.g;cw.style.setProperty("--cc","#"+S.g)}
     nmL.textContent=isC?"Custom #"+S.g:(GLOWS.find(function(g){return g[0]===S.g})||["",""])[1];
     $("op").value=S.o;$("opV").textContent=S.o+"%";$("keep").value=S.keep;$("keepV").textContent=S.keep+" seconds";
-    $("optPct").checked=!!S.pct;$("optCnt").checked=!!S.cnt;$("optHow").checked=!!S.how;$("optClock").checked=!!S.clock;
-    $("obsUrl").value=BASE+"#"+hash({});
+    $("optPct").checked=!!S.pct;$("optCnt").checked=!!S.cnt;$("optHow").checked=!!S.how;$("optClock").checked=!!S.clock;$("optYt").checked=!!S.yt;
+    $("obsUrl").value=BASE+"?v=yt1#"+hash({});
     var pf=$("prevFrame");
     if(pf.dataset.on&&pf.contentWindow)pf.contentWindow.postMessage({plHash:hash({demo:"1"})},"*");     // live update, no reload
     else{pf.src=BASE+"#"+hash({demo:"1"});pf.dataset.on=1}

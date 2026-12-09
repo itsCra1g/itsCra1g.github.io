@@ -1,5 +1,5 @@
 // Trivia for Streamer.bot, free from itsCRA1G (itscra1g.github.io/trivia)
-// !trivia asks a question and the first right answer in chat wins. Twitch and Kick.
+// !trivia asks a question and the first right answer in chat wins. Twitch, Kick and YouTube.
 // Works together with the "Trivia Timer" action, which gives the hint and reveals the answer.
 using System;
 using System.Collections.Generic;
@@ -66,6 +66,9 @@ public class CPHInline
     private const bool AnnounceWinner = true;
     private const string AnnounceColour = "purple";
 
+    // Post in YouTube chat too (needs Streamer.bot connected to YouTube; does nothing if it isn't).
+    private const bool PostToYouTube = true;
+
     // ===== Nothing to change below here =====
 
     public bool Execute()
@@ -74,6 +77,7 @@ public class CPHInline
         string plat = Platform(ev);
         string user = Arg("user", Arg("userName", ""));
         string login = Arg("userName", user).ToLower();
+        if (plat == "youtube") login = Arg("userId", login);            // YouTube names aren't unique, channel IDs are
 
         if (args.ContainsKey("command"))
         {
@@ -211,6 +215,7 @@ public class CPHInline
     private string Platform(string ev)
     {
         string t = (Arg("userType", "") + Arg("commandSource", "") + Arg("broadcastingService", "") + ev).ToLower();
+        if (t.Contains("youtube")) return "youtube";
         return t.Contains("kick") ? "kick" : "twitch";
     }
 
@@ -243,15 +248,22 @@ public class CPHInline
         }
         if (!sent) CPH.SendMessage(msg);
         try { CPH.SendKickMessage(msg); } catch (Exception) { }
+        YouTubeSay(msg);
     }
 
-    // Questions and winners go to both chats, so it works when you stream to Twitch and Kick at once.
-    private void Say(string msg) { CPH.SendMessage(msg); try { CPH.SendKickMessage(msg); } catch (Exception) { } }
-    private void Reply(string plat, string msg) { if (plat == "kick") CPH.SendKickMessage(msg); else CPH.SendMessage(msg); }
+    // Questions and winners go to every chat, so it works when you stream to several platforms at once.
+    private void Say(string msg) { CPH.SendMessage(msg); try { CPH.SendKickMessage(msg); } catch (Exception) { } YouTubeSay(msg); }
+    private void Reply(string plat, string msg)
+    {
+        if (plat == "kick") CPH.SendKickMessage(msg);
+        else if (plat == "youtube") YouTubeSay(msg);
+        else CPH.SendMessage(msg);
+    }
 
     private bool IsMod()
     {
         if (Arg("isModerator", "False").ToLower() == "true" || Arg("isBroadcaster", "False").ToLower() == "true") return true;
+        if (Arg("isOwner", "False").ToLower() == "true") return true;   // YouTube: the channel owner
         string me = Arg("broadcastUserName", Arg("broadcastUser", "")).ToLower();
         return me != "" && me == Arg("userName", Arg("user", "")).ToLower();
     }
@@ -263,5 +275,28 @@ public class CPHInline
         object v;
         if (args.TryGetValue(key, out v) && v != null && v.ToString().Length > 0) return v.ToString();
         return fallback;
+    }
+
+    // Streamer.bot has renamed its YouTube send method between versions, so find whichever one this install has.
+    private void YouTubeSay(string msg)
+    {
+        if (!PostToYouTube) return;
+        try
+        {
+            foreach (string name in new[] { "SendYouTubeMessageToLatestMonitored", "SendYouTubeMessage" })
+                foreach (var m in CPH.GetType().GetMethods())
+                {
+                    if (m.Name != name) continue;
+                    var ps = m.GetParameters();
+                    if (ps.Length == 0 || ps[0].ParameterType != typeof(string)) continue;
+                    if (ps.Length > 1 && ps[1].ParameterType == typeof(string)) continue;   // the version that needs a broadcast ID
+                    var call = new object[ps.Length];
+                    call[0] = msg;
+                    for (int i = 1; i < ps.Length; i++) call[i] = ps[i].HasDefaultValue ? ps[i].DefaultValue : (ps[i].ParameterType == typeof(bool) ? (object)true : null);
+                    m.Invoke(CPH, call);
+                    return;
+                }
+        }
+        catch (Exception) { }
     }
 }
