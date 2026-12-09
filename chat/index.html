@@ -419,6 +419,7 @@ if(ping&&last<ping){if(Date.now()-ping>20000){try{ws.close()}catch(e){}}return}
 ping=Date.now();try{osend(JSON.stringify({request:"GetInfo",id:"keepalive"}))}catch(e){}},15000)});
 ws.addEventListener("close",function(){clearInterval(t);for(var k in pend)clearTimeout(pend[k].t);pend={}});return ws}
 K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;window.WebSocket=K})();</script>
+<script src="../hub.js?v=1"></script>
 </head>
 <body>
 <div id="ovr"></div>
@@ -1343,7 +1344,7 @@ function overlay(){
 function setup(){
   var $=function(id){return document.getElementById(id)};
   var S={dir:"up",ly:"cards",g:"platform",o:85,fs:22,ttl:0,av:1,pf:1,bd:1,col:1,cmd:1,bot:1,ev:[],hide:"",h:"127.0.0.1",p:"8080"};
-  try{var sv=JSON.parse(ls("cc_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}
+  try{var sv=JSON.parse(ls("cc_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}if(window.HUB)HUB.fill(S,sv);
   if(!Array.isArray(S.ev))S.ev=[];
   document.querySelectorAll("#evTog input").forEach(function(c){c.addEventListener("change",function(){var k=c.dataset.ev,i=S.ev.indexOf(k);if(c.checked&&i<0)S.ev.push(k);if(!c.checked&&i>=0)S.ev.splice(i,1);sync()})});
   var sw=$("glowSw");

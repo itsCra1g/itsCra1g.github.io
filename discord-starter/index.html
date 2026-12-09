@@ -145,6 +145,7 @@ footer{border-top:1px solid var(--edge);padding-block:28px 40px;font-size:13.5px
 .msg textarea{width:100%;min-height:220px;font:13.5px/1.55 var(--mono);color:var(--fg);background:var(--tile2);border:1px solid var(--edge2);border-radius:10px;padding:10px;resize:vertical}
 .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 </style>
+<script src="../hub.js?v=1"></script>
 </head>
 <body>
 <header class="bar"><div class="wrap">
@@ -263,7 +264,7 @@ footer{border-top:1px solid var(--edge);padding-block:28px 40px;font-size:13.5px
 "use strict";
 var $=function(id){return document.getElementById(id)};
 var S={sname:"",handle:"",cname:"",pfs:["tw","kk"],size:"start",extras:["clips","squad"],edits:{}};
-try{var sv=JSON.parse(localStorage.getItem("dc_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem("dc_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}if(window.HUB)HUB.fill(S,sv);
 var B={m:"#4DA3FF",s:"#9AA3B2"};try{var br=JSON.parse(localStorage.getItem("br_cfg")||"null");if(br&&br.m){B.m=br.m;B.s=br.s||B.s;if(!S.handle&&br.name&&br.name!=="YourName")S.handle=br.name}}catch(e){}
 var saveT;function save(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem("dc_cfg",JSON.stringify(S))}catch(e){}},300)}
 var PN={tw:"Twitch",kk:"Kick",yt:"YouTube",tt:"TikTok"};

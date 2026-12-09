@@ -146,6 +146,7 @@ footer{border-top:1px solid var(--edge);padding-block:28px 40px;font-size:13.5px
   #printImg{display:block!important;width:100%;height:auto}
 }
 </style>
+<script src="../hub.js?v=1"></script>
 </head>
 <body>
 <img id="printImg" alt="">
@@ -249,7 +250,7 @@ var PL=[["tw","Twitch"],["kk","Kick"],["yt","YouTube"],["tt","TikTok"],["ig","In
 var OFF=[["seg","Sponsored stream segments"],["show","Product showcases"],["shorts","Short videos and posts"],["code","Affiliate codes and links"],["give","Giveaways"],["overlay","Logo or banner on stream"],["review","Honest reviews"],["event","Events and appearances"]];
 var SW=["#4DA3FF","#9146FF","#53FC18","#FF4E45","#FF2E88","#FFB020","#25F4EE","#B24A2A"];
 var S={name:"",tag:"",about:"",plat:{},avg:"",peak:"",hours:"",watch:"",period:"",cats:"",sched:"",geo:"",age:"",offers:["seg","show","code","give"],rates:"Rates on request",past:"",email:"",site:"",dc:"",col:"#4DA3FF",font:"Space Grotesk|700",bg:"light",brand:"",why:""};
-try{var sv=JSON.parse(localStorage.getItem("mk_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem("mk_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}if(window.HUB)HUB.fill(S,sv);
 try{var br=JSON.parse(localStorage.getItem("br_cfg")||"null");if(br&&!localStorage.getItem("mk_cfg")){if(br.m)S.col=br.m;if(br.font)S.font=br.font;if(br.name&&br.name!=="YourName")S.name=br.name;if(br.tag)S.tag=br.tag}}catch(e){}
 var saveT;function save(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem("mk_cfg",JSON.stringify(S))}catch(e){}},300)}
 var photo=null;

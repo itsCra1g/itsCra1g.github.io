@@ -137,6 +137,7 @@ html.ov #ovr{display:block;position:fixed;left:0;top:0;transform-origin:0 0}
 .so .dots i.on{background:var(--g)}
 .so.l-pill .dots{display:none}
 </style>
+<script src="../hub.js?v=1"></script>
 </head>
 <body>
 <div id="ovr"><div id="so" class="so l-bar off">
@@ -269,7 +270,7 @@ function overlay(){
 function setup(){
   var $=function(id){return document.getElementById(id)};
   var S={list:[{p:"twitch",h:""},{p:"tiktok",h:""},{p:"youtube",h:""},{p:"discord",h:""}],l:"bar",f:"link",g:"brand",o:95,t:6,e:0};
-  try{var sv=JSON.parse(ls("so_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}
+  try{var sv=JSON.parse(ls("so_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}if(window.HUB)HUB.fill(S,sv);
   var box=$("items");
   function draw(){
     box.innerHTML="";

@@ -159,6 +159,7 @@ if(ping&&last<ping){if(Date.now()-ping>20000){try{ws.close()}catch(e){}}return}
 ping=Date.now();try{osend(JSON.stringify({request:"GetInfo",id:"keepalive"}))}catch(e){}},15000)});
 ws.addEventListener("close",function(){clearInterval(t);for(var k in pend)clearTimeout(pend[k].t);pend={}});return ws}
 K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;window.WebSocket=K})();</script>
+<script src="../hub.js?v=1"></script>
 </head>
 <body>
 <div id="ovr"><div id="cr" class="cr classic"><div class="bgx"></div><div class="roll" id="roll"></div><div class="fin" id="fin"></div></div></div>
@@ -608,7 +609,7 @@ function setup(){
   var $=function(id){return document.getElementById(id)};
   var S={st:"classic",g:"4DA3FF",bg:"solid",sp:80,n:"",titles:{},off:[],th:"",ft:"Thanks for watching",fl:"",h:"127.0.0.1",p:"8080"};
   SECS.forEach(function(s){S.titles[s[0]]=s[1]});
-  try{var sv=JSON.parse(ls("cr_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}
+  try{var sv=JSON.parse(ls("cr_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}if(window.HUB)HUB.fill(S,sv);
   var box=$("secs");
   SECS.forEach(function(s){var r=document.createElement("label");r.className="secrow";
     r.innerHTML='<input type="checkbox"><input class="tin"><span></span>';var cb=r.children[0],ti=r.children[1];r.children[2].textContent=s[0]==="chat"?"chatters":s[0]==="tips"?"bits & Kicks":s[0];

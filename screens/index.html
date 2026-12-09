@@ -173,6 +173,7 @@ html.ov.vert #ovr{width:1080px;height:1920px}
 .vert .sc .ul{width:300px;margin-left:-150px}
 .screen.v{aspect-ratio:9/16;width:auto;height:min(640px,80vh);max-width:100%;margin:0 auto}
 </style>
+<script src="../hub.js?v=1"></script>
 </head>
 <body>
 <div id="ovr"><div id="sc" class="sc">
@@ -357,7 +358,7 @@ function overlay(){
 function setup(){
   var $=function(id){return document.getElementById(id)};
   var S={n:"",list:[{p:"twitch",h:""},{p:"tiktok",h:""},{p:"discord",h:""}],f:"link",g:"4DA3FF",bg:"anim",bc:"0B0C0F",bi:"",bd:35,still:0,bcSet:0,cv:"h",scr:JSON.parse(JSON.stringify(DEF)),tab:"start"};
-  try{var sv=JSON.parse(ls("sc_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}
+  try{var sv=JSON.parse(ls("sc_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}if(window.HUB)HUB.fill(S,sv);
   $("chName").value=S.n;
   $("chName").addEventListener("input",function(){S.n=this.value;sync()});
   var box=$("items");

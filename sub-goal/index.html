@@ -160,6 +160,7 @@ if(ping&&last<ping){if(Date.now()-ping>20000){try{ws.close()}catch(e){}}return}
 ping=Date.now();try{osend(JSON.stringify({request:"GetInfo",id:"keepalive"}))}catch(e){}},15000)});
 ws.addEventListener("close",function(){clearInterval(t);for(var k in pend)clearTimeout(pend[k].t);pend={}});return ws}
 K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;window.WebSocket=K})();</script>
+<script src="../hub.js?v=1"></script>
 </head>
 <body>
 <div id="ovr"><div id="sg" class="sg l-bar off">
@@ -681,7 +682,7 @@ function overlay(){
 function setup(){
   var $=function(id){return document.getElementById(id)};
   var S={l:"bar",g:"4DA3FF",t:"Sub goal",n:1,pf:1,o:95,h:"127.0.0.1",p:"8080"};
-  try{var sv=JSON.parse(ls("sg_style")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}
+  try{var sv=JSON.parse(ls("sg_style")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}if(window.HUB)HUB.fill(S,sv);
   $("title").value=S.t;$("host").value=S.h;$("port").value=S.p;
   document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
     var el=$(b.dataset.copy),t=el.value!==undefined&&el.tagName==="INPUT"?el.value:el.innerText.trim(),o=b.textContent;

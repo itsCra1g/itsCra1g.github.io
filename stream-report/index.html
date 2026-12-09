@@ -116,6 +116,7 @@ td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--edge);vert
 th{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
 footer{border-top:1px solid var(--edge);padding-block:28px 40px;font-size:13.5px;color:var(--mute)}
 </style>
+<script src="../hub.js?v=1"></script>
 </head>
 <body>
 <header class="bar"><div class="wrap">
@@ -208,7 +209,7 @@ var DEMO={length:"2h 14m",peak:"48  (Twitch 40 · Kick 8)",avg:"31",follows:"12"
 var $=function(id){return document.getElementById(id)};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var S={name:"",title:"Stream report · {date}",msg:"That's a wrap! {length} with {channel}. Thanks to everyone who came along.",show:STATS.map(function(x){return x[0]}),so:"See you next stream.\nSame time next week?\nGo drink some water.",g:"4DA3FF",mins:10};
-try{var sv=JSON.parse(ls("rp_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}
+try{var sv=JSON.parse(ls("rp_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}if(window.HUB)HUB.fill(S,sv);
 var hook="",shown=false;
 function validHook(u){return /^https:\/\/(?:(?:ptb|canary)\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(u.trim())}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}

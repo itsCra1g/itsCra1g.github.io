@@ -205,6 +205,7 @@ if(ping&&last<ping){if(Date.now()-ping>20000){try{ws.close()}catch(e){}}return}
 ping=Date.now();try{osend(JSON.stringify({request:"GetInfo",id:"keepalive"}))}catch(e){}},15000)});
 ws.addEventListener("close",function(){clearInterval(t);for(var k in pend)clearTimeout(pend[k].t);pend={}});return ws}
 K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;window.WebSocket=K})();</script>
+<script src="../hub.js?v=1"></script>
 </head>
 <body>
 <div id="ovr"><div id="sn" class="sn"></div></div>
@@ -557,7 +558,7 @@ function overlay(){
 function setup(){
   var $=function(id){return document.getElementById(id)};
   var S={n:"",list:[{p:"twitch",h:""},{p:"kick",h:""},{p:"tiktok",h:""}],f:"link",g:"4DA3FF",bg:"anim",bc:"0B0C0F",bi:"",bd:35,still:0,bcSet:0,cr:"rd",lv:1,h:"127.0.0.1",p:"8080",tab:"game",scr:JSON.parse(JSON.stringify(DEF))};
-  try{var sv=JSON.parse(ls("sn_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}
+  try{var sv=JSON.parse(ls("sn_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}if(window.HUB)HUB.fill(S,sv);
   // first visit: borrow the name and socials from Screens if they're set up on this browser
   if(!ls("sn_cfg")){try{var sc=JSON.parse(ls("sc_cfg")||"null");if(sc){if(sc.n)S.n=sc.n;if(Array.isArray(sc.list)&&sc.list.length)S.list=sc.list;if(sc.f)S.f=sc.f;if(sc.g)S.g=sc.g;if(sc.bg)S.bg=sc.bg;["bc","bi","bd","still"].forEach(function(x){if(x in sc)S[x]=sc[x]})}}catch(e){}}
   ["game","chat","wait"].forEach(function(k){S.scr[k]=Object.assign({},DEF[k],S.scr[k]||{})});

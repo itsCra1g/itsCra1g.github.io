@@ -141,6 +141,7 @@ footer{border-top:1px solid var(--edge);padding-block:28px 40px;font-size:13.5px
 .file{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .file input{font-size:13px;color:var(--mute);max-width:100%}
 </style>
+<script src="../hub.js?v=1"></script>
 </head>
 <body>
 <header class="bar"><div class="wrap">
@@ -226,7 +227,7 @@ function guessTz(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone;fo
 var D={name:"",head:"This week",wk:monday(),dates:true,tz:guessTz(),tz2:"",h12:false,where:"",hideOff:false,fmt:"land",lay:"rows",st:"glow",col:"#4DA3FF",bg:"dark",font:"Space Grotesk|700",caps:true,
   days:DAYS.map(function(d,i){return {on:i===0||i===2||i===4,start:"19:00",end:"22:00",what:"[Game]",note:""}})};
 var S=JSON.parse(JSON.stringify(D));
-try{var sv=JSON.parse(localStorage.getItem("sg_cfg")||"null");if(sv){for(var k in S)if(k in sv)S[k]=sv[k];if(!Array.isArray(S.days)||S.days.length!==7)S.days=D.days}}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem("sg_cfg")||"null");if(sv){for(var k in S)if(k in sv)S[k]=sv[k];if(!Array.isArray(S.days)||S.days.length!==7)S.days=D.days}}catch(e){}if(window.HUB)HUB.fill(S,sv);
 var saveT;function save(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem("sg_cfg",JSON.stringify(S))}catch(e){}},300)}
 var bgImg=null,logoImg=null;
 

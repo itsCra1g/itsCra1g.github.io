@@ -204,6 +204,7 @@ if(ping&&last<ping){if(Date.now()-ping>20000){try{ws.close()}catch(e){}}return}
 ping=Date.now();try{osend(JSON.stringify({request:"GetInfo",id:"keepalive"}))}catch(e){}},15000)});
 ws.addEventListener("close",function(){clearInterval(t);for(var k in pend)clearTimeout(pend[k].t);pend={}});return ws}
 K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;window.WebSocket=K})();</script>
+<script src="../hub.js?v=1"></script>
 </head>
 <body>
 <div id="ovr"></div>
@@ -749,7 +750,7 @@ function dock(){
 function setup(){
   var $=function(id){return document.getElementById(id)};
   var S={m:"sb",ch:"",g:"4DA3FF",o:90,jw:"join",ls:2,lv:2,lm:1,nr:1,tg:1,list:1,say:1,omsg:DEF_OPEN,pmsg:DEF_PICK,keep:0,snd:1,vol:40,ron:1,h:"127.0.0.1",p:"8080"};
-  try{var sv=JSON.parse(ls("sq_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}
+  try{var sv=JSON.parse(ls("sq_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}if(window.HUB)HUB.fill(S,sv);
   $("sqCode").value=document.getElementById("csSrc").textContent.trim();
   if(!$("sqImp").value.trim()){$("impBox").hidden=true;$("diyBox").open=true;$("diyBox").querySelector("summary").textContent="Make it in Streamer.bot";}
   // Twitch login (Twitch-only mode, for posting in chat)

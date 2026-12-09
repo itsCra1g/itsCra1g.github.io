@@ -155,6 +155,7 @@ footer{border-top:1px solid var(--edge);padding-block:28px 40px;font-size:13.5px
 .dls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
 .codes{width:100%;min-height:150px;font:14px/1.55 var(--mono);color:var(--fg);background:var(--tile2);border:1px solid var(--edge2);border-radius:12px;padding:12px;margin-top:10px}
 </style>
+<script src="../hub.js?v=1"></script>
 </head>
 <body>
 <header class="bar"><div class="wrap">
@@ -295,7 +296,7 @@ var VIBES=[
 ];
 var SWM=["#4DA3FF","#9146FF","#53FC18","#FF4E45","#FF2E88","#FFB020","#25F4EE","#B24A2A"],SWS=["#9AA3B2","#E8ECF2","#25F4EE","#FF5FA2","#B8A1FF","#3BCEAC","#FFD23F","#E85D75"];
 var S={vibe:"clean",name:"YourName",tag:"Games, chat and good vibes",mono:"",m:"#4DA3FF",s:"#9AA3B2",bg:"dark",font:"Inter|800"};
-try{var sv=JSON.parse(localStorage.getItem("br_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem("br_cfg")||"null");if(sv)for(var k in S)if(k in sv)S[k]=sv[k]}catch(e){}if(window.HUB)HUB.fill(S,sv);
 var saveT;function save(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem("br_cfg",JSON.stringify(S))}catch(e){}},300)}
 
 function hex(c){var m=/^#?([0-9a-f]{6})$/i.exec(c||"");var n=parseInt(m?m[1]:"4DA3FF",16);return [n>>16&255,n>>8&255,n&255]}

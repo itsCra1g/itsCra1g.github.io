@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Profile: fill it in once for every itsCRA1G tool</title>
+<meta name="description" content="Save your name, colour, socials and Streamer.bot address once, and every free itsCRA1G overlay, maker and guide starts with them.">
+<meta property="og:title" content="My Profile: fill it in once">
+<meta property="og:description" content="Your name, colour, socials and Streamer.bot address, used by every itsCRA1G tool.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="itsCRA1G">
+<meta property="og:url" content="https://itscra1g.github.io/profile/">
+<meta property="og:image" content="https://itscra1g.github.io/profile/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<script src="../hub.js?v=1"></script>
+<style>
+:root{
+  --bg:#000000; --tile:#0B0C0F; --tile2:#111318; --edge:#1C2028; --edge2:#2A303B;
+  --fg:#E8ECF2; --body:#C3CAD5; --mute:#8A94A6; --acc:#4DA3FF; --acc-soft:rgba(77,163,255,.14); --ok:#3DDC97; --warn:#FFB020; --bad:#FF6B6B;
+  --display:"Space Grotesk",Inter,system-ui,sans-serif; --text:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 var(--text)}
+a{color:var(--acc)}a:hover{color:#8CC4FF}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.bar{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge)}
+.bar .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font:700 18px var(--display)}
+.brand img{width:34px;height:34px;border-radius:9px}.brand:hover{color:var(--fg)}
+.bar nav{margin-left:auto;display:flex;gap:2px}
+.bar nav a{color:var(--mute);text-decoration:none;font-size:13px;font-weight:600;padding:8px 9px;border-radius:8px;white-space:nowrap}
+.bar nav a:hover{color:var(--fg);background:var(--tile2)}
+.kofi{flex:0 0 auto;margin-left:12px;font-size:13px;font-weight:700;color:#000;background:var(--acc);text-decoration:none;padding:8px 12px;border-radius:8px}
+.kofi:hover{color:#000;background:#8CC4FF}
+@media (max-width:980px){.bar nav{display:none}.kofi{margin-left:auto}}
+.hero{padding-block:56px 30px}
+.eyebrow{font:700 12px var(--text);letter-spacing:2px;text-transform:uppercase;color:var(--acc)}
+h1{font:700 clamp(38px,5.6vw,60px)/1.03 var(--display);color:var(--fg);margin:12px 0 18px;text-wrap:balance;letter-spacing:-.5px;max-width:15em}
+.lead{font-size:19px;max-width:38em;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;font-weight:600;color:var(--fg);background:var(--tile);border:1px solid var(--edge);padding:6px 11px;border-radius:999px}
+main section{padding-block:40px;border-top:1px solid var(--edge)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.num{font:700 14px var(--display);color:var(--acc);background:var(--acc-soft);border-radius:8px;padding:4px 8px;flex:0 0 auto}
+h2{font:700 30px/1.15 var(--display);color:var(--fg);margin:0;text-wrap:balance}
+h3{font:700 19px var(--display);color:var(--fg);margin:22px 0 8px}
+p{margin:0 0 14px;max-width:46em}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:46em}li{margin:4px 0}
+strong{color:var(--fg)}
+code,.k{font:14px var(--mono);color:var(--fg);background:var(--tile2);border:1px solid var(--edge);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.path{font-weight:600;color:var(--fg)}
+.note{background:var(--tile);border:1px solid var(--edge);border-left:3px solid var(--acc);border-radius:12px;padding:14px 16px;margin:16px 0;max-width:48em}
+.note.warn{border-left-color:var(--warn)}
+.note p:last-child{margin:0}
+/* quick start */
+.qs{list-style:none;padding:0;counter-reset:q;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;max-width:none}
+.qs li{counter-increment:q;background:var(--tile);border:1px solid var(--edge);border-radius:16px;padding:16px 16px 16px 58px;position:relative;margin:0}
+.qs li::before{content:counter(q);position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:8px;background:var(--acc-soft);color:var(--acc);font:700 14px/28px var(--display);text-align:center}
+.qs b{display:block;color:var(--fg);font-weight:700;margin-bottom:2px}
+.qs span{font-size:14px}
+/* mic picker */
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.seg button{font:600 14px var(--text);color:var(--body);background:var(--tile);border:1px solid var(--edge2);border-radius:12px;padding:10px 14px;cursor:pointer;text-align:left}
+.seg button small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+.seg button[aria-pressed=true]{color:var(--fg);border-color:var(--acc);background:var(--acc-soft)}
+.mictips{background:var(--tile);border:1px solid var(--edge);border-radius:16px;padding:16px 18px;margin-bottom:18px;max-width:none}
+.mictips p{margin:0 0 8px}.mictips ul{margin:0}
+.chain{display:flex;flex-direction:column;gap:10px}
+.flt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--tile);border:1px solid var(--edge);border-radius:16px;padding:16px}
+.flt.off{opacity:.55}
+.flt .n{width:44px;height:44px;border-radius:12px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font:700 16px var(--display)}
+.flt.off .n{background:var(--tile2);color:var(--mute)}
+.flt h4{margin:0;font:700 17px var(--display);color:var(--fg);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font:700 11px var(--text);letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
+.tag.opt{background:rgba(255,176,32,.14);color:var(--warn)}.tag.skip{background:var(--tile2);color:var(--mute)}
+.flt p{margin:6px 0 0;font-size:15px}
+.vals{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vals span{font:13px var(--mono);color:var(--fg);background:var(--tile2);border:1px solid var(--edge2);border-radius:8px;padding:4px 8px}
+.vals span i{font-style:normal;color:var(--mute)}
+/* gate helper */
+.helper{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--tile);border:1px solid var(--edge);border-radius:16px;padding:16px 18px;margin:16px 0;max-width:none}
+.helper label{font-weight:600;color:var(--fg);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.helper input{font:600 16px var(--mono);width:90px;color:var(--fg);background:var(--tile2);border:1px solid var(--edge2);border-radius:9px;padding:8px 10px}
+.helper output{font:600 15px var(--text);color:var(--fg)}
+/* meter */
+.meter{max-width:760px;margin:10px 0 18px}
+.mrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin:8px 0}
+.mrow b{font-size:14px;color:var(--fg)}
+.mtrack{position:relative;height:22px;border-radius:6px;background:linear-gradient(90deg,#14301f 0 66.6%,#3a3412 66.6% 85%,#3a1717 85%)}
+.mfill{position:absolute;top:4px;bottom:4px;border-radius:4px;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.mscale{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;font:12px var(--mono);color:var(--mute)}
+.mscale div{position:relative;height:16px}
+.mscale div span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 14px;min-width:560px}
+td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+td:first-child{color:var(--fg);font-weight:600;width:30%}
+.checks{list-style:none;padding:0}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks input{width:18px;height:18px;margin-top:4px;accent-color:var(--acc);flex:0 0 auto}
+footer{border-top:1px solid var(--edge);padding-block:28px 40px;font-size:13.5px;color:var(--mute)}
+</style>
+<style>
+.pcard{background:var(--tile);border:1px solid var(--edge);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:20px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start;padding-bottom:30px}
+@media (max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld>label,.fld>.lb{font:700 12px var(--text);letter-spacing:1.4px;text-transform:uppercase;color:var(--mute)}
+.fld .hint{font-size:13.5px;color:var(--mute);margin:0}
+.in{font:500 15px var(--text);color:var(--fg);background:#000;border:1px solid var(--edge2);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+.in:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;box-shadow:0 0 10px color-mix(in srgb,var(--c) 45%,transparent)}
+.sw button[aria-pressed=true]{border-color:#fff;outline:2px solid var(--c);outline-offset:2px}
+.sw label{position:relative;width:34px;height:34px;border-radius:50%;background:conic-gradient(#FF4D4D,#FFB020,#C6FF00,#3DDC97,#4DA3FF,#B57BFF,#FF6FB5,#FF4D4D);cursor:pointer}
+.sw label input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.sw .cname{font-size:13.5px;color:var(--mute);margin-left:4px}
+.soc{display:flex;flex-direction:column;gap:8px}
+.srow{display:grid;grid-template-columns:34px minmax(110px,150px) minmax(0,1fr) 34px;gap:8px;align-items:center}
+.srow .ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--pc)}
+.srow .ico svg{width:18px;height:18px;fill:#fff}.srow .ico.dk svg{fill:#000}
+.srow select{font:500 14px var(--text);color:var(--fg);background:#000;border:1px solid var(--edge2);border-radius:10px;padding:9px 8px;min-width:0}
+.srow .rm{width:34px;height:34px;border-radius:9px;border:1px solid var(--edge2);background:none;color:var(--mute);font:700 16px var(--text);cursor:pointer}
+.srow .rm:hover{color:var(--bad);border-color:var(--bad)}
+@media (max-width:520px){.srow{grid-template-columns:34px minmax(0,1fr) 34px}.srow .in{grid-column:1/-1}}
+.btn{font:700 14px var(--text);color:#000;background:var(--acc);border:0;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:#8CC4FF;color:#000}
+.btn.ghost{color:var(--fg);background:transparent;border:1px solid var(--edge2)}.btn.ghost:hover{border-color:var(--acc);color:var(--fg)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px}
+.saved{font-size:13px;color:var(--ok);min-height:1.2em}
+.prev{position:sticky;top:84px;display:flex;flex-direction:column;gap:14px}
+.badge{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:#000;border:1px solid var(--edge);box-shadow:0 0 28px color-mix(in srgb,var(--pc) 22%,transparent);border-left:3px solid var(--pc)}
+.badge .av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 24px var(--display);color:#000;background:var(--pc);box-shadow:0 0 18px var(--pc);flex:0 0 auto}
+.badge b{display:block;font:700 22px var(--display);color:var(--fg);overflow-wrap:anywhere}
+.badge small{color:var(--mute);font-size:13px}
+.plist{display:flex;flex-wrap:wrap;gap:6px}
+.plist span{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--fg);background:var(--tile2);border:1px solid var(--edge);border-radius:999px;padding:4px 10px 4px 5px}
+.plist i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--pc)}.plist i svg{width:10px;height:10px;fill:#fff}.plist i.dk svg{fill:#000}
+.uses{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+.uses li{font-size:13.5px;background:var(--tile2);border:1px solid var(--edge);border-radius:10px;padding:8px 10px}
+.uses li b{display:block;color:var(--fg);font-size:14px}
+.out{font-size:14px;color:var(--body);margin:0}
+.out.ok{color:var(--ok)}
+textarea.in{min-height:80px;font:500 12.5px var(--mono);resize:vertical}
+h2{font:700 24px var(--display);color:var(--fg);margin:0}
+.note{font-size:13.5px;color:var(--mute);margin:0}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="../"><img src="img/logo.png" alt="">My Profile</a>
+  <a class="kofi" href="https://ko-fi.com/itscra1g" style="margin-left:auto">Support on Ko-fi</a>
+</div></header>
+
+<div class="wrap"><div class="hero" style="padding-bottom:24px">
+  <div class="eyebrow">Free tool · by itsCRA1G</div>
+  <h1>Fill it in once. Every tool starts with it.</h1>
+  <p class="lead">Your name, colour, socials and Streamer.bot address, saved in this browser. Every overlay, maker and guide on this site picks them up, so you stop typing the same things on every page.</p>
+  <div class="chips"><span class="chip">19 tools use it</span><span class="chip">Saved on this device only</span><span class="chip">Nothing is sent anywhere</span></div>
+</div></div>
+
+<main class="wrap pgrid">
+  <div class="pcard">
+    <div class="fld"><label for="pName">Your name or handle</label><input class="in" id="pName" maxlength="40" placeholder="YourName" autocomplete="off" spellcheck="false"><p class="hint">How you want it shown on screens, credits, reports and graphics.</p></div>
+
+    <div class="fld"><span class="lb">Your colour</span><div class="sw" id="pSw"></div><p class="hint">The glow on overlays and the main colour on panels, schedules and media kits. Tools set to platform or brand colours keep those.</p></div>
+
+    <div class="fld"><span class="lb">Your socials</span><div class="soc" id="pSoc"></div>
+      <div><button type="button" class="btn ghost" id="pAdd">+ Add a platform</button></div>
+      <p class="hint">Just the username (or the Discord invite code). Screens, Scene Pack, Socials and Discord Live use these.</p></div>
+
+    <div class="fld"><span class="lb">Streamer.bot</span>
+      <div class="row2"><input class="in" id="pHost" placeholder="127.0.0.1" aria-label="Streamer.bot address" spellcheck="false" autocomplete="off"><input class="in" id="pPort" placeholder="8080" inputmode="numeric" aria-label="Streamer.bot port" autocomplete="off"></div>
+      <p class="hint">Leave as 127.0.0.1 and 8080 unless Streamer.bot runs on another PC or you changed the port. Your WebSocket password is never saved here; tools ask for it on their own page. <a href="../check/">Check the connection →</a></p></div>
+    <div class="saved" id="pSaved" aria-live="polite"></div>
+  </div>
+
+  <div class="prev">
+    <div class="badge" id="pBadge"><div class="av" id="pAv">?</div><div><b id="pBn">YourName</b><small>This is how the tools will see you</small></div></div>
+    <div class="plist" id="pList"></div>
+
+    <div class="pcard" style="gap:14px">
+      <h2>Already set up some tools?</h2>
+      <p class="note">New tools start with your profile on their own. For tools you've already set up, this copies your profile into them. Afterwards, re-copy each overlay's link into OBS so it shows the change.</p>
+      <div><button type="button" class="btn" id="pAll">Update all my tools</button></div>
+      <p class="out" id="pAllOut" aria-live="polite"></p>
+    </div>
+
+    <div class="pcard" style="gap:12px">
+      <h2>Move it to another PC</h2>
+      <p class="note">Your profile lives in this browser. To use it in another browser or on another PC, copy this code and paste it there.</p>
+      <textarea class="in" id="pCode" readonly aria-label="Profile code"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" id="pCopy">Copy code</button><button type="button" class="btn ghost" id="pPasteB">Paste a code</button></div>
+      <div id="pPasteBox" hidden style="display:flex;flex-direction:column;gap:8px"><textarea class="in" id="pPaste" aria-label="Paste a profile code" placeholder="Paste the code here"></textarea><div><button type="button" class="btn" id="pLoad">Load it</button></div></div>
+      <p class="out" id="pCodeOut" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <section style="grid-column:1/-1;display:flex;flex-direction:column;gap:12px">
+    <h2>Where it's used</h2>
+    <ul class="uses" id="pUses"></ul>
+  </section>
+</main>
+
+<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Your profile stays in this browser. &copy; 2026 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var PLAT={"twitch":{"n":"Twitch","v":"Follow on Twitch","l":"twitch.tv/{h}","a":"@{h}","c":"9146FF","p":"M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"},"kick":{"n":"Kick","v":"Follow on Kick","l":"kick.com/{h}","a":"@{h}","c":"53FC18","p":"M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"},"youtube":{"n":"YouTube","v":"Subscribe on YouTube","l":"youtube.com/@{h}","a":"@{h}","c":"FF0000","p":"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"},"tiktok":{"n":"TikTok","v":"Follow on TikTok","l":"tiktok.com/@{h}","a":"@{h}","c":"FE2C55","p":"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"},"x":{"n":"X","v":"Follow on X","l":"x.com/{h}","a":"@{h}","c":"FFFFFF","p":"M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"},"instagram":{"n":"Instagram","v":"Follow on Instagram","l":"instagram.com/{h}","a":"@{h}","c":"FF0069","p":"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"},"discord":{"n":"Discord","v":"Join the Discord","l":"discord.gg/{h}","a":"discord.gg/{h}","c":"5865F2","p":"M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"},"facebook":{"n":"Facebook","v":"Follow on Facebook","l":"facebook.com/{h}","a":"@{h}","c":"0866FF","p":"M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"},"threads":{"n":"Threads","v":"Follow on Threads","l":"threads.net/@{h}","a":"@{h}","c":"FFFFFF","p":"M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"},"bluesky":{"n":"Bluesky","v":"Follow on Bluesky","l":"bsky.app/profile/{h}","a":"@{h}","c":"1185FE","p":"M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"},"snapchat":{"n":"Snapchat","v":"Add on Snapchat","l":"snapchat.com/add/{h}","a":"@{h}","c":"FFFC00","p":"M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"},"patreon":{"n":"Patreon","v":"Support on Patreon","l":"patreon.com/{h}","a":"patreon.com/{h}","c":"FF424D","p":"M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"},"kofi":{"n":"Ko-fi","v":"Support on Ko-fi","l":"ko-fi.com/{h}","a":"ko-fi.com/{h}","c":"FF6433","p":"M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.22 24 9.208v-.415c0-3.247-2.13-5.507-5.792-5.87-1.558-.156-2.65-.208-6.857-.208m0 1.947c4.208 0 5.09.052 6.571.182 2.624.311 4.13 1.584 4.13 4v.39c0 2.156-1.792 3.844-3.87 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.09-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.26 6.39-.26m6.547 2.287c-.416 0-.65.234-.65.546v2.935c0 .311.234.545.65.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.39.182c-1.818 0-3.013 1.48-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.87 1.429 2.649 1.896a1.47 1.47 0 0 0 1.507 0c.78-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298"},"web":{"n":"Website","v":"Visit the website","l":"{h}","a":"{h}","c":"4DA3FF","p":"M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 6h-2.95a15.6 15.6 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 010-4h3.38a16.5 16.5 0 000 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 015.07 16zm2.95-8H5.07a7.99 7.99 0 014.33-3.56A15.6 15.6 0 008.02 8zM12 19.96A14.1 14.1 0 0110.09 16h3.82A14.1 14.1 0 0112 19.96zM14.34 14H9.66a14.7 14.7 0 010-4h4.68a14.7 14.7 0 010 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14a16.5 16.5 0 000-4h3.38a8.2 8.2 0 010 4h-3.38z"}};
+var ORDER=["twitch","kick","youtube","tiktok","x","instagram","discord","facebook","threads","bluesky","snapchat","patreon","kofi","web"];
+var COLS=[["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
+var USES=[["Screens","name, colour, socials"],["Scene Pack","name, colour, socials, Streamer.bot"],["Socials","socials"],["Credits","name, colour, Streamer.bot"],["Combined Chat","colour, Streamer.bot"],["Alerts","colour, Streamer.bot"],["Activity Feed","colour, Streamer.bot"],["Goal Bars","colour, Streamer.bot"],["Sub Goal","colour, Streamer.bot"],["Chat Poll","colour, Streamer.bot"],["Squad Picker","colour, Twitch name, Streamer.bot"],["Now Playing","colour"],["Discord Live","name, Twitch / Kick / YouTube, colour"],["Stream Report","name, colour"],["Brand Guide","name, colour"],["Panel Maker","colour"],["Schedule Maker","name, colour"],["Media Kit Maker","name, colour"],["Discord Starter","name"]];
+var DK={kick:1,snapchat:1};
+var P=HUB.get(),fresh=!P;if(!P)P=HUB.guess();
+function clean(h,p){h=String(h||"").trim().replace(/^https?:\/\//i,"").replace(/^www\./i,"");if(p!=="web"){h=h.split(/[?#]/)[0];if(h.indexOf("/")>=0){var seg=h.split("/").filter(Boolean);h=seg.length?seg[seg.length-1]:""}h=h.replace(/^@/,"")}return h.slice(0,60)}
+function icon(p,cls){var d=document.createElement(cls==="i"?"i":"div");d.className=(cls==="i"?"":"ico")+(DK[p]?" dk":"");d.style.setProperty("--pc","#"+(PLAT[p]?PLAT[p].c:"4DA3FF"));d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path></path></svg>';if(PLAT[p])d.querySelector("path").setAttribute("d",PLAT[p].p);return d}
+var saveT;function save(){clearTimeout(saveT);saveT=setTimeout(function(){HUB.save(P);$("pSaved").textContent="Saved in this browser";setTimeout(function(){$("pSaved").textContent=""},1500);code()},250);paint()}
+// name
+$("pName").value=P.name;$("pName").addEventListener("input",function(){P.name=this.value.trim().slice(0,40);save()});
+// colour
+var sw=$("pSw");COLS.forEach(function(c){var b=document.createElement("button");b.type="button";b.dataset.v=c[0];b.title=c[1];b.setAttribute("aria-label",c[1]);b.style.setProperty("--c","#"+c[0]);sw.appendChild(b)});
+var cl=document.createElement("label");cl.title="Pick any colour";cl.innerHTML='<input type="color" aria-label="Pick any colour">';sw.appendChild(cl);
+var cn=document.createElement("span");cn.className="cname";sw.appendChild(cn);
+sw.addEventListener("click",function(e){var b=e.target.closest("button");if(b){P.colour=b.dataset.v;save()}});
+cl.querySelector("input").addEventListener("input",function(){P.colour=this.value.slice(1).toUpperCase();save()});
+// socials
+function drawSoc(){var box=$("pSoc");box.innerHTML="";
+  P.socials.forEach(function(s,i){var r=document.createElement("div");r.className="srow";r.appendChild(icon(s.p));
+    var sel=document.createElement("select");sel.setAttribute("aria-label","Platform");ORDER.forEach(function(p){var o=document.createElement("option");o.value=p;o.textContent=PLAT[p].n;if(p===s.p)o.selected=true;sel.appendChild(o)});
+    sel.addEventListener("change",function(){s.p=sel.value;drawSoc();save()});r.appendChild(sel);
+    var inp=document.createElement("input");inp.className="in";inp.value=s.h;inp.placeholder=s.p==="discord"?"invite code":s.p==="web"?"yoursite.com":"username";inp.setAttribute("aria-label",PLAT[s.p].n+" username");inp.spellcheck=false;inp.autocomplete="off";
+    inp.addEventListener("input",function(){s.h=clean(inp.value,s.p);save()});inp.addEventListener("change",function(){inp.value=s.h});r.appendChild(inp);
+    var rm=document.createElement("button");rm.type="button";rm.className="rm";rm.textContent="×";rm.setAttribute("aria-label","Remove "+PLAT[s.p].n);rm.addEventListener("click",function(){P.socials.splice(i,1);drawSoc();save()});r.appendChild(rm);
+    box.appendChild(r)});
+  $("pAdd").hidden=P.socials.length>=12}
+// keep blank rows while editing; only rows with a name are saved by HUB.save
+var _save=HUB.save;HUB.save=function(o){var c=JSON.parse(JSON.stringify(o));c.socials=c.socials.filter(function(s){return s.h});return _save(c)};
+$("pAdd").addEventListener("click",function(){var used=P.socials.map(function(s){return s.p}),nx=ORDER.filter(function(p){return used.indexOf(p)<0})[0]||"web";P.socials.push({p:nx,h:""});drawSoc();var ins=$("pSoc").querySelectorAll("input");if(ins.length)ins[ins.length-1].focus()});
+// streamer.bot
+$("pHost").value=P.sb.h;$("pPort").value=P.sb.p;
+$("pHost").addEventListener("input",function(){P.sb.h=this.value.trim()||"127.0.0.1";save()});
+$("pPort").addEventListener("input",function(){P.sb.p=this.value.replace(/\D/g,"").slice(0,5)||"8080";save()});
+function paint(){
+  sw.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===P.colour)});
+  var nm=COLS.filter(function(c){return c[0]===P.colour})[0];cn.textContent=nm?nm[1]:"#"+P.colour;cl.querySelector("input").value="#"+P.colour.toLowerCase();
+  var bd=$("pBadge");bd.style.setProperty("--pc","#"+P.colour);$("pAv").textContent=(P.name||"?").replace(/[^A-Za-z0-9]/g,"").charAt(0).toUpperCase()||"?";$("pBn").textContent=P.name||"YourName";
+  var pl=$("pList");pl.innerHTML="";P.socials.filter(function(s){return s.h}).forEach(function(s){var sp=document.createElement("span");sp.appendChild(icon(s.p,"i"));sp.appendChild(document.createTextNode(PLAT[s.p].l.replace("{h}",s.h)));pl.appendChild(sp)});
+}
+// apply to all
+$("pAll").addEventListener("click",function(){HUB.save(P);var done=HUB.applyAll(),o=$("pAllOut");
+  if(done.length){o.className="out ok";o.textContent="Updated: "+done.join(", ")+". Re-copy their links into OBS to see it there."}
+  else{o.className="out";o.textContent="Nothing to update: either you haven't set up any tools in this browser yet, or they already match."}});
+// move code
+function code(){var c=JSON.parse(JSON.stringify(P));c.socials=c.socials.filter(function(s){return s.h});$("pCode").value="HUBP1:"+btoa(unescape(encodeURIComponent(JSON.stringify({n:c.name,c:c.colour,s:c.socials,h:c.sb.h,p:c.sb.p}))))}
+$("pCopy").addEventListener("click",function(){var b=this,t=$("pCode").value;function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy code"},1400)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){$("pCode").select()});else $("pCode").select()});
+$("pPasteB").addEventListener("click",function(){var b=$("pPasteBox");b.hidden=!b.hidden;if(!b.hidden)$("pPaste").focus()});
+$("pLoad").addEventListener("click",function(){var o=$("pCodeOut"),v=$("pPaste").value.trim();
+  try{if(v.indexOf("HUBP1:")!==0)throw 0;var j=JSON.parse(decodeURIComponent(escape(atob(v.slice(6)))));
+    P.name=String(j.n||"").slice(0,40);P.colour=HUB.hex(j.c)||"4DA3FF";P.socials=Array.isArray(j.s)?j.s.filter(function(s){return s&&PLAT[s.p]&&s.h}).map(function(s){return {p:s.p,h:clean(s.h,s.p)}}).slice(0,12):[];
+    P.sb={h:String(j.h||"127.0.0.1").slice(0,80),p:String(j.p||"8080").replace(/\D/g,"").slice(0,5)||"8080"};
+    $("pName").value=P.name;$("pHost").value=P.sb.h;$("pPort").value=P.sb.p;drawSoc();save();o.className="out ok";o.textContent="Loaded.";$("pPaste").value="";$("pPasteBox").hidden=true}
+  catch(e){o.className="out";o.textContent="That doesn't look like a profile code. It starts with HUBP1:"}});
+// uses
+USES.forEach(function(u){var li=document.createElement("li");li.innerHTML="<b></b>";li.querySelector("b").textContent=u[0];li.appendChild(document.createTextNode(u[1]));$("pUses").appendChild(li)});
+drawSoc();paint();code();
+if(fresh&&(P.name||P.socials.length||P.colour!=="4DA3FF")){$("pSaved").textContent="Started from what you'd already filled in on other tools.";HUB.save(P)}
+})();
+</script>
+</body>
+</html>

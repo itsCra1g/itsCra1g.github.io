@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streamer.bot Check: is it ready for your overlays?</title>
+<meta name="description" content="Free one-click check that Streamer.bot is reachable, logged in to Twitch, Kick and YouTube, and has this site's actions imported and switched on, with the fix for anything that isn't.">
+<meta property="og:title" content="Streamer.bot Check">
+<meta property="og:description" content="One click: is Streamer.bot ready for your overlays? Every problem comes with the fix.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="itsCRA1G">
+<meta property="og:url" content="https://itscra1g.github.io/check/">
+<meta property="og:image" content="https://itscra1g.github.io/check/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<script src="../hub.js?v=1"></script>
+<style>
+:root{
+  --bg:#000000; --tile:#0B0C0F; --tile2:#111318; --edge:#1C2028; --edge2:#2A303B;
+  --fg:#E8ECF2; --body:#C3CAD5; --mute:#8A94A6; --acc:#4DA3FF; --acc-soft:rgba(77,163,255,.14); --ok:#3DDC97; --warn:#FFB020; --bad:#FF6B6B;
+  --display:"Space Grotesk",Inter,system-ui,sans-serif; --text:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 var(--text)}
+a{color:var(--acc)}a:hover{color:#8CC4FF}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.bar{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge)}
+.bar .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font:700 18px var(--display)}
+.brand img{width:34px;height:34px;border-radius:9px}.brand:hover{color:var(--fg)}
+.bar nav{margin-left:auto;display:flex;gap:2px}
+.bar nav a{color:var(--mute);text-decoration:none;font-size:13px;font-weight:600;padding:8px 9px;border-radius:8px;white-space:nowrap}
+.bar nav a:hover{color:var(--fg);background:var(--tile2)}
+.kofi{flex:0 0 auto;margin-left:12px;font-size:13px;font-weight:700;color:#000;background:var(--acc);text-decoration:none;padding:8px 12px;border-radius:8px}
+.kofi:hover{color:#000;background:#8CC4FF}
+@media (max-width:980px){.bar nav{display:none}.kofi{margin-left:auto}}
+.hero{padding-block:56px 30px}
+.eyebrow{font:700 12px var(--text);letter-spacing:2px;text-transform:uppercase;color:var(--acc)}
+h1{font:700 clamp(38px,5.6vw,60px)/1.03 var(--display);color:var(--fg);margin:12px 0 18px;text-wrap:balance;letter-spacing:-.5px;max-width:15em}
+.lead{font-size:19px;max-width:38em;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;font-weight:600;color:var(--fg);background:var(--tile);border:1px solid var(--edge);padding:6px 11px;border-radius:999px}
+main section{padding-block:40px;border-top:1px solid var(--edge)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.num{font:700 14px var(--display);color:var(--acc);background:var(--acc-soft);border-radius:8px;padding:4px 8px;flex:0 0 auto}
+h2{font:700 30px/1.15 var(--display);color:var(--fg);margin:0;text-wrap:balance}
+h3{font:700 19px var(--display);color:var(--fg);margin:22px 0 8px}
+p{margin:0 0 14px;max-width:46em}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:46em}li{margin:4px 0}
+strong{color:var(--fg)}
+code,.k{font:14px var(--mono);color:var(--fg);background:var(--tile2);border:1px solid var(--edge);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.path{font-weight:600;color:var(--fg)}
+.note{background:var(--tile);border:1px solid var(--edge);border-left:3px solid var(--acc);border-radius:12px;padding:14px 16px;margin:16px 0;max-width:48em}
+.note.warn{border-left-color:var(--warn)}
+.note p:last-child{margin:0}
+/* quick start */
+.qs{list-style:none;padding:0;counter-reset:q;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;max-width:none}
+.qs li{counter-increment:q;background:var(--tile);border:1px solid var(--edge);border-radius:16px;padding:16px 16px 16px 58px;position:relative;margin:0}
+.qs li::before{content:counter(q);position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:8px;background:var(--acc-soft);color:var(--acc);font:700 14px/28px var(--display);text-align:center}
+.qs b{display:block;color:var(--fg);font-weight:700;margin-bottom:2px}
+.qs span{font-size:14px}
+/* mic picker */
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.seg button{font:600 14px var(--text);color:var(--body);background:var(--tile);border:1px solid var(--edge2);border-radius:12px;padding:10px 14px;cursor:pointer;text-align:left}
+.seg button small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+.seg button[aria-pressed=true]{color:var(--fg);border-color:var(--acc);background:var(--acc-soft)}
+.mictips{background:var(--tile);border:1px solid var(--edge);border-radius:16px;padding:16px 18px;margin-bottom:18px;max-width:none}
+.mictips p{margin:0 0 8px}.mictips ul{margin:0}
+.chain{display:flex;flex-direction:column;gap:10px}
+.flt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--tile);border:1px solid var(--edge);border-radius:16px;padding:16px}
+.flt.off{opacity:.55}
+.flt .n{width:44px;height:44px;border-radius:12px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font:700 16px var(--display)}
+.flt.off .n{background:var(--tile2);color:var(--mute)}
+.flt h4{margin:0;font:700 17px var(--display);color:var(--fg);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font:700 11px var(--text);letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
+.tag.opt{background:rgba(255,176,32,.14);color:var(--warn)}.tag.skip{background:var(--tile2);color:var(--mute)}
+.flt p{margin:6px 0 0;font-size:15px}
+.vals{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vals span{font:13px var(--mono);color:var(--fg);background:var(--tile2);border:1px solid var(--edge2);border-radius:8px;padding:4px 8px}
+.vals span i{font-style:normal;color:var(--mute)}
+/* gate helper */
+.helper{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--tile);border:1px solid var(--edge);border-radius:16px;padding:16px 18px;margin:16px 0;max-width:none}
+.helper label{font-weight:600;color:var(--fg);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.helper input{font:600 16px var(--mono);width:90px;color:var(--fg);background:var(--tile2);border:1px solid var(--edge2);border-radius:9px;padding:8px 10px}
+.helper output{font:600 15px var(--text);color:var(--fg)}
+/* meter */
+.meter{max-width:760px;margin:10px 0 18px}
+.mrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin:8px 0}
+.mrow b{font-size:14px;color:var(--fg)}
+.mtrack{position:relative;height:22px;border-radius:6px;background:linear-gradient(90deg,#14301f 0 66.6%,#3a3412 66.6% 85%,#3a1717 85%)}
+.mfill{position:absolute;top:4px;bottom:4px;border-radius:4px;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.mscale{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;font:12px var(--mono);color:var(--mute)}
+.mscale div{position:relative;height:16px}
+.mscale div span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 14px;min-width:560px}
+td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+td:first-child{color:var(--fg);font-weight:600;width:30%}
+.checks{list-style:none;padding:0}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks input{width:18px;height:18px;margin-top:4px;accent-color:var(--acc);flex:0 0 auto}
+footer{border-top:1px solid var(--edge);padding-block:28px 40px;font-size:13.5px;color:var(--mute)}
+</style>
+<style>
+.ck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px;align-items:start;padding-bottom:30px}
+@media (max-width:900px){.ck{grid-template-columns:minmax(0,1fr)}}
+.pcard{background:var(--tile);border:1px solid var(--edge);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld>label,.lb{font:700 12px var(--text);letter-spacing:1.4px;text-transform:uppercase;color:var(--mute)}
+.in{font:500 15px var(--text);color:var(--fg);background:#000;border:1px solid var(--edge2);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+.in:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px}
+.hint{font-size:13.5px;color:var(--mute);margin:0}
+.btn{font:700 15px var(--text);color:#000;background:var(--acc);border:0;border-radius:10px;padding:12px 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 0 18px rgba(77,163,255,.3)}
+.btn:hover{background:#8CC4FF}.btn[disabled]{opacity:.6;cursor:wait}
+h2{font:700 22px var(--display);color:var(--fg);margin:0}
+.sum{display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;background:#000;border:1px solid var(--edge)}
+.sum .big{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 22px var(--display);flex:0 0 auto}
+.sum b{display:block;font:700 19px var(--display);color:var(--fg)}
+.sum span{font-size:14px;color:var(--mute)}
+.st-ok .big{background:rgba(61,220,151,.15);color:var(--ok);box-shadow:0 0 18px rgba(61,220,151,.35)}
+.st-warn .big{background:rgba(255,176,32,.15);color:var(--warn);box-shadow:0 0 18px rgba(255,176,32,.3)}
+.st-bad .big{background:rgba(255,107,107,.15);color:var(--bad);box-shadow:0 0 18px rgba(255,107,107,.3)}
+.st-idle .big{background:var(--tile2);color:var(--mute)}
+.list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.it{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 14px;border-radius:12px;background:var(--tile2);border:1px solid var(--edge)}
+.it .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--text);margin-top:1px}
+.it.ok .ic{background:rgba(61,220,151,.18);color:var(--ok)}
+.it.warn .ic{background:rgba(255,176,32,.18);color:var(--warn)}
+.it.bad .ic{background:rgba(255,107,107,.18);color:var(--bad)}
+.it.off .ic{background:var(--edge);color:var(--mute)}
+.it.off{opacity:.75}
+.it b{color:var(--fg);font-size:15px}
+.it p{margin:2px 0 0;font-size:13.5px;color:var(--body)}
+.it .fix{margin-top:6px;font-size:13.5px;color:var(--mute)}
+.it a.go{font:700 13px var(--text);color:var(--acc);text-decoration:none;border:1px solid var(--edge2);border-radius:8px;padding:5px 10px;white-space:nowrap}
+.it a.go:hover{border-color:var(--acc)}
+.tag{font:700 10.5px var(--text);letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--acc-soft);color:var(--acc);margin-left:6px;vertical-align:2px}
+.grp{font:700 12px var(--text);letter-spacing:1.4px;text-transform:uppercase;color:var(--mute);margin:10px 2px 0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:0}
+code{font:500 .92em var(--mono);color:var(--fg);background:var(--tile2);border:1px solid var(--edge);border-radius:6px;padding:1px 5px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="../"><img src="img/logo.png" alt="">Streamer.bot Check</a>
+  <a class="kofi" href="https://ko-fi.com/itscra1g" style="margin-left:auto">Support on Ko-fi</a>
+</div></header>
+
+<div class="wrap"><div class="hero" style="padding-bottom:24px">
+  <div class="eyebrow">Free tool · by itsCRA1G</div>
+  <h1>Is Streamer.bot ready for your overlays?</h1>
+  <p class="lead">One click checks that Streamer.bot is reachable, which platforms it's logged in to, and which of this site's actions you've imported, switched on, or still need. Each problem comes with the fix.</p>
+  <div class="chips"><span class="chip">Runs on your PC</span><span class="chip">Changes nothing</span><span class="chip">Twitch, Kick and YouTube</span></div>
+</div></div>
+
+<main class="wrap ck">
+  <div class="pcard">
+    <h2>Connect</h2>
+    <div class="fld"><span class="lb">Streamer.bot address and port</span><div class="row2"><input class="in" id="host" spellcheck="false" autocomplete="off" aria-label="Address"><input class="in" id="port" inputmode="numeric" autocomplete="off" aria-label="Port"></div>
+      <p class="hint">Usually 127.0.0.1 and 8080. Filled in from <a href="../profile/">your profile</a> if you've saved one.</p></div>
+    <div class="fld"><label for="pw">WebSocket password (only if you set one)</label><input class="in" id="pw" type="password" autocomplete="off"><p class="hint">Used for this check only. It isn't saved.</p></div>
+    <button class="btn" id="go" type="button">Run the check</button>
+    <p class="hint">Open this page on the PC that runs Streamer.bot, in a normal browser like Chrome or Edge. The check only reads: it doesn't run, change or import anything.</p>
+    <p class="hint">If your browser asks to let this site <b>look for and connect to devices on your local network</b>, choose <b>Allow</b>. That's how it reaches Streamer.bot on your PC.</p>
+  </div>
+
+  <div class="pcard" aria-live="polite">
+    <div class="sum st-idle" id="sum"><div class="big" id="sumI">?</div><div><b id="sumT">Not checked yet</b><span id="sumS">Press Run the check.</span></div></div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>Ready</span><span><i style="background:var(--warn)"></i>Needs a small fix</span><span><i style="background:var(--bad)"></i>Won't work yet</span><span><i style="background:var(--edge2)"></i>Not set up (fine if you don't use it)</span></div>
+    <ul class="list" id="base"></ul>
+    <div class="grp" id="toolsH" hidden>This site's tools</div>
+    <ul class="list" id="tools"></ul>
+  </div>
+</main>
+
+<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Not affiliated with Streamer.bot, Twitch, Kick or YouTube. &copy; 2026 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var P=window.HUB&&HUB.get();
+$("host").value=(P&&P.sb.h)||"127.0.0.1";$("port").value=(P&&P.sb.p)||"8080";
+// tool -> actions it needs. need: required for the tool to work; opt: only for an extra feature.
+var TOOLS=[
+ {n:"Combined Chat",u:"../chat/",ws:1,opt:[["Combined Chat Send","typing in chat from the dock"],["Combined Chat Mod","mod tools and Show on stream"]]},
+ {n:"Alerts",u:"../alerts/",ws:1,opt:[["Alerts Sound","your own sound files"]]},
+ {n:"Activity Feed",u:"../activity/",ws:1},
+ {n:"Goal Bars",u:"../goals/",ws:1},
+ {n:"Scene Pack",u:"../scenes/",ws:1},
+ {n:"Sub Goal",u:"../sub-goal/",need:["Sub Goal","Sub Goal Reset"],cmd:["!subgoal","!setgoal","!setsubs","!resetsubs"]},
+ {n:"Chat Poll",u:"../poll/",need:["Poll","Poll Timer"],cmd:["!poll","!vote","!endpoll","!cancelpoll","!pollresults"]},
+ {n:"Trivia",u:"../trivia/",need:["Trivia","Trivia Timer"],cmd:["Trivia","Trivia Top","Trivia Wins"]},
+ {n:"Credits",u:"../credits/",need:["Credits"]},
+ {n:"Squad Picker",u:"../squad/",need:["Squad Picker"]},
+ {n:"Raid Welcome",u:"../raid-welcome/",need:["Raid Welcome"]},
+ {n:"Discord Live",u:"../discord-live/",need:["Discord Live"]},
+ {n:"Stream Report",u:"../stream-report/",need:["Stream Report"]}
+];
+var PLS=[["twitch","Twitch"],["kick","Kick"],["youtube","YouTube"]];
+function li(box,cls,title,text,fix,link){var l=document.createElement("li");l.className="it "+cls;
+  var ic=document.createElement("span");ic.className="ic";ic.textContent={ok:"✓",warn:"!",bad:"✕",off:"–"}[cls];l.appendChild(ic);
+  var d=document.createElement("div");var b=document.createElement("b");b.textContent=title;d.appendChild(b);
+  if(text){var p=document.createElement("p");p.textContent=text;d.appendChild(p)}
+  if(fix){var f=document.createElement("div");f.className="fix";f.innerHTML=fix;d.appendChild(f)}
+  l.appendChild(d);
+  if(link){var a=document.createElement("a");a.className="go";a.href=link[0];a.textContent=link[1];l.appendChild(a)}else l.appendChild(document.createElement("span"));
+  box.appendChild(l);return l}
+function sum(cls,t,s){var e=$("sum");e.className="sum st-"+cls;$("sumI").textContent={ok:"✓",warn:"!",bad:"✕",idle:"…"}[cls];$("sumT").textContent=t;$("sumS").textContent=s}
+async function sha(s){var d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return btoa(String.fromCharCode.apply(null,new Uint8Array(d)))}
+function norm(s){return String(s||"").trim().toLowerCase()}
+
+var ws=null,timer=null;
+$("go").addEventListener("click",run);
+function run(){
+  var h=$("host").value.trim()||"127.0.0.1",p=$("port").value.replace(/\D/g,"")||"8080",pw=$("pw").value;
+  $("base").innerHTML="";$("tools").innerHTML="";$("toolsH").hidden=true;$("go").disabled=true;sum("idle","Checking…","Talking to Streamer.bot at "+h+":"+p);
+  if(ws){ws.onclose=null;try{ws.close()}catch(e){}}
+  var R={},auth=null,done=false,opened=false;
+  function finish(){if(done)return;done=true;clearTimeout(timer);$("go").disabled=false;try{ws.onclose=null;ws.close()}catch(e){}report(h,p,R,opened,auth)}
+  timer=setTimeout(finish,8000);
+  try{ws=new WebSocket("ws://"+h+":"+p+"/")}catch(e){finish();return}
+  function send(o){try{ws.send(JSON.stringify(o))}catch(e){}}
+  function ask(){send({request:"GetInfo",id:"ck-info"});send({request:"GetBroadcaster",id:"ck-bc"});send({request:"GetActions",id:"ck-act"});send({request:"GetCommands",id:"ck-cmd"})}
+  var helloT=null;
+  ws.onopen=function(){opened=true;helloT=setTimeout(ask,1200)};
+  ws.onmessage=async function(e){var m;try{m=JSON.parse(e.data)}catch(x){return}
+    if(m.request==="Hello"){clearTimeout(helloT);
+      if(m.authentication){if(!pw){auth="need";finish();return}var a=m.authentication,sec=await sha(pw+a.salt);send({request:"Authenticate",id:"ck-auth",authentication:await sha(sec+a.challenge)})}
+      else ask();return}
+    if(m.id==="ck-auth"){if(m.status&&m.status!=="ok"){auth="bad";finish();return}auth="ok";ask();return}
+    if(typeof m.id==="string"&&m.id.indexOf("ck-")===0){R[m.id.slice(3)]=m;
+      if(m.status==="error"&&/auth/i.test(m.error||"")){auth="bad";finish();return}
+      if(R.info&&R.bc&&R.act&&R.cmd)finish()}};
+  ws.onclose=function(){if(!done)finish()};
+  ws.onerror=function(){};
+}
+function report(h,p,R,opened,auth){
+  var B=$("base"),T=$("tools"),bad=0,warn=0;
+  if(!opened){
+    li(B,"bad","Can't reach Streamer.bot at "+h+":"+p,"Nothing answered on that address.",
+      "Open Streamer.bot, go to <b>Servers/Clients → WebSocket Server</b>, tick <b>Auto Start</b> and press <b>Start Server</b>. Check the address and port there match the ones on the left (normally 127.0.0.1 and 8080). Run this check on the same PC as Streamer.bot. If your browser asked about <b>local network</b> access and you blocked it, allow it in the site settings (the icon left of the address) and try again.",["../streamerbot/","Setup guide"]);
+    sum("bad","Streamer.bot isn't reachable","Start its WebSocket server, then run the check again.");return}
+  if(auth==="need"||auth==="bad"){
+    li(B,"bad",auth==="need"?"Streamer.bot wants a password":"The password was wrong","Your WebSocket server has a password set.",
+      "Type it in on the left and run the check again. You'll find it in <b>Servers/Clients → WebSocket Server</b>. Each overlay's setup page has a password box too.");
+    sum("bad","Password needed",auth==="need"?"Add your WebSocket password and run it again.":"Check the password and run it again.");return}
+  li(B,"ok","WebSocket server is running","Connected to "+h+":"+p+(auth==="ok"?" with your password.":"."));
+  // version
+  var info=R.info&&(R.info.info||R.info)||{},ver=String(info.version||"");
+  if(ver){var maj=parseInt(ver,10);if(maj>=1)li(B,"ok","Streamer.bot "+ver,"Up to date enough for everything on this site.");
+    else{warn++;li(B,"warn","Streamer.bot "+ver,"Kick needs version 1.0 or newer.","In Streamer.bot open <b>Menu → Check for Updates</b>.",["https://streamer.bot/downloads","Download"])}}
+  // platforms
+  var bc=R.bc||{},pf=bc.platforms||{},conn=Array.isArray(bc.connected)?bc.connected.map(norm):null,any=0;
+  PLS.forEach(function(x){var k=x[0],d=pf[k]||pf[x[1]]||null,user=d&&(d.broadcastUserName||d.broadcastUser||d.broadcastUserLogin||d.name);
+    var on=conn?conn.indexOf(k)>=0:!!user;
+    if(on){any++;li(B,"ok",x[1]+" connected",user?"Logged in as "+user+".":"")}
+    else li(B,"off",x[1]+" not connected","Fine if you don't stream there.",k==="kick"?"To add it: <b>Platforms → Kick</b>, log in as the broadcaster, then connect Kick on the streamer.bot website (Account Settings → Connections) and restart Streamer.bot.":k==="youtube"?"To add it: <b>Platforms → YouTube</b> and sign in with Google.":"To add it: <b>Platforms → Twitch → Accounts</b> and log in your broadcaster account.",["../streamerbot/","How to"])});
+  if(!any){bad++;B.lastChild.className="it bad"}
+  // actions
+  var acts=R.act&&Array.isArray(R.act.actions)?R.act.actions:null,cmds=R.cmd&&Array.isArray(R.cmd.commands)?R.cmd.commands:null;
+  if(!acts){warn++;li(B,"warn","Couldn't read your actions","Streamer.bot didn't send its action list, so the tool checks below are skipped.","Update Streamer.bot (<b>Menu → Check for Updates</b>) and run the check again.")}
+  else{
+    var A={};acts.forEach(function(a){A[norm(a.name)]=a});
+    function cmdOff(list){if(!cmds||!list)return [];var off=[];list.forEach(function(c){var lc=norm(c);var f=cmds.filter(function(x){var names=[x.name].concat(x.command?[x.command]:[],Array.isArray(x.commands)?x.commands:[]);return names.some(function(n){return norm(n)===lc})})[0];if(f&&f.enabled===false)off.push(c)});return off}
+    $("toolsH").hidden=false;
+    TOOLS.forEach(function(t){
+      var need=t.need||[],miss=need.filter(function(n){return !A[norm(n)]}),dis=need.filter(function(n){var a=A[norm(n)];return a&&a.enabled===false});
+      var optHave=(t.opt||[]).filter(function(o){return A[norm(o[0])]}),optOffA=(t.opt||[]).filter(function(o){var a=A[norm(o[0])];return a&&a.enabled===false}),optMiss=(t.opt||[]).filter(function(o){return !A[norm(o[0])]});
+      if(t.ws){
+        var txt="Only needs the WebSocket server, which is running.";
+        if(optHave.length)txt+=" Extras installed: "+optHave.map(function(o){return o[0]}).join(", ")+".";
+        if(optOffA.length){warn++;li(T,"warn",t.n,txt,"Turn on "+optOffA.map(function(o){return "<code>"+o[0]+"</code>"}).join(" and ")+" in Streamer.bot's Actions tab (right-click → Enabled).",[t.u,"Open"]);return}
+        var l=li(T,"ok",t.n,txt,optMiss.length?"Optional: import "+optMiss.map(function(o){return "<code>"+o[0]+"</code> for "+o[1]}).join(", ")+" from its page.":"",[t.u,"Open"]);return}
+      if(miss.length===need.length){li(T,"off",t.n,"Not set up.","Import it from its page if you want to use it.",[t.u,"Get it"]);return}
+      if(miss.length){bad++;li(T,"bad",t.n,"Partly set up.","Missing: "+miss.map(function(n){return "<code>"+n+"</code>"}).join(", ")+". Import it again from its page, or check the action names haven't been changed.",[t.u,"Fix it"]);return}
+      if(dis.length){warn++;li(T,"warn",t.n,"Imported, but switched off.","Turn on "+dis.map(function(n){return "<code>"+n+"</code>"}).join(" and ")+" in the Actions tab (right-click → Enabled).",[t.u,"Open"]);return}
+      var co=cmdOff(t.cmd);
+      if(co.length){warn++;li(T,"warn",t.n,"Imported, but its chat commands are off.","Imported commands come in switched off. In the <b>Commands</b> tab, turn on "+co.map(function(n){return "<code>"+n+"</code>"}).join(", ")+".",[t.u,"Open"]);return}
+      li(T,"ok",t.n,"Imported and switched on."+(cmds&&t.cmd?" Commands are on.":""),"",[t.u,"Open"])});
+  }
+  if(bad)sum("bad",bad===1?"1 thing won't work yet":bad+" things won't work yet","Fix the red ones first, then run the check again.");
+  else if(warn)sum("warn",warn===1?"Nearly there: 1 small fix":"Nearly there: "+warn+" small fixes","Look for the amber ones below.");
+  else sum("ok","All good","Streamer.bot is ready for everything you've set up.");
+}
+})();
+</script>
+</body>
+</html>
