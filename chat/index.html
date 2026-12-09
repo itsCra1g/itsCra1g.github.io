@@ -210,6 +210,29 @@ html.dock .m.miss{display:none!important}
 .vpan .vr small{color:#8A94A6;font-size:12px;flex:0 0 auto}
 .vpan .vr .ft{font:700 9.5px var(--text);letter-spacing:.05em;text-transform:uppercase;background:#3DDC97;color:#04120B;border-radius:4px;padding:2px 5px;flex:0 0 auto}
 .vpan .emp{color:#8A94A6;padding:20px 4px;text-align:center}
+.vpan .vr .rg,.mmenu .rg,.m .rt{font:700 9.5px var(--text);letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:2px 5px;flex:0 0 auto;white-space:nowrap}
+.rg.reg,.rt.reg{background:rgba(255,176,32,.18);color:#FFC55C}
+.rg.back,.rt.back{background:rgba(77,163,255,.18);color:#8CC4FF}
+.rg.new,.rt.new{background:#3DDC97;color:#04120B}
+.m .rt{margin:0 4px 0 2px;vertical-align:.15em;font-size:.62em}
+.dtl .vb .qn{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:#FFB020;color:#000;font:800 11px var(--text);margin-left:5px;padding:0 5px}
+.dtl .vb .qn[hidden]{display:none}
+.qpan .qtop{display:flex;align-items:center;gap:8px;margin:6px 2px 10px;color:#8A94A6;font-size:12px}
+.qpan .qtop span{flex:1}
+.qpan .qtop button,.qpan .qi .qa button{font:600 12px var(--text);color:#C3CAD5;background:transparent;border:1px solid #2A303B;border-radius:7px;padding:4px 9px;cursor:pointer}
+.qpan .qtop button:hover,.qpan .qi .qa button:hover{border-color:#4DA3FF;color:#fff}
+.qpan .qi{background:#111318;border:1px solid #1C2028;border-left:3px solid #FFB020;border-radius:8px;padding:8px 10px;margin:0 0 6px}
+.qpan .qi.done{opacity:.5;border-left-color:#3DDC97}
+.qpan .qh{display:flex;align-items:center;gap:6px;font-size:12px;color:#8A94A6;min-width:0}
+.qpan .qh .pf{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;flex:0 0 auto}.qpan .qh .pf svg{width:10px;height:10px}
+.qpan .qh b{color:#E8ECF2;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.qpan .qh b:hover{text-decoration:underline}
+.qpan .qh time{margin-left:auto;font:500 11px ui-monospace,Consolas,monospace;flex:0 0 auto}
+.qpan .qt{margin:5px 0 7px;line-height:1.4;overflow-wrap:anywhere;color:#E8ECF2}
+.qpan .qt img.em{height:1.3em;vertical-align:-.3em}
+.qpan .qa{display:flex;gap:6px;flex-wrap:wrap}
+.qpan .qi .qa .on{background:#4DA3FF;border-color:#4DA3FF;color:#000}.qpan .qi .qa .on:hover{color:#000;border-color:#fff}
+.qpan .qi.done .qa .ok{color:#3DDC97;border-color:rgba(61,220,151,.4)}
 .dock .m.ev.big{border:1px solid rgb(var(--gr));border-left-width:3px;border-radius:8px;background:rgba(var(--gr),.16);box-shadow:0 0 10px rgba(var(--gr),.5),inset 0 0 10px rgba(var(--gr),.12);margin:6px 2px}
 .dock .m.ev.big.pulse{animation:bigP 1.3s ease-in-out 3}
 @keyframes bigP{50%{box-shadow:0 0 22px rgba(var(--gr),.95),inset 0 0 16px rgba(var(--gr),.3)}}
@@ -598,7 +621,7 @@ public class CPHInline
 "use strict";
 var GLOWS=[["platform","Platform colours"],["4DA3FF","Pilot blue"],["3DDC97","Signal green"],["B57BFF","Violet"],["FF6FB5","Neon pink"],["C6FF00","Lime"],["FFB020","Amber"],["FFFFFF","White"]];
 var BOTS=["streamelements","streamlabs","nightbot","moobot","fossabot","wizebot","soundalerts","sery_bot","botrixoficial","kicbot","streamerbot","commanderroot"];
-var BASE=location.origin+location.pathname+"?v=18";   // the version stops browsers and OBS using an old cached copy
+var BASE=location.origin+location.pathname+"?v=19";   // the version stops browsers and OBS using an old cached copy
 var YT_SVG='<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>';
 var TW_SVG='<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>';
 var KK_SVG='<svg viewBox="0 0 24 24"><path d="M1.5 1.5h7.2v4.8h2.4V3.9h2.4V1.5h9v7.2h-2.4v2.4h-2.4v1.8h2.4v2.4h2.4v7.2h-9v-2.4h-2.4v-2.4H8.7v4.8H1.5z"/></svg>';
@@ -610,7 +633,7 @@ if(/^ov/.test(document.documentElement.className)){overlay();return}
 setup();
 
 function overlay(){
-  var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={},modN=0,pendMod={},menu=null,dtop=null,qv="",CNT={twitch:0,kick:0,youtube:0},openCard=null,featFn=null,onst=null,onT=null,vpan=null,vBtn=null,split=false,ahf=.38,actPos="top",cDir="up",modOn=true,statsOn=true,act=null,alist=null,evStore=[],restoring=false;
+  var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={},modN=0,pendMod={},menu=null,dtop=null,qv="",CNT={twitch:0,kick:0,youtube:0},openCard=null,featFn=null,onst=null,onT=null,vpan=null,vBtn=null,qpan=null,qBtn=null,QS=[],SEEN={},split=false,ahf=.38,actPos="top",cDir="up",modOn=true,statsOn=true,act=null,alist=null,evStore=[],restoring=false;
   var EVCAT={follow:"follow",ytsub:"follow",sub:"sub",resub:"sub",member:"sub",milestone:"sub",gift:"gift",bomb:"gift",ytgift:"gift",cheer:"tip",kicks:"tip",superchat:"tip",sticker:"tip",raid:"raid",redeem:"redeem",streak:"streak",ban:"mod",timeout:"mod",unban:"mod",untimeout:"mod",deleted:"mod",cleared:"mod"};
   function read(){
     var p=new URLSearchParams(location.hash.slice(1));
@@ -733,6 +756,8 @@ function overlay(){
     head.appendChild(who);m.appendChild(head);
     if(cfg.dock&&!me&&x.login){m.classList.add("cm");m.dataset.name=x.name;m.dataset.u=x.login;if(x.uid)m.dataset.uid=x.uid;var bid=x.d&&(x.d.broadcastId||(x.d.broadcast&&x.d.broadcast.id));if(bid)m.dataset.b=String(bid)}
     if(cfg.dock&&x.login){m._x=x;var hk=x.src+"|"+x.login,h=HIST[hk]||(HIST[hk]={n:0,first:false,msgs:[]});h.n++;if(firstMsg(x.d))h.first=true;h.msgs.push({t:Date.now(),x:x});if(h.msgs.length>20)h.msgs.shift();
+      if(h.n===1&&!me){h.rg=restoring?null:seenHit(x);if(h.rg&&!restoring){var rt=el("span","rt "+h.rg.c);rt.textContent=h.rg.t;head.appendChild(rt)}}
+      if(!me&&!restoring&&!m.classList.contains("dim")&&isQ(x.text))qAdd(x,m);
       h.src=x.src;h.name=x.name;h.last=Date.now();h.me=me;h.bot=BOTS.indexOf(x.login)>=0||/bot$/.test(x.login)||!!x.internal;h.color=x.color;if(!me)h.el=m;if(!h.el)h.el=m}
     if(cfg.dock&&CNT[x.src]!=null){CNT[x.src]++;var cn=document.querySelector('.flt .cnt[data-c="'+x.src+'"]');if(cn)cn.textContent=fmt(CNT[x.src]);if(vBtn)vBtn.querySelector("b").textContent=Object.keys(HIST).filter(function(k){return !HIST[k].me&&!HIST[k].bot}).length;if(vpan&&!vpan.hidden)drawViewers()}
     m.appendChild(body(x.d,x.text));stamp(m);
@@ -746,9 +771,51 @@ function overlay(){
       if(!list.length)return;any=true;var hd=el("h4");hd.appendChild(pfEl(p));hd.appendChild(document.createTextNode(PL[p].n+" · "+list.length));vpan.appendChild(hd);
       list.forEach(function(h){var r=el("button","vr");r.type="button";var b=el("b");b.textContent=h.name;if(/^#?[0-9a-fA-F]{6}$/.test(h.color||""))b.style.color=h.color[0]==="#"?h.color:"#"+h.color;r.appendChild(b);
         if(h.first){var f=el("span","ft");f.textContent="First time";r.appendChild(f)}
+        else if(h.rg){var g=el("span","rg "+h.rg.c);g.textContent=h.rg.t;g.title=h.rg.x||"";r.appendChild(g)}
         var sm=el("small");sm.textContent=h.n===1?"1 message":h.n+" messages";r.appendChild(sm);
         r.addEventListener("click",function(e){e.stopPropagation();if(openCard&&h.el)openCard(h.el,r)});vpan.appendChild(r)})});
     if(!any){var e=el("div","emp");e.textContent="Nobody has chatted since the dock opened.";vpan.appendChild(e)}}
+  // ---------- regulars: remembered across streams (localStorage cc_dock_seen) ----------
+  var GAP=3*3600000,DAY=86400000;
+  var SINCE=Date.now();
+  function seenLoad(){try{SEEN=JSON.parse(localStorage.getItem("cc_dock_seen")||"{}")||{}}catch(e){SEEN={}}
+    try{SINCE=+localStorage.getItem("cc_dock_seen_since")||0;if(!SINCE){SINCE=Date.now();localStorage.setItem("cc_dock_seen_since",String(SINCE))}}catch(e){SINCE=Date.now()}
+    if(cfg.demo)SINCE=Date.now()-200*DAY;
+    if(cfg.demo){var t=Date.now();SEEN={"twitch|morag":{s:23,l:t-2*DAY,f:t-120*DAY},"twitch|nightowltv":{s:6,l:t-23*DAY,f:t-90*DAY},"kick|pixelpete":{s:9,l:t-3*DAY,f:t-60*DAY},"kick|kezza_plays":{s:3,l:t-1*DAY,f:t-9*DAY}}}}
+  function seenSave(){if(cfg.demo)return;try{var k=Object.keys(SEEN);if(k.length>4000){k.sort(function(a,b){return SEEN[a].l-SEEN[b].l});k.slice(0,k.length-3500).forEach(function(x){delete SEEN[x]})}
+    localStorage.setItem("cc_dock_seen",JSON.stringify(SEEN))}catch(e){}}
+  function seenTag(o,prev,first){
+    if(!o||o.s<=1)return first?{c:"new",t:"First time",x:"First message in your chat"}:o&&o.s===1&&!prev&&Date.now()-SINCE>14*DAY?{c:"new",t:"New here",x:"First time the dock has seen them"}:null;
+    var gap=prev?Date.now()-prev:0;
+    if(gap>=7*DAY){var w=Math.round(gap/(7*DAY));return {c:"back",t:gap>=14*DAY?"Back after "+w+" weeks":"Back after "+Math.round(gap/DAY)+" days",x:o.s+" streams"}}
+    if(o.s>=5)return {c:"reg",t:"Regular · "+o.s+" streams",x:"Seen in "+o.s+" streams"};
+    return {c:"back",t:o.s+" streams",x:"Seen in "+o.s+" streams"}}
+  function seenHit(x){if(BOTS.indexOf(x.login)>=0||/bot$/.test(x.login)||x.internal)return null;
+    var k=x.src+"|"+x.login,o=SEEN[k],now=Date.now(),prev=0;
+    if(!o){o=SEEN[k]={s:1,l:now,f:now}}else{prev=o.l;if(now-o.l>GAP){o.s++}o.l=now}
+    o.n=x.name;seenSave();var tg=seenTag(o,prev&&now-prev>GAP?prev:0,firstMsg(x.d));if(tg)tg.o=o;return tg}
+  // ---------- questions inbox (localStorage cc_dock_q) ----------
+  function isQ(t){t=String(t||"").trim();if(t.length<6||t[0]==="!"||/^https?:\/\//i.test(t))return false;return /^q[:\-]\s*\S/i.test(t)||(/\?/.test(t)&&/[a-z]{2,}.*\?/i.test(t))}
+  function qLoad(){if(cfg.demo){QS=[];return}try{QS=(JSON.parse(localStorage.getItem("cc_dock_q")||"[]")||[]).filter(function(q){return Date.now()-q.t<12*3600000})}catch(e){QS=[]}qBadge()}
+  function qSave(){if(cfg.demo)return;try{localStorage.setItem("cc_dock_q",JSON.stringify(QS.slice(-60).map(function(q){return {t:q.t,done:q.done,x:{src:q.x.src,name:q.x.name,login:q.x.login,text:q.x.text,color:q.x.color,badges:q.x.badges,avatar:q.x.avatar,d:{parts:q.x.d&&q.x.d.parts,emotes:q.x.d&&q.x.d.emotes}}}})))}catch(e){}}
+  function qBadge(){if(!qBtn)return;var n=QS.filter(function(q){return !q.done}).length,b=qBtn.querySelector(".qn");b.textContent=n;b.hidden=!n}
+  function qAdd(x,m){QS.push({t:Date.now(),done:false,x:x,m:m});if(QS.length>60)QS.shift();qSave();qBadge();if(qpan&&!qpan.hidden)drawQs()}
+  function drawQs(){if(!qpan)return;qpan.innerHTML="";var open=QS.filter(function(q){return !q.done}).length;
+    var top=el("div","qtop"),sp=el("span");sp.textContent=QS.length?open+" waiting · newest first":"";top.appendChild(sp);
+    if(QS.some(function(q){return q.done})){var cb=el("button");cb.type="button";cb.textContent="Clear answered";cb.addEventListener("click",function(){QS=QS.filter(function(q){return !q.done});qSave();qBadge();drawQs()});top.appendChild(cb)}
+    if(QS.length){var ca=el("button");ca.type="button";ca.textContent="Clear all";ca.addEventListener("click",function(){QS=[];qSave();qBadge();drawQs()});top.appendChild(ca)}
+    qpan.appendChild(top);
+    if(!QS.length){var e=el("div","emp");e.textContent="No questions yet. Messages with a question mark, or starting with Q:, land here.";qpan.appendChild(e);return}
+    QS.slice().sort(function(a,b){return (a.done-b.done)||(b.t-a.t)}).forEach(function(q){
+      var it=el("div","qi"+(q.done?" done":"")),h=el("div","qh");h.appendChild(pfEl(q.x.src));var b=el("b");b.textContent=q.x.name;
+      if(/^#?[0-9a-fA-F]{6}$/.test(q.x.color||""))b.style.color=q.x.color[0]==="#"?q.x.color:"#"+q.x.color;h.appendChild(b);
+      var tm=el("time"),d=new Date(q.t);tm.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);h.appendChild(tm);it.appendChild(h);
+      b.addEventListener("click",function(e){e.stopPropagation();var hh=HIST[q.x.src+"|"+q.x.login];var mm=q.m||(hh&&hh.el);if(openCard&&mm)openCard(mm,b)});
+      var tx=el("div","qt");tx.appendChild(body(q.x.d||{},q.x.text));it.appendChild(tx);
+      var a=el("div","qa");
+      var on=el("button","on");on.type="button";on.textContent="Show on stream";on.addEventListener("click",function(e){e.stopPropagation();if(featFn)featFn(q.x,{})});a.appendChild(on);
+      var ok=el("button","ok");ok.type="button";ok.textContent=q.done?"✓ Answered":"Mark answered";ok.addEventListener("click",function(e){e.stopPropagation();q.done=!q.done;qSave();qBadge();drawQs()});a.appendChild(ok);
+      it.appendChild(a);qpan.appendChild(it)})}
   function showOnst(x){if(!onst)return;clearTimeout(onT);if(!x){onst.hidden=true;return}
     var ot=onst.querySelector(".ot");ot.innerHTML="";var b=el("b");b.textContent=x.name+":";ot.appendChild(b);ot.appendChild(document.createTextNode(x.text));onst.hidden=false;
     onT=setTimeout(function(){onst.hidden=true},cfg.ft*1000)}
@@ -1027,17 +1094,21 @@ function overlay(){
     document.body.appendChild(bar);
     dtop=el("div","dtop");document.body.appendChild(dtop);
     strip=el("div","stats");strip.hidden=true;dtop.appendChild(strip);
-    var tl=el("div","dtl");tl.innerHTML='<div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" placeholder="Search chat" aria-label="Search chat" autocomplete="off"><button type="button" class="qx" aria-label="Clear search" hidden>×</button></div><button type="button" class="vb" aria-pressed="false" title="Everyone who has chatted since the dock opened">Viewers<b>0</b></button>';
+    var tl=el("div","dtl");tl.innerHTML='<div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" placeholder="Search chat" aria-label="Search chat" autocomplete="off"><button type="button" class="qx" aria-label="Clear search" hidden>×</button></div><button type="button" class="vb" aria-pressed="false" title="Everyone who has chatted since the dock opened">Viewers<b>0</b></button><button type="button" class="vb qb" aria-pressed="false" title="Questions from chat: messages with a ? or starting with Q:">Questions<span class="qn" hidden>0</span></button>';
     dtop.appendChild(tl);
-    var qIn=tl.querySelector("input"),qx=tl.querySelector(".qx");vBtn=tl.querySelector(".vb");
+    var qIn=tl.querySelector("input"),qx=tl.querySelector(".qx");vBtn=tl.querySelector(".vb:not(.qb)");qBtn=tl.querySelector(".qb");
     qIn.addEventListener("input",function(){qv=qIn.value.trim().toLowerCase();qx.hidden=!qv;searchAll()});
     qx.addEventListener("click",function(){qIn.value="";qv="";qx.hidden=true;searchAll();qIn.focus()});
     qIn.addEventListener("keydown",function(e){if(e.key==="Escape"){qIn.value="";qv="";qx.hidden=true;searchAll()}});
     onst=el("div","onst");onst.hidden=true;onst.innerHTML='<span class="lv"><i></i>On stream</span><span class="ot"></span><button type="button">Clear</button>';dtop.appendChild(onst);
     onst.querySelector("button").addEventListener("click",function(){if(featFn)featFn(null,null)});
     vpan=el("div","vpan");vpan.hidden=true;document.body.appendChild(vpan);
-    vBtn.addEventListener("click",function(){vpan.hidden=!vpan.hidden;vBtn.setAttribute("aria-pressed",!vpan.hidden);if(!vpan.hidden)drawViewers()});
-    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!vpan.hidden&&(!menu||menu.hidden)){vpan.hidden=true;vBtn.setAttribute("aria-pressed","false")}});
+    qpan=el("div","vpan qpan");qpan.hidden=true;document.body.appendChild(qpan);
+    function panel(which){var showV=which==="v"&&vpan.hidden,showQ=which==="q"&&qpan.hidden;vpan.hidden=!showV;qpan.hidden=!showQ;
+      vBtn.setAttribute("aria-pressed",showV);qBtn.setAttribute("aria-pressed",showQ);if(showV)drawViewers();if(showQ)drawQs()}
+    vBtn.addEventListener("click",function(){panel("v")});qBtn.addEventListener("click",function(){panel("q")});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&(!vpan.hidden||!qpan.hidden)&&(!menu||menu.hidden)){vpan.hidden=qpan.hidden=true;vBtn.setAttribute("aria-pressed","false");qBtn.setAttribute("aria-pressed","false")}});
+    seenLoad();qLoad();
     if(window.ResizeObserver)new ResizeObserver(fitTop).observe(dtop);
     // activity panel, shown when the dock is split
     act=el("div","act");act.innerHTML='<div class="ahd"><span>Activity</span><button type="button" class="clr">Clear</button></div><div class="alist"></div><div class="grip" title="Drag to resize"></div>';
@@ -1090,6 +1161,8 @@ function overlay(){
       menu.innerHTML="";var h=el("div","mh");h.appendChild(pfEl(p));var b=el("b");b.textContent=info.name;h.appendChild(b);menu.appendChild(h);
       var hs=HIST[p+"|"+info.user.toLowerCase()]||HIST[p+"|"+m.dataset.u]||{n:0,first:false,msgs:[]},vi=el("div","vi");
       if(hs.first){var f=el("span","ft");f.textContent="First time chatter";vi.appendChild(f)}
+      else if(hs.rg){var g=el("span","rg "+hs.rg.c);g.textContent=hs.rg.t;vi.appendChild(g)}
+      var so=SEEN[p+"|"+m.dataset.u];if(so&&so.s>1){var sx=el("span");sx.textContent="Seen in "+so.s+" streams since "+new Date(so.f).toLocaleDateString(undefined,{day:"numeric",month:"short"});vi.appendChild(sx)}
       var nn=el("span");nn.textContent=hs.n===1?"1 message since the dock opened":hs.n+" messages since the dock opened";vi.appendChild(nn);menu.appendChild(vi);
       if(hs.msgs.length>1){var hl=el("div","hist");hs.msgs.slice(-8).forEach(function(r){var ln=el("div"),tm=el("time"),d=new Date(r.t);tm.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);ln.appendChild(tm);ln.appendChild(body(r.x.d,r.x.text));hl.appendChild(ln)});menu.appendChild(hl);setTimeout(function(){hl.scrollTop=hl.scrollHeight},0)}
       if(m._x)menu.appendChild(btn("Show this message on stream","row pri",function(){feat(m._x,info)}));
