@@ -1,4 +1,4 @@
-/* itsCRA1G hub: shared profile. (c) 2026 itsCRA1G, see /terms/
+/* itsCRA1G hub: shared profile. (c) 2025 itsCRA1G, see /terms/
    One profile (name, colour, socials, Streamer.bot address) saved once in this browser
    and used by every tool's setup page. Overlays in OBS never read it: they keep using
    their own links. */
