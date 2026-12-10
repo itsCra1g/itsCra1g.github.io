@@ -1,4 +1,4 @@
-// Trivia Timer for Streamer.bot, free from itsCRA1G (itscra1g.github.io/trivia)
+// Trivia Timer for Streamer.bot, free from itsCRA1G (itscra1g.com/trivia)
 // Started by the Trivia action: gives a hint, then reveals the answer if nobody gets it.
 using System;
 using System.Text;

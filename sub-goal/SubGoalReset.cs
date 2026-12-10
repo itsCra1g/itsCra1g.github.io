@@ -1,4 +1,4 @@
-// Sub Goal reset for Streamer.bot, free from itsCRA1G (itscra1g.github.io/sub-goal)
+// Sub Goal reset for Streamer.bot, free from itsCRA1G (itscra1g.com/sub-goal)
 // Give this action Stream Offline AND Stream Online triggers for each platform you stream on
 // (on YouTube: Broadcast Ended and Broadcast Started).
 // The count goes back to 0 when you start a new stream, but not when your stream drops and comes back

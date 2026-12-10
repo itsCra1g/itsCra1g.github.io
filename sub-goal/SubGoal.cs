@@ -1,4 +1,4 @@
-// Sub Goal for Streamer.bot, free from itsCRA1G (itscra1g.github.io/sub-goal)
+// Sub Goal for Streamer.bot, free from itsCRA1G (itscra1g.com/sub-goal)
 // Counts Twitch and Kick subs and YouTube members for the Sub Goal overlay, and handles the chat commands.
 // v2 (Nov 2026): counts Twitch gift bombs. v3 (Dec 2026): YouTube members, milestones and gifted memberships.
 using System;

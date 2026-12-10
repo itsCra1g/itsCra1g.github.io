@@ -1,4 +1,4 @@
-// Poll for Streamer.bot, free from itsCRA1G (itscra1g.github.io/poll)
+// Poll for Streamer.bot, free from itsCRA1G (itscra1g.com/poll)
 // One poll for Twitch, Kick and YouTube chat together. Viewers vote by typing the option's number.
 // Works with the "Poll Timer" action (closes the poll when time's up) and the Poll overlay.
 using System;

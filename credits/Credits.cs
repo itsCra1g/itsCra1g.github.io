@@ -1,4 +1,4 @@
-// Credits for Streamer.bot, free from itsCRA1G (itscra1g.github.io/credits)
+// Credits for Streamer.bot, free from itsCRA1G (itscra1g.com/credits)
 // Collects everyone who took part this stream, and hands the list to the Credits overlay.
 // v2 (Nov 2026): counts Twitch gift bombs, and keeps the list when the stream drops and comes back.
 // v3 (Dec 2026): YouTube chatters, subscribers, members, gifted memberships and Super Chats.

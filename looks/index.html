@@ -9,8 +9,8 @@
 <meta property="og:description" content="Eight free webcam looks for OBS. Try them on your own camera first, then download. Free, by itsCRA1G.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itsCRA1G">
-<meta property="og:url" content="https://itscra1g.github.io/looks/">
-<meta property="og:image" content="https://itscra1g.github.io/looks/img/og.png">
+<meta property="og:url" content="https://itscra1g.com/looks/">
+<meta property="og:image" content="https://itscra1g.com/looks/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -228,7 +228,7 @@ footer{border-top:1px solid var(--edge);padding-block:28px 40px;font-size:13.5px
   </section>
 </main>
 
-<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Not affiliated with OBS Project. &copy; 2025 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
+<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.com</a>. Not affiliated with OBS Project. &copy; 2025 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
 
 <script>
 (function(){
@@ -289,7 +289,7 @@ var CACHE={};
 function lut(look){if(CACHE[look.id])return CACHE[look.id];var t=new Float32Array(N*N*N*3),i=0,d=N-1;
   for(var b=0;b<N;b++)for(var g=0;g<N;g++)for(var r=0;r<N;r++){var o=look.fn([r/d,g/d,b/d]);t[i++]=cl(o[0]);t[i++]=cl(o[1]);t[i++]=cl(o[2])}
   return CACHE[look.id]=t}
-function cube(look){var t=lut(look),out=['TITLE "itsCRA1G '+look.name+'"','# Webcam Looks by itsCRA1G · itscra1g.github.io/looks','LUT_3D_SIZE '+N,''];
+function cube(look){var t=lut(look),out=['TITLE "itsCRA1G '+look.name+'"','# Webcam Looks by itsCRA1G · itscra1g.com/looks','LUT_3D_SIZE '+N,''];
   for(var i=0;i<t.length;i+=3)out.push(t[i].toFixed(5)+" "+t[i+1].toFixed(5)+" "+t[i+2].toFixed(5));
   return out.join("\n")+"\n"}
 // apply a LUT to image data (trilinear, like OBS)
@@ -420,7 +420,7 @@ function zip(files){var parts=[],central=[],off=0,enc=new TextEncoder();
   var csize=central.reduce(function(a,b){return a+b.length},0);
   var end=new Uint8Array([].concat([0x50,0x4b,5,6],u16(0),u16(0),u16(files.length),u16(files.length),u32(csize),u32(off),u16(0)));
   return new Blob(parts.concat(central,[end]),{type:"application/zip"})}
-var README="Webcam Looks by itsCRA1G\nhttps://itscra1g.github.io/looks/\n\n"+
+var README="Webcam Looks by itsCRA1G\nhttps://itscra1g.com/looks/\n\n"+
  "ADD ONE TO OBS\n1. Keep these files in a folder that won't move.\n2. Right-click your webcam source > Filters.\n3. Effect Filters > + > Apply LUT.\n4. Browse to the .cube file.\n5. Set Amount to about 0.4 to 0.7.\n\n"+
  "WHICH ONE?\n"+LOOKS.map(function(l){return "- "+l.name+": "+l.blurb}).join("\n")+
  "\n\nTip: turn off auto white balance on your camera so it doesn't fight the look.\nFree to use on your stream and in your videos. Please don't sell or re-upload the pack; link to the page instead.\n";

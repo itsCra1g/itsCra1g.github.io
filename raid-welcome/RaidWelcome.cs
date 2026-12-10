@@ -1,4 +1,4 @@
-// Raid Welcome for Streamer.bot, free from itsCRA1G (itscra1g.github.io/raid-welcome)
+// Raid Welcome for Streamer.bot, free from itsCRA1G (itscra1g.com/raid-welcome)
 // Trigger: Twitch > Channel > Raid. Sub-action: Core > C# > Execute C# Code.
 using System;
 

@@ -1,4 +1,4 @@
-// Trivia for Streamer.bot, free from itsCRA1G (itscra1g.github.io/trivia)
+// Trivia for Streamer.bot, free from itsCRA1G (itscra1g.com/trivia)
 // !trivia asks a question and the first right answer in chat wins. Twitch, Kick and YouTube.
 // Works together with the "Trivia Timer" action, which gives the hint and reveals the answer.
 using System;

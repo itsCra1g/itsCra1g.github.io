@@ -9,8 +9,8 @@
 <meta property="og:description" content="The scenes you need, every source in the right order, and the fixes for black screens. Free, by itsCRA1G.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itsCRA1G">
-<meta property="og:url" content="https://itscra1g.github.io/scenes-guide/">
-<meta property="og:image" content="https://itscra1g.github.io/scenes-guide/img/og.png">
+<meta property="og:url" content="https://itscra1g.com/scenes-guide/">
+<meta property="og:image" content="https://itscra1g.com/scenes-guide/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -258,7 +258,7 @@ footer{border-top:1px solid var(--edge);padding-block:28px 40px;font-size:13.5px
   </section>
 </main>
 
-<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Written for OBS Studio 30 to 32; menu names can move between versions. Not affiliated with OBS or Elgato. &copy; 2025 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
+<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.com</a>. Written for OBS Studio 30 to 32; menu names can move between versions. Not affiliated with OBS or Elgato. &copy; 2025 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
 
 <script>
 (function(){
@@ -314,7 +314,7 @@ function render(){
     if(s[3]){var a=document.createElement("a");a.href=s[3];a.textContent=s[3].charAt(0)==="#"?"How →":"Get it →";r.children[2].appendChild(a)}src.appendChild(r)});
   var n=document.createElement("div");n.className="note2";n.textContent=S.sel==="ovl"?"Add this scene into every other scene, at the top of each list.":"Top of the list = in front. Your mic comes from Settings → Audio, so it's in every scene.";src.appendChild(n);
 }
-function text(){var out=["My OBS scenes (from itscra1g.github.io/scenes-guide)",""];list().forEach(function(id){out.push("["+NAMES[id]+"]"+(id==="ovl"?" (shared; add into every scene)":""));scene(id).forEach(function(s){out.push("  - "+s[1]+": "+s[2])});out.push("")});
+function text(){var out=["My OBS scenes (from itscra1g.com/scenes-guide)",""];list().forEach(function(id){out.push("["+NAMES[id]+"]"+(id==="ovl"?" (shared; add into every scene)":""));scene(id).forEach(function(s){out.push("  - "+s[1]+": "+s[2])});out.push("")});
   out.push("Mic: Settings → Audio (global), mute on breaks.");return out.join("\n")}
 function bind(id,key){document.querySelectorAll("#"+id+" input").forEach(function(cb){cb.checked=S[key].indexOf(cb.value)>=0;cb.addEventListener("change",function(){S[key]=Array.from(document.querySelectorAll("#"+id+" input")).filter(function(x){return x.checked}).map(function(x){return x.value});save();render()})})}
 bind("scenes","scenes");bind("ov","ov");

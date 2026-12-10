@@ -1,4 +1,4 @@
-// Poll Timer for Streamer.bot, free from itsCRA1G (itscra1g.github.io/poll)
+// Poll Timer for Streamer.bot, free from itsCRA1G (itscra1g.com/poll)
 // Started by the Poll action. Waits until the poll's time is up, then asks the Poll action to close it.
 using System;
 

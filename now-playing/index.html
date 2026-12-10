@@ -9,8 +9,8 @@
 <meta property="og:description" content="Show the song you're playing on Spotify, on stream. Free, by itsCRA1G.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itsCRA1G">
-<meta property="og:url" content="https://itscra1g.github.io/now-playing/">
-<meta property="og:image" content="https://itscra1g.github.io/now-playing/img/og.png">
+<meta property="og:url" content="https://itscra1g.com/now-playing/">
+<meta property="og:image" content="https://itscra1g.com/now-playing/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -269,7 +269,7 @@ html.dk #dock{display:block}
     <div class="pr"><span id="c">0:00</span><div class="trk"><b id="f"></b></div><span id="d">0:00</span></div>
   </div>
   <span class="eq eqx" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <div class="msg">Now Playing lost its Spotify link.<br>Reconnect at <b>itscra1g.github.io/now-playing</b></div>
+  <div class="msg">Now Playing lost its Spotify link.<br>Reconnect at <b>itscra1g.com/now-playing</b></div>
 </div></div>
 
 <div id="dock"><div class="dk" id="dk">
@@ -419,7 +419,7 @@ html.dk #dock{display:block}
   </section>
 </main>
 
-<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.github.io</a>. Not affiliated with Spotify. &copy; 2025 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
+<footer><div class="wrap">Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. More free tools at <a href="../">itscra1g.com</a>. Not affiliated with Spotify. &copy; 2025 itsCRA1G &middot; <a href="../terms/">Terms of use</a></div></footer>
 </div>
 
 <script>
@@ -610,7 +610,7 @@ function dock(){
     var row=$("dVolRow");row.hidden=!(d&&d.supports_volume!==false&&d.volume_percent!=null);
     if(!row.hidden&&!volBusy&&Date.now()>volT){$("dVol").value=d.volume_percent;$("dVolN").textContent=d.volume_percent+"%"}
   }
-  function lost(){isLost=true;$("dk").classList.add("lost");msg("This dock lost its Spotify link. Make a new dock link at itscra1g.github.io/now-playing and paste it over the old one.")}
+  function lost(){isLost=true;$("dk").classList.add("lost");msg("This dock lost its Spotify link. Make a new dock link at itscra1g.com/now-playing and paste it over the old one.")}
   async function refresh(){
     var cands=[],s=ls(K);if(s)cands.push(s);if(rtL&&rtL!==s)cands.push(rtL);
     for(var i=0;i<cands.length;i++){
