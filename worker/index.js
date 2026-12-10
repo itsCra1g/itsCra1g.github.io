@@ -105,13 +105,15 @@ async function live(env) {
   return out;
 }
 
-// ---- /api/clips: most-viewed clips from the last 60 days, newest stream first if few
+// ---- /api/clips: most-viewed clips from the last 60 days, or all-time if there are fewer than 3
 async function clips(env) {
   const u = await twitchGet(env, "users?login=" + CHANNEL);
   const id = u.data && u.data[0] && u.data[0].id;
   if (!id) return { clips: [] };
-  const since = new Date(Date.now() - 60 * 864e5).toISOString();
-  const c = await twitchGet(env, "clips?broadcaster_id=" + id + "&first=12&started_at=" + encodeURIComponent(since));
+  // Twitch only looks one week past started_at unless ended_at is given too.
+  const since = new Date(Date.now() - 60 * 864e5).toISOString(), now = new Date().toISOString();
+  let c = await twitchGet(env, "clips?broadcaster_id=" + id + "&first=20&started_at=" + encodeURIComponent(since) + "&ended_at=" + encodeURIComponent(now));
+  if ((c.data || []).length < 3) c = await twitchGet(env, "clips?broadcaster_id=" + id + "&first=20");   // not many lately: use the all-time favourites
   const list = (c.data || [])
     .sort((a, b) => (b.view_count || 0) - (a.view_count || 0))
     .slice(0, 6)
