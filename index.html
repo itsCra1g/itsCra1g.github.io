@@ -57,7 +57,9 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;color:var(--fg);text-wrap:
 .btn:hover{transform:translateY(-1px);border-color:var(--c,var(--acc))}
 .btn svg{width:19px;height:19px;fill:var(--c,#fff)}
 .hero .btn.pri{background:var(--tw);border-color:var(--tw);--c:#fff}
-.player{aspect-ratio:16/9;max-width:100%;border-radius:18px;border:3px solid #000;background:#000;position:relative;overflow:hidden;box-shadow:10px 10px 0 #000}
+.btn .lv{display:none;margin-left:4px;font:800 10.5px Inter,sans-serif;letter-spacing:1px;background:var(--live);color:#fff;border-radius:6px;padding:3px 6px}
+.btn.is-live .lv{display:inline-block}
+.player{aspect-ratio:16/9;max-width:100%;border-radius:18px;border:3px solid #000;background:#000;position:relative;overflow:hidden}
 .player .tw,.player .tw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
 .player .cover{position:absolute;inset:0;background:#000;transition:opacity .4s;z-index:2;border-radius:inherit}
 .player.live .cover{opacity:0;pointer-events:none}
@@ -112,6 +114,7 @@ section + section{border-top:1px solid var(--edge)}
 .clip .th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .clip:hover .th img{transform:scale(1.03)}
 .clip:hover{border-color:var(--lime)}
+.clip .th em{position:absolute;right:10px;bottom:10px;font:600 12px Inter,sans-serif;font-style:normal;background:rgba(0,0,0,.75);padding:3px 7px;border-radius:6px;color:#fff}
 .clip .cat{display:block;font:700 11px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
 .clip .th svg{width:46px;height:46px;fill:rgba(255,255,255,.85)}
 .clip .th em{position:absolute;right:10px;bottom:10px;font:600 12px Inter,sans-serif;font-style:normal;background:rgba(0,0,0,.7);padding:3px 7px;border-radius:6px;color:var(--fg)}
@@ -180,8 +183,8 @@ footer a{color:var(--mute)}
     <h1 class="disp">Streamer from Scotland.</h1>
     <p class="sub">I'm Craig, streaming as itsCRA1G. Warzone most nights from 8pm UK on Twitch and Kick, with a community called The Corporation, and free tools I build for other streamers.</p>
     <div class="cta">
-      <a class="btn pri" href="https://twitch.tv/itscra1g"><svg viewBox="0 0 24 24"><path d="M4 2 2.5 6v14h5v2.5h2.8L13 20h4l4.5-4.5V2H4Zm15.5 12.6L17 17h-4.5L10 19.5V17H6V4h13.5v10.6ZM15 7.5h2v6h-2v-6Zm-5 0h2v6h-2v-6Z"/></svg>Watch on Twitch</a>
-      <a class="btn" style="--c:var(--kk)" href="https://kick.com/itscra1g"><svg viewBox="0 0 24 24"><path d="M3 3h6v5h2V6h2V3h7v6h-2v2h-2v2h2v2h2v6h-7v-3h-2v-2H9v5H3V3Z"/></svg>Watch on Kick</a>
+      <a class="btn pri" id="btnTw" href="https://twitch.tv/itscra1g"><svg viewBox="0 0 24 24"><path d="M4 2 2.5 6v14h5v2.5h2.8L13 20h4l4.5-4.5V2H4Zm15.5 12.6L17 17h-4.5L10 19.5V17H6V4h13.5v10.6ZM15 7.5h2v6h-2v-6Zm-5 0h2v6h-2v-6Z"/></svg>Watch on Twitch<span class="lv">LIVE</span></a>
+      <a class="btn" id="btnKk" style="--c:var(--kk)" href="https://kick.com/itscra1g"><svg viewBox="0 0 24 24"><path d="M3 3h6v5h2V6h2V3h7v6h-2v2h-2v2h2v2h2v6h-7v-3h-2v-2H9v5H3V3Z"/></svg>Watch on Kick<span class="lv">LIVE</span></a>
       <a class="btn" style="--c:#5865F2" href="https://discord.gg/MpxH5wesAD"><svg viewBox="0 0 24 24"><path d="M19.3 5.3A16.5 16.5 0 0 0 15.2 4l-.5 1a15 15 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.8a16.6 16.6 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.9l.4-.3a11.8 11.8 0 0 0 11 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.4-.7-8.2-3-11.5ZM8.7 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Join the Discord</a>
     </div>
   </div>
@@ -209,6 +212,11 @@ footer a{color:var(--mute)}
   <div class="sh"><div><div class="eyebrow">Schedule</div><h2>When I'm live</h2><p>Monday, Wednesday and Friday, 8pm to 11pm UK time. <span id="yourTime"></span></p></div></div>
   <div class="week" id="week"></div>
   <div class="zones" id="zones"></div>
+</div></section>
+
+<section id="clips" hidden><div class="in">
+  <div class="sh"><div><div class="eyebrow">Highlights</div><h2>Latest clips</h2><p>The most-watched moments from recent streams.</p></div><a class="more" href="https://www.twitch.tv/itscra1g/clips?filter=clips&amp;range=30d">All clips →</a></div>
+  <div class="clips" id="clipGrid"></div>
 </div></section>
 
 <section id="blog"><div class="in">
@@ -305,6 +313,33 @@ function live(on){var box=document.getElementById("player"),st=document.getEleme
 pl.addEventListener(Twitch.Player.ONLINE,function(){live(true)});
 pl.addEventListener(Twitch.Player.OFFLINE,function(){live(false)});
 }catch(e){}
+})();
+</script>
+<script>
+/* Real live status for Twitch and Kick, and the latest clips, from itscra1g.com/api */
+(function(){
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function n(v){return (+v||0).toLocaleString("en-GB")}
+function check(){
+  fetch("/api/live",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+    var tw=d.twitch&&d.twitch.live,kk=d.kick&&d.kick.live;
+    el("btnTw").classList.toggle("is-live",!!tw);el("btnKk").classList.toggle("is-live",!!kk);
+    if(tw){var pb=el("player");if(pb)pb.classList.add("live")}
+    if(!tw&&!kk)return;
+    var where=tw&&kk?"Twitch and Kick":tw?"Twitch":"Kick",v=(tw?d.twitch.viewers:0)+(kk?d.kick.viewers:0);
+    var st=el("status"),t=el("statusT");st.classList.add("on");
+    t.textContent="Live now on "+where+(v?" · "+n(v)+" watching":"");
+    var nl=el("nextL");if(nl)nl.innerHTML="Live now: <b>"+esc((tw?d.twitch.title:d.kick.title)||"come say hi in chat")+"</b>";
+    if(!tw&&kk){var c=el("cover");if(c){var b=c.querySelector(".off b"),s=c.querySelector(".off span");if(b)b.textContent="Live on Kick now";if(s)s.innerHTML='<a href="https://kick.com/itscra1g" style="color:var(--lime)">Watch on Kick →</a>'}}
+  }).catch(function(){})}
+check();setInterval(check,90000);
+fetch("/api/clips").then(function(r){return r.json()}).then(function(d){
+  var list=(d&&d.clips)||[];if(list.length<3)return;
+  el("clipGrid").innerHTML=list.slice(0,3).map(function(c){
+    var m=Math.floor((c.duration||0)/60),s=Math.round((c.duration||0)%60);
+    return '<a class="clip" href="'+esc(c.url)+'" target="_blank" rel="noopener"><div class="th"><img src="'+esc(c.thumb)+'" alt="" loading="lazy"><em>'+m+':'+(s<10?"0":"")+s+'</em></div><div class="tx"><span class="cat">'+n(c.views)+' views</span><b>'+esc(c.title)+'</b></div></a>'}).join("");
+  el("clips").hidden=false}).catch(function(){});
 })();
 </script>
 </body>
