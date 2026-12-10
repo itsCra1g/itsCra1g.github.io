@@ -94,7 +94,7 @@ summary{cursor:pointer;font-weight:600;color:var(--fg);font-size:14px}
 .copy{display:flex;gap:8px;align-items:stretch;max-width:46em;margin:10px 0 16px}
 .copy input{flex:1;min-width:0;font:14px var(--mono);color:var(--fg);background:var(--tile);border:1px solid var(--edge2);border-radius:10px;padding:11px 12px}
 .code{background:var(--tile);border:1px solid var(--edge);border-radius:14px;margin:12px 0 18px}
-.code .top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--edge)}
+.code .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--edge)}
 .code .top span{font:600 13px var(--mono);color:var(--mute);margin-right:auto}
 .code pre{margin:0;padding:16px;overflow:auto;max-height:420px;font:13px/1.55 var(--mono);color:var(--body)}
 .code .c{color:#6B7689}.code .s{color:#3DDC97}
@@ -160,6 +160,7 @@ ping=Date.now();try{osend(JSON.stringify({request:"GetInfo",id:"keepalive"}))}ca
 ws.addEventListener("close",function(){clearInterval(t);for(var k in pend)clearTimeout(pend[k].t);pend={}});return ws}
 K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;window.WebSocket=K})();</script>
 <script src="../hub.js?v=1"></script>
+<script src="../mobile-tables.js?v=3" defer></script>
 </head>
 <body>
 <div id="ovr"><div id="cr" class="cr classic"><div class="bgx"></div><div class="roll" id="roll"></div><div class="fin" id="fin"></div></div></div>

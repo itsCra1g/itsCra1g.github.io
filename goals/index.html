@@ -161,6 +161,7 @@ ping=Date.now();try{osend(JSON.stringify({request:"GetInfo",id:"keepalive"}))}ca
 ws.addEventListener("close",function(){clearInterval(t);for(var k in pend)clearTimeout(pend[k].t);pend={}});return ws}
 K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;window.WebSocket=K})();</script>
 <script src="../hub.js?v=1"></script>
+<script src="../mobile-tables.js?v=3" defer></script>
 </head>
 <body>
 <div id="ovr"></div>

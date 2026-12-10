@@ -69,7 +69,7 @@ code{font:14px var(--mono);color:var(--fg);background:var(--tile2);border:1px so
 .note{background:var(--tile);border:1px solid var(--edge);border-left:3px solid var(--acc);border-radius:12px;padding:12px 14px;margin:14px 0;max-width:46em;font-size:15px}
 .note.warn{border-left-color:var(--warn)}
 .code{background:var(--tile);border:1px solid var(--edge);border-radius:14px;margin:12px 0 18px}
-.code .top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--edge)}
+.code .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--edge)}
 .code .top span{font:600 13px var(--mono);color:var(--mute);margin-right:auto}
 .code pre.imp{white-space:pre-wrap;word-break:break-all;max-height:140px;font-size:12px;color:var(--mute)}
 details.manual{max-width:none;margin-top:26px;border:1px solid var(--edge);border-radius:14px;padding:14px 18px;background:var(--tile)}
@@ -161,6 +161,7 @@ ping=Date.now();try{osend(JSON.stringify({request:"GetInfo",id:"keepalive"}))}ca
 ws.addEventListener("close",function(){clearInterval(t);for(var k in pend)clearTimeout(pend[k].t);pend={}});return ws}
 K.prototype=W.prototype;K.CONNECTING=0;K.OPEN=1;K.CLOSING=2;K.CLOSED=3;K.__ka=1;window.WebSocket=K})();</script>
 <script src="../hub.js?v=1"></script>
+<script src="../mobile-tables.js?v=3" defer></script>
 </head>
 <body>
 <div id="ovr"><div id="sg" class="sg l-bar off">
