@@ -5,10 +5,10 @@
 var LINKS={
   twitch:   "https://twitch.tv/itscra1g",
   kick:     "https://kick.com/itscra1g",
-  youtube:  "",
-  tiktok:   "",
-  discord:  "",
-  x:        "",
+  youtube:  "https://www.youtube.com/@ItsCra1g",
+  tiktok:   "https://www.tiktok.com/@itscra1g",
+  discord:  "https://discord.gg/MpxH5wesAD",
+  x:        "https://x.com/ItsCra1gtv",
   instagram:"",
   kofi:     "https://ko-fi.com/itscra1g"
 };

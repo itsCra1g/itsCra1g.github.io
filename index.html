@@ -3,197 +3,308 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>itsCRA1G: free tools for streamers</title>
-<meta name="description" content="Free tools and resources for streamers by itsCRA1G: guides for new streamers, tools, OBS overlays, Streamer.bot actions and Stream Deck plugins.">
-<meta property="og:title" content="itsCRA1G: free tools for streamers">
-<meta property="og:description" content="Guides, tools, OBS overlays, Streamer.bot actions and Stream Deck plugins for streamers. Free.">
+<title>itsCRA1G: streamer from Scotland</title>
+<meta name="description" content="itsCRA1G streams on Twitch and Kick from Scotland, Monday, Wednesday and Friday from 8pm UK. Join The Corporation, read the blog, and grab free tools for your own streams.">
+<meta property="og:title" content="itsCRA1G: streamer from Scotland">
+<meta property="og:description" content="Live on Twitch and Kick, Monday, Wednesday and Friday from 8pm UK. Blog, community and free tools for streamers.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itsCRA1G">
 <meta property="og:url" content="https://itscra1g.com/">
-<meta property="og:image" content="https://itscra1g.com/img/og.png">
+<meta property="og:image" content="https://itscra1g.com/img/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="pilot-logo.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#C6FF00">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#000;--tile:#0B0C0F;--tile2:#111318;--edge:#1C2028;--edge2:#2A303B;--fg:#E8ECF2;--body:#C3CAD5;--mute:#8A94A6;--acc:#4DA3FF;--acc-soft:rgba(77,163,255,.14);color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 Inter,system-ui,sans-serif}
+:root{--bg:#000;--tile:#0C0C0C;--tile2:#141414;--edge:#1F1F1F;--edge2:#2E2E2E;--fg:#FFFFFF;--body:#C9C9C9;--mute:#8C8C8C;--acc:#C6FF00;--lime:#C6FF00;--blue:#4DA3FF;--acc-soft:rgba(198,255,0,.12);--tw:#9146FF;--kk:#53FC18;--live:#FF3B3B;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 Inter,system-ui,sans-serif}
 a{color:var(--acc)}
-.wrap{max-width:980px;margin:0 auto;padding:72px max(20px,env(safe-area-inset-right,0px)) 60px max(20px,env(safe-area-inset-left,0px))}
-.eyebrow{font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--acc)}
-h1{font:700 clamp(36px,6vw,56px)/1.05 "Space Grotesk",Inter,sans-serif;color:var(--fg);margin:10px 0 14px;text-wrap:balance}
-.lead{font-size:18px;max-width:34em;margin:0 0 20px}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-.jump a{font-size:13px;font-weight:600;color:var(--fg);background:var(--tile);border:1px solid var(--edge);padding:6px 12px;border-radius:999px;text-decoration:none}
-.jump a:hover{border-color:var(--acc)}
-section{margin-top:52px}
-.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--edge);padding-bottom:10px;margin-bottom:16px}
-h2{font:700 24px "Space Grotesk",Inter,sans-serif;color:var(--fg);margin:0}
-.sh span{font-size:13px;color:var(--mute)}
-.sbhint{margin:-6px 0 16px;font-size:14px;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.card{display:flex;gap:16px;align-items:center;background:var(--tile);border:1px solid var(--edge);border-radius:20px;padding:18px;color:inherit;text-decoration:none;min-width:0}
-a.card:hover{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc-soft),0 20px 50px -30px var(--acc)}
-.card img{width:72px;height:72px;flex:0 0 auto;border-radius:16px}
-.card h3{font:700 20px "Space Grotesk",Inter,sans-serif;color:var(--fg);margin:0 0 2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.card p{margin:0;font-size:14px}
-.badge{font:700 10.5px Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--acc);background:var(--acc-soft);border-radius:6px;padding:2px 6px}
-.badge.new{color:#000;background:var(--acc)}
-.soon{opacity:.6}
-.empty{background:transparent;border-style:dashed}
-.ico{width:72px;height:72px;flex:0 0 auto;border-radius:16px;background:var(--tile2);border:1px solid var(--edge2);display:grid;place-items:center;font:700 22px "Space Grotesk",sans-serif;color:var(--acc)}
-.start{display:flex;gap:20px;align-items:center;margin-top:28px;padding:22px;border-radius:22px;border:1px solid var(--acc);background:linear-gradient(120deg,rgba(77,163,255,.16),var(--tile) 60%);color:inherit;text-decoration:none;box-shadow:0 20px 60px -35px var(--acc)}
-.start:hover{box-shadow:0 0 0 1px var(--acc),0 24px 70px -30px var(--acc)}
-.start img{width:88px;height:88px;border-radius:18px;flex:0 0 auto}
-.start h2{font-size:30px;margin:6px 0 4px}
-.start p{margin:0;font-size:15px;max-width:40em}
-.start .arr{margin-left:auto;font:700 30px "Space Grotesk",sans-serif;color:var(--acc);padding-left:8px}
-@media (max-width:560px){.start{flex-direction:column;align-items:flex-start}.start .arr{display:none}}
-.helpers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 26px}
-.helper{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;border:1px solid var(--edge);background:var(--tile);color:inherit;text-decoration:none;min-width:0;transition:border-color .15s,background .15s}
-.helper:hover{border-color:var(--edge2);background:var(--tile2)}
-.helper img{width:48px;height:48px;border-radius:12px;flex:0 0 auto}
-.helper b{display:block;font:700 16px "Space Grotesk",Inter,sans-serif;color:var(--fg);margin-bottom:2px}
-.helper span{display:block;font-size:13.5px;color:var(--mute);line-height:1.4}
-.helper .go{margin-left:auto;font:700 20px "Space Grotesk",sans-serif;color:var(--acc);padding-left:6px}
-@media (max-width:640px){.helpers{grid-template-columns:1fr}}
-.tools-bar{margin-top:30px;display:flex;flex-direction:column;gap:12px}
-.find{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.find input{flex:1 1 260px;min-width:0;font:500 15px Inter,sans-serif;color:var(--fg);background:var(--tile);border:1px solid var(--edge2);border-radius:12px;padding:11px 14px}
-.find input:focus{outline:none;border-color:var(--acc)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{font:600 13px Inter,sans-serif;color:var(--body);background:var(--tile);border:1px solid var(--edge2);border-radius:999px;padding:6px 12px;cursor:pointer}
-.chips button[aria-pressed=true]{color:#000;background:var(--acc);border-color:var(--acc)}
-.nores{display:none;margin-top:28px;color:var(--mute)}
-.card .sbt{font:700 10px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#C9A7FF;background:rgba(169,112,255,.16);border-radius:6px;padding:2px 6px}
-.fbintro{margin:0 0 16px;max-width:46em}
-.tally{background:var(--tile);border:1px solid var(--edge);border-radius:20px;padding:18px 18px 6px;max-width:46em;overflow:hidden}
-.tally iframe{display:block;border:0;width:100%;min-height:300px}
-.fbalt{font-size:14px;color:var(--mute);margin:12px 0 0}
-footer{margin-top:56px;font-size:13.5px;color:var(--mute)}
+.in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;color:var(--fg);text-wrap:balance}
+.disp{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px}
+.eyebrow{font:700 12px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--acc)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:var(--lime);border-bottom:2px solid #000}
+.nav .in{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px "Space Grotesk",sans-serif;color:var(--fg);text-decoration:none;letter-spacing:.2px}
+.brand img{height:40px;width:auto;display:block}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{color:#000;text-decoration:none;font:600 14px Inter,sans-serif;padding:8px 12px;border-radius:10px}
+.links a:hover{background:rgba(0,0,0,.08)}
+.links a.tl{color:var(--lime);background:#000}
+@media (max-width:760px){.links a:not(.tl){display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--lime);color:#000}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:72px 80px;position:relative}
+@media (max-width:900px){.hero .in{grid-template-columns:1fr;gap:36px;padding-block:44px 56px}}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border-radius:999px;background:#000;font:600 13.5px Inter,sans-serif;color:#fff}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.status.on i{background:var(--live);box-shadow:0 0 0 0 rgba(255,59,59,.6);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 9px rgba(255,59,59,0)}100%{box-shadow:0 0 0 0 rgba(255,59,59,0)}}
+.hero .wm{display:block;width:min(100%,520px);height:auto;margin:22px 0 10px -6px}
+.hero h1{font-size:clamp(34px,4.4vw,54px);line-height:1;margin:6px 0 16px;color:#000}
+.hero p.sub{font-size:18px;max-width:31em;margin:0 0 28px;color:#111}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:14px;font:700 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--edge2);color:var(--fg);background:var(--tile2);transition:transform .15s,border-color .15s}
+.hero .btn{background:#000;border-color:#000;color:#fff}
+.hero .btn:hover{border-color:#000;box-shadow:4px 4px 0 rgba(0,0,0,.25)}
+.btn:hover{transform:translateY(-1px);border-color:var(--c,var(--acc))}
+.btn svg{width:19px;height:19px;fill:var(--c,#fff)}
+.hero .btn.pri{background:var(--tw);border-color:var(--tw);--c:#fff}
+.player{aspect-ratio:16/9;max-width:100%;border-radius:18px;border:3px solid #000;background:#000;position:relative;overflow:hidden;box-shadow:10px 10px 0 #000}
+.player .tw,.player .tw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .cover{position:absolute;inset:0;background:#000;transition:opacity .4s}
+.player.live .cover{opacity:0;pointer-events:none}
+.player .off{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.player .off b{display:block;font:400 40px Anton,Impact,sans-serif;text-transform:uppercase;color:var(--lime);letter-spacing:1px}
+.player .off span{color:var(--mute);font-size:14.5px}
+.player .tag{position:absolute;left:16px;top:16px;font:700 11px Inter,sans-serif;letter-spacing:1.6px;text-transform:uppercase;background:rgba(0,0,0,.55);border:1px solid var(--edge2);padding:6px 10px;border-radius:8px;color:var(--mute)}
+.player .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(198,255,0,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(198,255,0,.07) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.next{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:#222}
+.next b{color:#000;font-weight:700}
+
+/* sections */
+section{padding-block:72px}
+section + section{border-top:1px solid var(--edge)}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.sh h2{font:400 clamp(34px,5vw,52px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px;margin:8px 0 0}
+.sh p{margin:6px 0 0;max-width:36em}
+.more{font:600 15px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.about{grid-template-columns:1fr}}
+.fact{background:var(--tile);border:1px solid var(--edge);border-radius:20px;padding:22px}
+.fact .k{font:700 12px Inter,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute)}
+.fact .v{font:700 24px/1.2 "Space Grotesk",sans-serif;color:var(--fg);margin:8px 0 6px}
+.fact p{margin:0;font-size:14.5px}
+
+/* schedule */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media (max-width:820px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:460px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.day{background:var(--tile);border:1px solid var(--edge);border-radius:16px;padding:14px;min-height:96px}
+.day .d{font:700 12px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute)}
+.day .t{font:700 20px "Space Grotesk",sans-serif;color:var(--fg);margin-top:6px}
+.day .g{font-size:13px;color:var(--mute)}
+.day.on{border-color:var(--lime);background:var(--lime)}
+.day.on .t,.day.on .g{color:#000}
+.day.on .d{color:#000}
+.day.off .t{color:var(--mute)}
+.day .lt{font-size:12.5px;margin-top:2px}
+.day.on .lt{color:#1a1a1a}
+.day.today{outline:2px solid #fff;outline-offset:2px}
+.zones{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.zones span{font-size:13.5px;color:var(--body);background:var(--tile);border:1px solid var(--edge);border-radius:999px;padding:6px 12px}
+.zones b{color:var(--fg);font-weight:600}
+
+/* clips */
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.clips{grid-template-columns:1fr}}
+.clip{background:var(--tile);border:1px solid var(--edge);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit}
+.clip .th{aspect-ratio:16/9;background:#111;position:relative;overflow:hidden}
+.clip .th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.clip:hover .th img{transform:scale(1.03)}
+.clip:hover{border-color:var(--lime)}
+.clip .cat{display:block;font:700 11px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
+.clip .th svg{width:46px;height:46px;fill:rgba(255,255,255,.85)}
+.clip .th em{position:absolute;right:10px;bottom:10px;font:600 12px Inter,sans-serif;font-style:normal;background:rgba(0,0,0,.7);padding:3px 7px;border-radius:6px;color:var(--fg)}
+.clip .tx{padding:14px 16px}
+.clip b{display:block;color:var(--fg);font:400 22px/1.15 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.3px}
+.clip span{font-size:13.5px;color:var(--mute)}
+
+/* corporation */
+.corp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:stretch}
+@media (max-width:860px){.corp{grid-template-columns:1fr}}
+.card{background:var(--tile);border:1px solid var(--edge);border-radius:22px;padding:28px}
+.card.disc{background:linear-gradient(140deg,rgba(88,101,242,.22),var(--tile) 60%);border-color:rgba(88,101,242,.45)}
+.card h3{font-size:26px;margin:8px 0 8px}
+.card p{margin:0 0 20px}
+.memo{font-size:14.5px;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.memo li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--tile2);border:1px solid var(--edge)}
+.memo li b{color:var(--fg);font-weight:600;display:block}
+.memo li span{color:var(--mute)}
+.memo .n{font:700 12px "Space Grotesk",sans-serif;color:#000;background:var(--lime);border:1px solid var(--lime);border-radius:8px;padding:3px 7px;flex:0 0 auto;margin-top:1px}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.tools{grid-template-columns:1fr}}
+.tool{display:flex;gap:16px;align-items:center;background:var(--tile);border:1px solid var(--edge);border-radius:20px;padding:18px;text-decoration:none;color:inherit;min-width:0}
+.tool:hover{border-color:var(--edge2);background:var(--tile2)}
+.tool img{width:64px;height:64px;border-radius:14px;flex:0 0 auto}
+.tool b{display:block;font:700 18px "Space Grotesk",sans-serif;color:var(--fg)}
+.tool span{font-size:14px;display:block}
+#tools{--acc:var(--blue)}
+#tools .eyebrow,#tools .more{color:var(--blue)}
+.toolbar{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 22px;border-radius:20px;border:1px solid var(--acc);background:linear-gradient(120deg,rgba(77,163,255,.16),var(--tile) 60%)}
+.toolbar b{color:var(--fg);font:700 20px "Space Grotesk",sans-serif}
+.toolbar p{margin:2px 0 0;font-size:14.5px}
+
+/* socials */
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.soc{--c:#fff;display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:var(--tile);border:1px solid var(--edge2);color:var(--fg);font:700 15px Inter,sans-serif;text-decoration:none;transition:transform .15s,border-color .15s}
+.soc svg{width:20px;height:20px;fill:var(--c)}
+.soc:hover{border-color:var(--c);transform:translateY(-1px)}
+footer .fs{display:flex;gap:14px;flex-wrap:wrap}
+
+/* support + footer */
+.support{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.support h2{font:400 40px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:8px 0 10px}
+.support p{margin:0;max-width:34em}
+footer{border-top:1px solid var(--edge);padding-block:28px 40px;font-size:13.5px;color:var(--mute)}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--mute)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="eyebrow">itsCRA1G</div>
-  <h1>Free tools for streamers.</h1>
-  <p class="lead">Guides, tools, OBS overlays, Streamer.bot actions and Stream Deck plugins I've built for my own streams, shared for yours. All free.</p>
-  <nav class="jump"><a href="start/">Start here</a><a href="#guides">Guides</a><a href="#tools">Tools</a><a href="#overlays">OBS overlays</a><a href="#sb">Streamer.bot actions</a><a href="#deck">Stream Deck plugins</a><a href="#feedback">Feedback</a></nav>
 
-  <a class="start" href="start/"><img src="start/img/logo.png?v=1" alt=""><div><span class="badge new">New to streaming?</span><h2>Start here</h2><p>A step-by-step path through everything on this site: get set up, look the part, go live properly, build a community and grow. Tick things off as you go.</p></div><span class="arr">→</span></a>
+<header class="nav"><div class="in">
+  <a class="brand" href="./" aria-label="itsCRA1G home"><img src="img/wordmark.png" alt="itsCra1g"></a>
+  <nav class="links">
+    <a href="#watch">Watch</a><a href="#schedule">Schedule</a><a href="blog/">Blog</a><a href="#corporation">The Corporation</a>
+    <a class="tl" href="tools/">Free tools</a>
+  </nav>
+</div></header>
 
-  <div class="helpers">
-    <a class="helper" href="profile/"><img src="profile/img/logo.png?v=1" alt=""><div><b>My Profile</b><span>Fill in your name, colour and socials once. Every tool fills itself in.</span></div><span class="go">→</span></a>
-    <a class="helper" href="check/"><img src="check/img/logo.png?v=1" alt=""><div><b>Streamer.bot Check</b><span>Overlays not reacting? Test your Streamer.bot setup in one click.</span></div><span class="go">→</span></a>
+<div class="hero" id="watch"><div class="in">
+  <div>
+    <div class="status" id="status"><i></i><span id="statusT">Offline</span></div>
+    <img class="wm" src="img/wordmark.png" alt="itsCra1g">
+    <h1 class="disp">Streamer from Scotland.</h1>
+    <p class="sub">I'm Craig, streaming as itsCRA1G. Warzone most nights from 8pm UK on Twitch and Kick, with a community called The Corporation, and free tools I build for other streamers.</p>
+    <div class="cta">
+      <a class="btn pri" href="https://twitch.tv/itscra1g"><svg viewBox="0 0 24 24"><path d="M4 2 2.5 6v14h5v2.5h2.8L13 20h4l4.5-4.5V2H4Zm15.5 12.6L17 17h-4.5L10 19.5V17H6V4h13.5v10.6ZM15 7.5h2v6h-2v-6Zm-5 0h2v6h-2v-6Z"/></svg>Watch on Twitch</a>
+      <a class="btn" style="--c:var(--kk)" href="https://kick.com/itscra1g"><svg viewBox="0 0 24 24"><path d="M3 3h6v5h2V6h2V3h7v6h-2v2h-2v2h2v2h2v6h-7v-3h-2v-2H9v5H3V3Z"/></svg>Watch on Kick</a>
+      <a class="btn" style="--c:#5865F2" href="https://discord.gg/MpxH5wesAD"><svg viewBox="0 0 24 24"><path d="M19.3 5.3A16.5 16.5 0 0 0 15.2 4l-.5 1a15 15 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.8a16.6 16.6 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.9l.4-.3a11.8 11.8 0 0 0 11 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.4-.7-8.2-3-11.5ZM8.7 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Join the Discord</a>
+    </div>
   </div>
-  <div id="follow-hero"></div>
-
-  <div class="tools-bar">
-    <div class="find"><input type="search" id="q" placeholder="Search everything: alerts, Discord, emotes, audio…" aria-label="Search the hub" autocomplete="off">
-      <div class="chips" id="chips" role="group" aria-label="Filter"><button data-f="all" aria-pressed="true">All</button><button data-f="guides">Guides</button><button data-f="tools">Tools</button><button data-f="overlays">Overlays</button><button data-f="sb">Streamer.bot</button><button data-f="deck">Stream Deck</button><button data-f="nosb">No Streamer.bot needed</button></div></div>
+  <div>
+    <div class="player" id="player">
+      <div id="twitch" class="tw"></div>
+      <div class="cover" id="cover"><div class="grid"></div><div class="tag">Twitch</div>
+      <div class="off"><div><b>Offline right now</b><span>The stream plays here when I'm live.<br>Monday, Wednesday and Friday from 8pm UK.</span></div></div></div>
+    </div>
+    <div class="next"><span id="nextL">Next stream: <b id="nextT">Monday, 8pm UK</b></span></div>
   </div>
-  <p class="nores" id="nores">Nothing matches that. Try another word, or <a href="#" id="clearq">show everything</a>.</p>
+</div></div>
 
-  <section id="guides">
-    <div class="sh"><h2>Guides</h2><span>For new streams and growing ones</span></div>
-    <div class="grid">
-      <a class="card" href="audio/"><img src="audio/img/logo.png?v=1" alt=""><div><h3>Mic &amp; Audio Guide <span class="badge new">New</span></h3><p>OBS filter settings for your kind of mic, levels that sound right, music off your VODs, and fixes for common problems. Read it →</p></div></a>
-      <a class="card" href="multistream/"><img src="multistream/img/logo.png?v=1" alt=""><div><h3>Multistream Guide <span class="badge new">New</span></h3><p>Go live on Twitch, Kick, YouTube and TikTok at once from OBS: upload planner, each platform's rules, setup and fixes. Read it →</p></div></a>
-      <a class="card" href="brand/"><img src="brand/img/logo.png?v=1" alt=""><div><h3>Brand Guide <span class="badge new">New</span></h3><p>Pick a vibe, colours and fonts, see them on a mock channel, and download a starter avatar, banner and brand sheet. Build yours →</p></div></a>
-      <a class="card" href="discord-starter/"><img src="discord-starter/img/logo.png?v=1" alt=""><div><h3>Discord Starter <span class="badge new">New</span></h3><p>Plan your channels and roles, paste in welcome, rules and go-live messages, and set up safety, sub roles and live posts. Set it up →</p></div></a>
-      <a class="card" href="clips/"><img src="clips/img/logo.png?v=1" alt=""><div><h3>Clips to Shorts <span class="badge new">New</span></h3><p>Turn stream moments into TikToks, Shorts and Reels: a vertical layout helper with exact crops, titles and captions, and a workflow. Read it →</p></div></a>
-      <a class="card" href="scenes-guide/"><img src="scenes-guide/img/logo.png?v=1" alt=""><div><h3>OBS Scenes Guide <span class="badge new">New</span></h3><p>The scenes you need, a builder that lists every source in the right order, the shared overlays trick and black screen fixes. Read it →</p></div></a>
-      <a class="card" href="streamerbot/"><img src="streamerbot/img/logo.png?v=1" alt=""><div><h3>Streamer.bot Starter <span class="badge new">New</span></h3><p>Install Streamer.bot, connect Twitch, Kick and OBS, turn on what overlays need, and find the best official help and videos. Set it up →</p></div></a>
-      <div class="card empty soon"><div class="ico">+</div><div><h3>More on the way</h3><p>Step-by-step guides for setting up and growing your stream.</p></div></div>
+<main>
+<section><div class="in">
+  <div class="sh"><div><div class="eyebrow">About</div><h2>Hi, I'm Craig.</h2><p>I stream Warzone alongside a full-time job, and I build the tools that run my stream myself. If they're useful to me, I share them with other streamers for free.</p></div></div>
+  <div class="about">
+    <div class="fact"><div class="k">On stream</div><div class="v">Call of Duty: Warzone</div><p>Camo grinds, squads with viewers, and a chat that gets involved.</p></div>
+    <div class="fact"><div class="k">Where</div><div class="v">Scotland, UK</div><p>Live Monday, Wednesday and Friday from 8pm UK time on Twitch and Kick.</p></div>
+    <div class="fact"><div class="k">Built here</div><div class="v">30+ free tools</div><p>Overlays, Streamer.bot actions and Stream Deck plugins, used live on my own stream.</p></div>
+  </div>
+</div></section>
+
+<section id="schedule"><div class="in">
+  <div class="sh"><div><div class="eyebrow">Schedule</div><h2>When I'm live</h2><p>Monday, Wednesday and Friday, 8pm to 11pm UK time. <span id="yourTime"></span></p></div></div>
+  <div class="week" id="week"></div>
+  <div class="zones" id="zones"></div>
+</div></section>
+
+<section id="blog"><div class="in">
+  <div class="sh"><div><div class="eyebrow">Blog</div><h2>Latest posts</h2><p>Gaming, streaming and music. Written by me, between streams.</p></div><a class="more" href="blog/">All posts →</a></div>
+  <div class="clips">
+    <a class="clip" href="/blog/posts/dmz-everything-we-know/"><div class="th"><img src="/blog/img/dmz-hero.jpg" alt="" loading="lazy"></div><div class="tx"><span class="cat">DMZ · 13 Oct 2026</span><b>Everything We Know About DMZ in Modern Warfare 4 So Far</b></div></a>
+    <a class="clip" href="/blog/posts/wyatt-morning-debut-single/"><div class="th"><img src="/blog/img/wyatt-morning-hero.jpg" alt="" loading="lazy"></div><div class="tx"><span class="cat">Music · 13 Oct 2026</span><b>Wyatt&rsquo;s Debut Single &ldquo;Morning&rdquo; Might Just Make Them Your New Favourite Band</b></div></a>
+    <a class="clip" href="/blog/posts/fontaines-dc-tongue-review/"><div class="th"><img src="/blog/img/fontaines-tongue-hero.jpg" alt="" loading="lazy"></div><div class="tx"><span class="cat">Music · 4 Oct 2026</span><b>Fontaines D.C.&rsquo;s Tongue Isn&rsquo;t a Fall Off</b></div></a>
     </div>
-  </section>
+</div></section>
 
-  <section id="tools">
-    <div class="sh"><h2>Tools</h2><span>Run in your browser</span></div>
-    <div class="grid">
-      <a class="card" href="profile/"><img src="profile/img/logo.png?v=1" alt=""><div><h3>My Profile <span class="badge new">New</span></h3><p>Save your name, colour, socials and Streamer.bot address once, and every tool on this site starts with them. Set it up →</p></div></a>
-      <a class="card" href="check/"><img src="check/img/logo.png?v=1" alt=""><div><h3>Streamer.bot Check <span class="badge new">New</span> <span class="sbt">Streamer.bot</span></h3><p>One click checks Streamer.bot is reachable, logged in, and has this site's actions imported and switched on, with the fix for anything that isn't. Check it →</p></div></a>
-      <a class="card" href="emotes/"><img src="emotes/img/logo.png?v=2" alt=""><div><h3>Emote Resizer <span class="badge new">New</span></h3><p>Drop in an image and get every Twitch, Kick and Discord emote and badge size, ready to upload. Resize →</p></div></a>
-      <a class="card" href="looks/"><img src="looks/img/logo.png?v=1" alt=""><div><h3>Webcam Looks <span class="badge new">New</span></h3><p>Eight free LUTs for your webcam in OBS. Try them on your own camera first, then download. Try them →</p></div></a>
-      <a class="card" href="obs-settings/"><img src="obs-settings/img/logo.png?v=1" alt=""><div><h3>OBS Settings Helper <span class="badge new">New</span></h3><p>Answer a few questions about your PC, internet and platform and get the encoder, bitrate and resolution to use in OBS. Get yours →</p></div></a>
-      <a class="card" href="panels/"><img src="panels/img/logo.png?v=1" alt=""><div><h3>Panel Maker <span class="badge new">New</span></h3><p>A matching set of Twitch and Kick panels in your colours, with ready-to-edit text to go under each one. Make yours →</p></div></a>
-      <a class="card" href="schedule/"><img src="schedule/img/logo.png?v=1" alt=""><div><h3>Schedule Maker <span class="badge new">New</span></h3><p>A weekly schedule graphic for X, Instagram, TikTok or Discord in your colours, with a second time zone and text to paste. Make yours →</p></div></a>
-      <a class="card" href="media-kit/"><img src="media-kit/img/logo.png?v=1" alt=""><div><h3>Media Kit Maker <span class="badge new">New</span></h3><p>A one-page kit for brands with your stats, platforms, audience and offers, in your colours, plus an outreach email. Make yours →</p></div></a>
-      <div class="card empty soon"><div class="ico">+</div><div><h3>More on the way</h3><p>Handy tools for setting up and growing your stream.</p></div></div>
+<section id="corporation"><div class="in">
+  <div class="sh"><div><div class="eyebrow">The community</div><h2>Join The Corporation.</h2><p>The Corporation is the community around the stream: viewers, regulars and friends who play, chat and hang out together.</p></div></div>
+  <div class="corp">
+    <div class="card disc">
+      <div class="eyebrow" style="color:#9aa3ff">Discord</div>
+      <h3>The Corporation Discord</h3>
+      <p>Find people to play with, get a ping when I go live, share clips, and get help with any of my tools.</p>
+      <a class="btn" style="--c:#5865F2" href="https://discord.gg/MpxH5wesAD"><svg viewBox="0 0 24 24"><path d="M19.3 5.3A16.5 16.5 0 0 0 15.2 4l-.5 1a15 15 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.8a16.6 16.6 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.9l.4-.3a11.8 11.8 0 0 0 11 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.4-.7-8.2-3-11.5Z"/></svg>Join the server</a>
     </div>
-  </section>
-
-  <section id="overlays">
-    <div class="sh"><h2>OBS overlays</h2><span>Paste a link into OBS</span></div>
-    <p class="sbhint">Streamer.bot tools need the free Streamer.bot app. New to it? <a href="streamerbot/">Set it up with the Streamer.bot Starter guide</a>.</p>
-    <div class="grid">
-      <a class="card" href="alerts/"><img src="alerts/img/logo.png?v=2" alt=""><div><h3>Alerts <span class="badge new">New</span><span class="badge">Needs Streamer.bot</span></h3><p>Follows, subs, gifts, cheers, Kicks, raids, YouTube members and Super Chats from Twitch, Kick and YouTube in one alert box, with sounds and your own wording. Set it up →</p></div></a>
-      <a class="card" href="activity/"><img src="activity/img/logo.png?v=1" alt=""><div><h3>Activity Feed <span class="badge new">New</span><span class="badge">Needs Streamer.bot</span></h3><p>Your latest follows, subs, gifts, cheers, Kicks, raids and Super Chats from Twitch, Kick and YouTube, as a list or a scrolling ticker. Set it up →</p></div></a>
-      <a class="card" href="poll/"><img src="poll/img/logo.png?v=1" alt=""><div><h3>Chat Poll <span class="badge new">New</span><span class="badge">Needs Streamer.bot</span></h3><p>One poll for Twitch, Kick and YouTube chat together: viewers vote by typing a number, with live results on stream. Set it up →</p></div></a>
-      <a class="card" href="squad/"><img src="squad/img/logo.png?v=1" alt=""><div><h3>Squad Picker <span class="badge new">New</span></h3><p>Viewers type !join with their in-game ID and a slot-machine reveal picks who plays with you, fairly. Twitch, or Twitch, Kick and YouTube with Streamer.bot. Set it up →</p></div></a>
-      <a class="card" href="sub-goal/"><img src="sub-goal/img/logo.png" alt=""><div><h3>Sub Goal <span class="badge new">New</span><span class="badge">Needs Streamer.bot</span></h3><p>A live sub goal bar for Twitch subs, Kick subs and YouTube members together, powered by Streamer.bot, with chat commands. Set it up →</p></div></a>
-      <a class="card" href="goals/"><img src="goals/img/logo.png?v=1" alt=""><div><h3>Goal Bars <span class="badge new">New</span><span class="badge">Needs Streamer.bot</span></h3><p>Follower, bits, Kicks and Super Chat goals for Twitch, Kick and YouTube together, up to three bars in one overlay. Set it up →</p></div></a>
-      <a class="card" href="socials/"><img src="socials/img/logo.png" alt=""><div><h3>Socials <span class="badge new">New</span></h3><p>Rotate through your Twitch, Kick, YouTube, TikTok, Discord and more, in brand colours or your glow. Set it up →</p></div></a>
-      <a class="card" href="chat/"><img src="chat/img/logo.png?v=2" alt=""><div><h3>Combined Chat <span class="badge new">New</span><span class="badge">Needs Streamer.bot</span></h3><p>Twitch, Kick and YouTube chat together in one overlay, with subs and raids in chat and a chat dock for OBS. Set it up →</p></div></a>
-      <a class="card" href="credits/"><img src="credits/img/logo.png" alt=""><div><h3>Credits <span class="badge new">New</span><span class="badge">Needs Streamer.bot</span></h3><p>Movie-style end credits with everyone who raided, subbed, gifted, cheered, followed and chatted, on Twitch, Kick and YouTube. Set it up →</p></div></a>
-      <a class="card" href="scenes/"><img src="scenes/img/logo.png?v=1" alt=""><div><h3>Scene Pack <span class="badge new">New</span></h3><p>Gameplay, Just Chatting and Waiting scenes with camera frames, a chat panel, your socials and your latest follower and sub. Set them up →</p></div></a>
-      <a class="card" href="screens/"><img src="screens/img/logo.png" alt=""><div><h3>Screens <span class="badge new">New</span></h3><p>Starting Soon, Be Right Back and Stream Ending scenes with countdowns, rotating messages and your socials. Set them up →</p></div></a>
-      <a class="card" href="now-playing/"><img src="now-playing/img/logo.png" alt=""><div><h3>Now Playing</h3><p>Show the song you're playing on Spotify in four layouts, and play, pause or skip from a dock in OBS. Set it up →</p></div></a>
+    <div class="card">
+      <div class="eyebrow">Get involved</div>
+      <ul class="memo" style="margin-top:12px">
+        <li><span class="n">01</span><div><b>Play with me</b><span>Type <code>!join</code> in chat when viewer squads open.</span></div></li>
+        <li><span class="n">02</span><div><b>Get notified</b><span>Follow on Twitch or Kick, or turn on Discord go-live pings.</span></div></li>
+        <li><span class="n">03</span><div><b>Test new tools</b><span>Join the Product Testing Panel and try tools before release.</span></div></li>
+      </ul>
     </div>
-  </section>
+  </div>
+</div></section>
 
-  <section id="sb">
-    <div class="sh"><h2>Streamer.bot actions</h2><span>Paste in and go</span></div>
-    <p class="sbhint">Streamer.bot tools need the free Streamer.bot app. New to it? <a href="streamerbot/">Set it up with the Streamer.bot Starter guide</a>.</p>
-    <div class="grid">
-      <a class="card" href="raid-welcome/"><img src="raid-welcome/img/logo.png?v=1" alt=""><div><h3>Raid Welcome</h3><p>Welcome raiders with a rotating message, post their link and send Twitch's shoutout, automatically. Get it →</p></div></a>
-      <a class="card" href="discord-live/"><img src="discord-live/img/logo.png" alt=""><div><h3>Discord Live <span class="badge new">New</span></h3><p>Post to your Discord when you go live on Twitch, Kick or YouTube, with your title, game and a preview. Build your post →</p></div></a>
-      <a class="card" href="stream-report/"><img src="stream-report/img/logo.png" alt=""><div><h3>Stream Report <span class="badge new">New</span></h3><p>Post how your stream went to Discord when you go offline: viewers, follows, subs, Super Chats, chat and raids. Build your report →</p></div></a>
-      <a class="card" href="trivia/"><img src="trivia/img/logo.png" alt=""><div><h3>Trivia <span class="badge new">New</span></h3><p>Quick-fire trivia for your chat: first right answer wins, with hints, your own questions and a leaderboard. Twitch, Kick and YouTube. Get it →</p></div></a>
-      <div class="card empty soon"><div class="ico">+</div><div><h3>More on the way</h3><p>Chat commands and stream automations, ready to paste into Streamer.bot.</p></div></div>
-    </div>
-  </section>
+<section id="follow"><div class="in">
+  <div class="sh"><div><div class="eyebrow">Follow</div><h2>Find me everywhere</h2><p>Live streams on Twitch and Kick, clips and shorts on YouTube and TikTok, updates on X.</p></div></div>
+  <div class="socials"><a class="soc" href="https://twitch.tv/itscra1g" target="_blank" rel="noopener" style="--c:#9146FF" aria-label="itsCRA1G on Twitch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2 2.5 6v14h5v2.5h2.8L13 20h4l4.5-4.5V2H4Zm15.5 12.6L17 17h-4.5L10 19.5V17H6V4h13.5v10.6ZM15 7.5h2v6h-2v-6Zm-5 0h2v6h-2v-6Z"/></svg>Twitch</a><a class="soc" href="https://kick.com/itscra1g" target="_blank" rel="noopener" style="--c:#53FC18" aria-label="itsCRA1G on Kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v5h2V6h2V3h7v6h-2v2h-2v2h2v2h2v6h-7v-3h-2v-2H9v5H3V3Z"/></svg>Kick</a><a class="soc" href="https://www.youtube.com/@ItsCra1g" target="_blank" rel="noopener" style="--c:#FF0033" aria-label="itsCRA1G on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg>YouTube</a><a class="soc" href="https://www.tiktok.com/@itscra1g" target="_blank" rel="noopener" style="--c:#FF2D6F" aria-label="itsCRA1G on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 2h-3.3v13.2a2.9 2.9 0 1 1-2.1-2.8V9a6.3 6.3 0 1 0 5.4 6.2V8.6a7.8 7.8 0 0 0 4.5 1.4V6.7A4.6 4.6 0 0 1 16.5 2Z"/></svg>TikTok</a><a class="soc" href="https://x.com/ItsCra1gtv" target="_blank" rel="noopener" style="--c:#E7E9EA" aria-label="itsCRA1G on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>X</a><a class="soc" href="https://discord.gg/MpxH5wesAD" target="_blank" rel="noopener" style="--c:#5865F2" aria-label="itsCRA1G on Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.3 5.3A16.5 16.5 0 0 0 15.2 4l-.5 1a15 15 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.8a16.6 16.6 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.9l.4-.3a11.8 11.8 0 0 0 11 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.4-.7-8.2-3-11.5ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Discord</a><a class="soc" href="https://ko-fi.com/itscra1g" target="_blank" rel="noopener" style="--c:#FF5E5B" aria-label="itsCRA1G on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h14.5a4 4 0 0 1 0 8H17v1a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V5Zm14 2v4h.5a2 2 0 0 0 0-4H17Zm-7.2 2.2c-.9-.9-2.5-.3-2.5 1.1 0 1.3 1.5 2.4 2.7 3.3 1.2-.9 2.7-2 2.7-3.3 0-1.4-1.6-2-2.5-1.1l-.2.2-.2-.2Z"/></svg>Ko-fi</a></div>
+</div></section>
 
-  <section id="deck">
-    <div class="sh"><h2>Stream Deck plugins</h2><span>From the Elgato Marketplace</span></div>
-    <div class="grid">
-      <a class="card" href="camo-grind/"><img src="camo-grind/img/logo.png" alt=""><div><h3>Camo Grind</h3><p>Track your Call of Duty camo grind from your Stream Deck and show it on stream. Now on the Elgato Marketplace. Get it →</p></div></a>
-      <a class="card" href="pilot/"><img src="pilot-logo.png" alt=""><div><h3>Pilot <span class="badge new">New</span></h3><p>Your stream's cockpit: live stats, alerts and go-live on your Stream Deck. Now on the Elgato Marketplace. Get it →</p></div></a>
-    </div>
-  </section>
+<section id="tools"><div class="in">
+  <div class="sh"><div><div class="eyebrow">For streamers</div><h2>Free tools for streamers</h2><p>Everything I use on stream, shared for yours. Overlays, Streamer.bot actions, Stream Deck plugins and guides. All free.</p></div><a class="more" href="tools/">See all tools →</a></div>
+  <div class="tools">
+    <a class="tool" href="camo-grind/"><img src="camo-grind/img/logo.png" alt=""><div><b>Camo Grind</b><span>Stream Deck camo tracker with live OBS overlays.</span></div></a>
+    <a class="tool" href="pilot/"><img src="pilot/img/logo.png" alt=""><div><b>Pilot</b><span>Your stream's cockpit on your Stream Deck.</span></div></a>
+    <a class="tool" href="start/"><img src="start/img/logo.png" alt=""><div><b>Start here</b><span>New to streaming? A step-by-step path.</span></div></a>
+  </div>
+  <div class="toolbar"><div><b>30+ free tools and guides</b><p>Combined Chat, Alerts, Chat Poll, Squad Picker, Sub Goal, Now Playing and more.</p></div><a class="btn" href="tools/">Browse the tools →</a></div>
+</div></section>
 
-  <section id="feedback">
-    <div class="sh"><h2>Feedback and ideas</h2><span>No account needed</span></div>
-    <p class="fbintro">Something broken, an idea for one of the tools, or a tool you wish existed? Tell me here. For Camo Grind or Pilot, use the form on <a href="camo-grind/#feedback">Camo Grind's page</a> or <a href="pilot/#feedback">Pilot's page</a> instead.</p>
-    <div class="tally"><iframe data-tally-src="https://tally.so/embed/9NDr41?alignLeft=1&amp;hideTitle=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="760" frameborder="0" marginheight="0" marginwidth="0" title="itsCRA1G hub feedback"></iframe></div>
-    <p class="fbalt">Form not showing? <a href="https://tally.so/r/9NDr41" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
-  </section>
+<section><div class="in support">
+  <div><div class="eyebrow">Support</div><h2>Support the stream</h2><p>The tools will always be free. If they've helped you, or you enjoy the stream, you can support what I do on Ko-fi.</p></div>
+  <a class="btn" style="--c:#FF5E5B" href="https://ko-fi.com/itscra1g"><svg viewBox="0 0 24 24"><path d="M3 5h14.5a4 4 0 0 1 0 8H17v1a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V5Zm14 2v4h.5a2 2 0 0 0 0-4H17Z"/></svg>Support on Ko-fi</a>
+</div></section>
+</main>
 
-  <footer>Free, with tips welcome on <a href="https://ko-fi.com/itscra1g">Ko-fi</a>. Not affiliated with Elgato, Activision, Spotify, Streamer.bot, OBS, Twitch, Kick, YouTube or Discord. &copy; 2025 itsCRA1G &middot; <a href="terms/">Terms of use</a></footer>
-</div>
+<footer><div class="in"><span>© 2025 itsCRA1G · <a href="terms/">Terms of use</a></span><span class="fs"><a href="blog/">Blog</a><a href="tools/">Free tools</a><a href="https://discord.gg/MpxH5wesAD">Discord</a><a href="https://ko-fi.com/itscra1g">Ko-fi</a></span></div></footer>
 <script>
+/* Schedule in UK time. Days: 0=Sun … 6=Sat */
 (function(){
-var NEED=["sub-goal/","goals/","credits/","chat/","activity/","poll/","raid-welcome/","discord-live/","stream-report/","trivia/"];
-var cards=[].slice.call(document.querySelectorAll("section a.card, section div.card"));
-cards.forEach(function(c){var sec=c.closest("section");c.dataset.sec=sec?sec.id:"";var h=c.getAttribute("href")||"";
-  c.dataset.sb=(sec&&sec.id==="sb")||NEED.indexOf(h)>=0?"1":"0";c.dataset.text=c.textContent.toLowerCase();
-  if(c.dataset.sb==="1"&&sec&&sec.id!=="sb"){var h3=c.querySelector("h3");if(h3){var t=document.createElement("span");t.className="sbt";t.textContent="Streamer.bot";h3.appendChild(t)}}});
-var q=document.getElementById("q"),f="all";
-function run(){var term=(q.value||"").trim().toLowerCase(),words=term.split(/\s+/).filter(Boolean),any=false;
-  cards.forEach(function(c){var empty=c.classList.contains("empty")||(c.classList.contains("soon")&&!c.getAttribute("href"));
-    var okF=f==="all"||(f==="nosb"?c.dataset.sb==="0"&&c.dataset.sec!=="sb":c.dataset.sec===f);
-    var okT=words.every(function(w){return c.dataset.text.indexOf(w)>=0});
-    var show=okF&&okT&&!(empty&&(term||f!=="all"));c.style.display=show?"":"none";if(show&&!empty)any=true});
-  document.querySelectorAll("main section, body section").forEach(function(s){if(!s.querySelector(".card"))return;var vis=[].some.call(s.querySelectorAll(".card"),function(c){return c.style.display!=="none"});s.style.display=vis?"":"none"});
-  document.getElementById("nores").style.display=any?"none":"block"}
-q.addEventListener("input",run);
-document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;f=b.dataset.f;this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});run()});
-document.getElementById("clearq").addEventListener("click",function(e){e.preventDefault();q.value="";f="all";document.querySelectorAll("#chips button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.f==="all")});run();q.focus()});
+var SHOW=[1,3,5],START=20,END=23,TZ="Europe/London";
+var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],FULL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function ukParts(d){var f=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,weekday:"short",hour:"numeric",hourCycle:"h23"}).formatToParts(d),o={};f.forEach(function(x){o[x.type]=x.value});return{day:DAYS.indexOf(o.weekday),hour:+o.hour}}
+/* the real instant of "day d, h:00 UK" this week, found by stepping hour by hour from now */
+function nextUk(day,hour,from){var t=new Date(from.getTime());t.setMinutes(0,0,0);for(var i=0;i<24*8;i++){var u=ukParts(t);if(u.day===day&&u.hour===hour)return t;t=new Date(t.getTime()+3600e3)}return null}
+function fmt(d,tz,opt){var us=/^America\//.test(tz);return d.toLocaleString(us?"en-US":"en-GB",Object.assign({timeZone:tz},opt)).replace(":00","").replace(/ ?([ap])\.?m\.?$/i,function(m,a){return a.toLowerCase()+"m"})}
+var now=new Date(),uk=ukParts(now),local=Intl.DateTimeFormat().resolvedOptions().timeZone,isUk=/^Europe\/(London|Jersey|Guernsey|Isle_of_Man)$/.test(local)||local==="Europe/Belfast";
+var live=SHOW.indexOf(uk.day)>=0&&uk.hour>=START&&uk.hour<END;
+var week=document.getElementById("week"),h="";
+for(var i=1;i<=7;i++){var d=i%7,on=SHOW.indexOf(d)>=0;
+  var lt="";if(on&&!isUk){var s=nextUk(d,START,new Date(now.getTime()-7*864e5));if(s)lt=fmt(s,local,{weekday:"short",hour:"numeric",minute:"2-digit",hour12:true})+" your time"}
+  h+='<div class="day '+(on?"on":"off")+(d===uk.day?" today":"")+'"><div class="d">'+DAYS[d]+'</div><div class="t">'+(on?"8–11pm":"Off")+'</div>'+(lt?'<div class="lt">'+lt+'</div>':"")+'</div>'}
+week.innerHTML=h;
+/* next stream */
+var next=null;for(var k=0;k<SHOW.length;k++){var c=nextUk(SHOW[k],START,now);if(c&&(!next||c<next))next=c}
+var st=document.getElementById("status"),stT=document.getElementById("statusT");
+if(live){stT.textContent="Stream time now · 8–11pm UK"}
+else if(next){var sameDay=ukParts(next).day===uk.day;stT.textContent="Offline · next stream "+(sameDay?"tonight":FULL[ukParts(next).day])+" at 8pm UK"}
+if(next)document.getElementById("nextT").textContent=(ukParts(next).day===uk.day&&!live?"Tonight":FULL[ukParts(next).day])+", 8pm UK"+(isUk?"":" ("+fmt(next,local,{weekday:"short",hour:"numeric",minute:"2-digit",hour12:true})+" your time)");
+/* US times */
+if(next){var z=[["US East","America/New_York"],["US Central","America/Chicago"],["US West","America/Los_Angeles"]],zh="";
+  z.forEach(function(x){zh+='<span>'+x[0]+': <b>'+fmt(next,x[1],{hour:"numeric",minute:"2-digit",hour12:true})+'–'+fmt(new Date(next.getTime()+3*3600e3),x[1],{hour:"numeric",minute:"2-digit",hour12:true})+'</b></span>'});
+  document.getElementById("zones").innerHTML=zh}
 })();
 </script>
-<script src="follow.js?v=2"></script>
-<script src="https://tally.so/widgets/embed.js" async onload="Tally.loadEmbeds()"></script>
-<script>/* if the widget script is blocked, still load the form */setTimeout(function(){document.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(f){f.src=f.dataset.tallySrc})},2500)</script>
+<script src="https://player.twitch.tv/js/embed/v1.js"></script>
+<script>
+/* Live check: the Twitch player says whether the channel is live. Falls back to the schedule above. */
+(function(){
+if(!window.Twitch||!Twitch.Player)return;
+var host=location.hostname||"itscra1g.com";
+var parents=[host,"itscra1g.com","www.itscra1g.com","itscra1g.github.io"].filter(function(v,i,a){return a.indexOf(v)===i});
+try{
+var pl=new Twitch.Player("twitch",{channel:"itscra1g",parent:parents,width:"100%",height:"100%",muted:true,autoplay:false});
+function live(on){var box=document.getElementById("player"),st=document.getElementById("status"),t=document.getElementById("statusT");
+  if(on){box.classList.add("live");st.classList.add("on");t.textContent="Live now on Twitch and Kick";document.getElementById("nextL").innerHTML='Live now: <b>come say hi in chat</b>';try{pl.play()}catch(e){}}
+  else{box.classList.remove("live");st.classList.remove("on");if(/Stream time now/.test(t.textContent))t.textContent="Offline right now · usually live 8–11pm UK"}}
+pl.addEventListener(Twitch.Player.ONLINE,function(){live(true)});
+pl.addEventListener(Twitch.Player.OFFLINE,function(){live(false)});
+}catch(e){}
+})();
+</script>
 </body>
 </html>

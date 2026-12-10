@@ -1,0 +1,474 @@
+:root {
+  --bg: #ffffff;
+  --ink: #0d0d0d;
+  --accent: #c6ff00;
+  --muted: #6e7260;
+  --line: #e4e4dc;
+  --panel: #0d0d0d;
+  --panel-ink: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.impact {
+  font-family: Impact, 'Arial Narrow Bold', 'Haettenschweiler', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  text-wrap: balance;
+}
+
+a { color: var(--ink); }
+a:hover { color: var(--accent); }
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ---------- NAV ---------- */
+.nav {
+  background: var(--panel);
+  color: var(--panel-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px clamp(20px, 5vw, 56px);
+}
+.nav-mark { display: block; line-height: 0; }
+.nav-mark img {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nav-links a {
+  color: var(--panel-ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+/* ---------- HERO ---------- */
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 56px);
+}
+
+.hero {
+  padding-top: 56px;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  padding: 6px 14px;
+  margin-bottom: 22px;
+}
+
+h1.headline {
+  font-size: clamp(34px, 6vw, 58px);
+  line-height: 1.04;
+  margin: 0 0 22px 0;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 34px;
+}
+.meta-row .dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--muted);
+  flex: none;
+}
+
+/* release badge */
+.release-badge {
+  background: var(--panel);
+  color: var(--panel-ink);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  margin-bottom: 40px;
+  border-left: 6px solid var(--accent);
+}
+.release-badge .label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-weight: bold;
+}
+.release-badge .when {
+  font-family: Impact, 'Arial Narrow Bold', sans-serif;
+  font-size: clamp(18px, 2.6vw, 24px);
+  letter-spacing: 0.5px;
+}
+
+/* ---------- BODY TEXT ---------- */
+.lead {
+  font-size: 20px;
+  line-height: 1.55;
+  margin: 0 0 30px 0;
+}
+
+h2.section {
+  font-size: clamp(24px, 3.2vw, 32px);
+  margin: 52px 0 18px 0;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.72;
+  margin: 0 0 22px 0;
+  max-width: 66ch;
+}
+
+.pull {
+  margin: 8px 0 34px 0;
+  padding: 2px 0 2px 22px;
+  border-left: 4px solid var(--accent);
+}
+.pull p {
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.42;
+  margin: 0;
+  max-width: 60ch;
+}
+
+/* weapon entries */
+.weapon {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.weapon:last-of-type { border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.weapon .bar { width: 4px; background: var(--accent); flex: none; }
+.weapon .name {
+  font-family: Impact, 'Arial Narrow Bold', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.4px;
+  min-width: 168px;
+  flex: none;
+}
+.weapon p { margin: 0; font-size: 16px; line-height: 1.65; }
+
+.note {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: -6px 0 40px 0;
+}
+
+/* ---------- CLOSER ---------- */
+.watch-band {
+  background: var(--panel);
+  color: var(--panel-ink);
+  margin-top: 20px;
+  padding: 40px clamp(20px, 5vw, 56px);
+}
+.watch-band-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.watch-band .eyebrow { color: var(--accent); margin-bottom: 10px; }
+.watch-band h3.impact {
+  font-size: clamp(24px, 4vw, 34px);
+  margin: 0 0 18px 0;
+}
+.watch-band p {
+  color: #d7d7d0;
+  max-width: 60ch;
+  margin: 0 0 26px 0;
+}
+.watch-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.watch-links a {
+  color: var(--ink);
+  background: var(--accent);
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-size: 14px;
+  padding: 13px 22px;
+}
+.watch-links a:hover { background: #ffffff; }
+
+footer {
+  background: var(--panel);
+  color: #8a8d80;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 18px;
+}
+
+@media (max-width: 520px) {
+  .weapon { flex-direction: column; gap: 6px; }
+  .weapon .bar { width: 100%; height: 3px; }
+  .weapon .name { min-width: 0; }
+  .nav-links { gap: 16px; }
+}
+
+/* ---------- MEDIA ---------- */
+.hero-image {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--panel);
+}
+.hero-image-fallback {
+  display: none;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--panel);
+  color: var(--accent);
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 20px;
+}
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background: #000000;
+  margin: 4px 0 40px 0;
+}
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-label {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin: 0 0 12px 0;
+}
+
+.img-placeholder {
+  border: 1px dashed var(--line);
+  background: #fafaf6;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  padding: 70px 24px;
+  margin: 4px 0 40px 0;
+}
+
+figure.shot {
+  margin: 4px 0 40px 0;
+}
+figure.shot img {
+  width: 100%;
+  display: block;
+  border: 1px solid var(--line);
+}
+figure.shot figcaption {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.camo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 4px 0 40px 0;
+}
+.camo-grid figure {
+  margin: 0;
+}
+.camo-grid img {
+  width: 100%;
+  display: block;
+  border: 1px solid var(--line);
+}
+.camo-grid figcaption {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 8px;
+}
+@media (max-width: 560px) {
+  .camo-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- ARCHIVE / HOMEPAGE ---------- */
+.archive-hero {
+  padding: 56px 0 44px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 44px;
+}
+.archive-hero h1.impact {
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.06;
+  margin: 14px 0 14px 0;
+}
+.archive-hero p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.post-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 26px;
+  text-decoration: none;
+  color: var(--ink);
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+.post-card:last-child { border-bottom: none; padding-bottom: 0; }
+.post-card:hover .post-card-title { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+.post-card-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  display: block;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.post-card-thumb-tile {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--accent);
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+  padding: 14px;
+}
+.post-card-body { display: flex; flex-direction: column; justify-content: center; }
+.post-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.post-card-title {
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 1.15;
+  margin: 0 0 10px 0;
+}
+.post-card-excerpt {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 12px 0;
+  max-width: 52ch;
+}
+.post-card-more {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: var(--ink);
+}
+.post-card:hover .post-card-more { color: var(--accent); }
+
+@media (max-width: 560px) {
+  .post-card { grid-template-columns: 1fr; }
+  .post-card-thumb { aspect-ratio: 16 / 9; }
+  .post-card-thumb-tile { aspect-ratio: 16 / 9; }
+}
+
+/* ---------- SECTION TABS (Gaming / Music) ---------- */
+.section-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px 0 0 0;
+}
+.section-tabs a {
+  display: inline-block;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  padding: 9px 18px;
+  border: 2px solid var(--ink);
+}
+.section-tabs a:hover { background: var(--accent); color: var(--ink); }
+.section-tabs a.active { background: var(--accent); }
+
+@media (max-width: 520px) {
+  .nav-links { gap: 12px; }
+  .nav-links a { font-size: 11px; letter-spacing: 1px; }
+}
+
+/* ---------- itscra1g.com: nav matches the main site ---------- */
+.nav { background: var(--accent); color: #000; border-bottom: 2px solid #000; padding: 12px clamp(20px, 5vw, 56px); gap: 16px; }
+.nav-mark img { height: 40px; }
+.nav-links { gap: 22px; flex-wrap: wrap; justify-content: flex-end; }
+.nav-links a { color: #000; }
+.nav-links a:hover { color: #000; text-decoration: underline; text-underline-offset: 4px; }
+.nav-links a[href="/tools/"] { background: #000; color: var(--accent); padding: 7px 11px; border-radius: 8px; }
+.nav-links a[href="/tools/"]:hover { text-decoration: none; }
+@media (max-width: 760px) {
+  .nav-links a[href^="https://"] { display: none; }
+}
+@media (max-width: 480px) {
+  .nav-mark img { height: 32px; }
+  .nav-links { gap: 14px; }
+  .nav-links a[href="/blog/gaming/"], .nav-links a[href="/blog/music/"] { display: none; }
+}

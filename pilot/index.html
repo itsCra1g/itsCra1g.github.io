@@ -356,7 +356,7 @@ var links=[].slice.call(document.querySelectorAll(".bar nav a"));
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})})},{rootMargin:"-40% 0px -55% 0px"});
 document.querySelectorAll("main section").forEach(function(s){io.observe(s)});
 </script>
-<script src="../follow.js?v=2"></script>
+<script src="../follow.js?v=3"></script>
 <script src="https://tally.so/widgets/embed.js" async onload="Tally.loadEmbeds()"></script>
 <script>/* if the widget script is blocked, still load the form */setTimeout(function(){document.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(f){f.src=f.dataset.tallySrc})},2500)</script>
 </body>

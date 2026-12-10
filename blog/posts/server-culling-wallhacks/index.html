@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Call of Duty revealed Server Culling today, a new RICOCHET system built to kill wallhacks in MW4 by withholding enemy position data entirely. Here's how it works, why Valorant's had near-identical tech since 2020, and whether explaining it in public just handed cheat developers a head start.">
+<title>Server Culling: CoD's New Wallhack Killer, Explained | itsCra1g Blog</title>
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://itscra1g.com/blog/posts/server-culling-wallhacks/">
+<meta property="og:title" content="CoD Just Explained Exactly How Its New Anti-Wallhack Tech Works - Did That Help Cheat Makers?">
+<meta property="og:description" content="Call of Duty revealed Server Culling today, a new RICOCHET system built to kill wallhacks in MW4 by withholding enemy position data entirely. Here's how it works, why Valorant's had near-identical tech since 2020, and whether explaining it in public just handed cheat developers a head start.">
+<meta property="og:image" content="https://itscra1g.com/blog/img/server-culling-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CoD Just Explained Exactly How Its New Anti-Wallhack Tech Works - Did That Help Cheat Makers?">
+<meta name="twitter:description" content="Call of Duty revealed Server Culling today, a new RICOCHET system built to kill wallhacks in MW4 by withholding enemy position data entirely. Here's how it works, why Valorant's had near-identical tech since 2020, and whether explaining it in public just handed cheat developers a head start.">
+<meta name="twitter:image" content="https://itscra1g.com/blog/img/server-culling-hero.jpg">
+<link rel="stylesheet" href="/blog/styles.css">
+</head>
+<body>
+
+<div class="nav">
+  <a class="nav-mark" href="/"><img src="/blog/img/wordmark.png" alt="itsCra1g"></a>
+  <div class="nav-links">
+    <a href="/blog/">BLOG</a>
+    <a href="/blog/gaming/">GAMING</a>
+    <a href="/blog/music/">MUSIC</a>
+    <a href="/tools/">FREE TOOLS</a>
+    <a href="https://www.twitch.tv/itscra1g">TWITCH</a>
+    <a href="https://kick.com/itscra1g">KICK</a>
+  </div>
+</div>
+
+<img
+  class="hero-image"
+  src="/blog/img/server-culling-hero.jpg"
+  alt="A wall blocking a player's view in a Call of Duty map"
+>
+
+<div class="wrap hero">
+  <div class="tag">WARZONE &middot; TAKES</div>
+  <h1 class="headline impact">CoD Just Explained Exactly How Its New Anti-Wallhack Tech Works &mdash; Did That Help Cheat Makers?</h1>
+  <div class="meta-row">
+    <span>By itsCra1g</span>
+    <span class="dot"></span>
+    <span>2 OCT 2026</span>
+    <span class="dot"></span>
+    <span>5 MIN READ</span>
+  </div>
+
+  <p class="lead">Call of Duty dropped a proper anti-cheat announcement today: a new system called Server Culling, built to make wallhacks basically useless in Modern Warfare 4. It sounds great on paper. But they also published a full breakdown of exactly how it works before the game's even out, and that's got me wondering whether they just handed cheat developers a three-week head start.</p>
+</div>
+
+<div class="wrap">
+
+  <h2 class="section impact">What Actually Got Announced</h2>
+  <p>Today, Call of Duty confirmed Server Culling as a new piece of RICOCHET Anti-Cheat, arriving with Modern Warfare 4 on October 23. It's aimed squarely at wallhacks, the cheat that lets someone see enemies through walls and terrain they'd have no business seeing through. Rather than trying to detect the cheat software after the fact, this one changes what information ever reaches your game in the first place.</p>
+
+  <h2 class="section impact">How Server Culling Actually Works</h2>
+  <p>The idea is simple once you hear it, which is sort of the whole point of this post. In a normal multiplayer game, your client is sent position data for other players even when you can't see them, because the game has to be ready to draw them the instant they come into view. Wallhacks just read that data straight from memory and display it on your screen. Call of Duty's own explanation puts it well: &ldquo;Cheat software can't reveal information it never receives.&rdquo;</p>
+
+  <p>Server Culling uses occlusion layers built into every map to work out, server-side, when a wall or piece of terrain is genuinely blocking your line of sight to an opponent. When that's true, your client simply never gets that player's location data at all, not until they actually step into view. As CoD put it: &ldquo;A wall can now do more than block your view. It also prevents an opponent's location data from reaching your game client until that opponent appears in view.&rdquo;</p>
+
+  <h2 class="section impact">Where It's Actually Covering You</h2>
+  <p>This isn't a token gesture on one map. Server Culling is built into every MW4 launch map, DMZ, and Combat Outpost, plus everything added in Season 1, across both multiplayer and Warzone. It runs alongside the rest of RICOCHET rather than replacing it, so the kernel-level driver, hardware bans, and server-side detection are all still doing their jobs too. Activision's own line on it: &ldquo;We expect this new system to disturb the cheat marketplace, but we're not sitting on our hands and continue to strengthen our layer technology.&rdquo;</p>
+
+  <h2 class="section impact">This Isn't New Tech &mdash; Valorant's Had It Since 2020</h2>
+  <p>Here's the thing worth knowing before anyone calls this revolutionary: Riot shipped almost exactly this system in Valorant back in 2020, under the name Fog of War. Same core idea, withhold the position data for anyone you can't see, so there's nothing for a wallhack to leak. Riot's anti-cheat lead at the time, Paul Chamberlain, described it the same way CoD is now: &ldquo;if you couldn't see an enemy, the server wouldn't tell you where they were, so wallhacks would be useless.&rdquo; Riot even got it running at under 2% of server frame time after a few iterations, down from 50% in their first prototype. Call of Duty isn't inventing a new category of anti-cheat here, it's catching up to something that's been proven out in one of the biggest competitive shooters on the planet for six years.</p>
+
+  <h2 class="section impact">Six Years Later, Valorant Still Has Wallhacks</h2>
+  <p>And that's exactly why I'd keep the celebration in check. Fog of War genuinely raised the bar, Valorant is widely regarded as having a tougher wallhack problem to crack than most shooters its size. But it didn't end wallhacks. There are still cheat sellers actively marketing ESP and wallhack products for Valorant right now, in 2026, six years after Fog of War shipped. The honest framing from people who follow that scene closely is that it's a genuine arms race, cheat makers adapt to each new countermeasure rather than folding entirely. Server Culling will almost certainly do real damage to lazy, off-the-shelf wallhacks. It's very unlikely to be the permanent kill shot the marketing copy implies.</p>
+
+  <h2 class="section impact">So Did CoD Just Hand Cheat Developers a Head Start?</h2>
+  <p>This is the bit I actually want to talk about. Call of Duty didn't just announce Server Culling exists, they put out a developer video walking through the mechanism in detail, three weeks before MW4 even launches. On the surface that looks like a gift to anyone trying to build a workaround, here's exactly what we're defending against, go ahead and start reverse-engineering it early.</p>
+
+  <p>I don't think it's quite that simple, though. Anti-cheat systems like this aren't secret algorithms that live or die on nobody knowing how they work, they're server architecture. Once the game is live, anyone determined enough can empirically test exactly what triggers position data to appear or disappear, with or without a developer explaining it up front. That's genuinely how Fog of War got picked apart over time in Valorant, through live testing against the real system, not through Riot's original blog post. So the "head start" here is probably smaller than it feels: three weeks of theorising against a system you can't actually touch yet is worth a lot less than people assume, and the real arms race only properly starts once MW4 is live and cheat teams can test against it directly.</p>
+
+  <p>Where I think CoD took a genuine risk is expectation-setting, not security. Publishing a confident, detailed breakdown like this invites exactly the comparison I've made in this post: it's Fog of War, and Fog of War didn't solve wallhacks permanently either. If Server Culling gets cracked in a month the way some systems do, the gap between "here's our new wallhack killer" and the reality is going to be a much bigger story than if they'd just shipped it quietly and let the results speak.</p>
+
+  <h2 class="section impact">Where I Land</h2>
+  <p>Server Culling is a genuinely good move, and withholding data instead of trying to detect misuse of it after the fact is the right way to fight wallhacks specifically, Valorant's six-year track record proves the approach works better than most alternatives. But I don't think the public reveal handed cheat developers much of a meaningful head start, the real test only starts once the game is actually live and testable. What it did do is set a bar CoD now has to clear in public. Wallhacks won't disappear on October 23, the real question is how long it takes cheat sellers to find the gaps, and whether RICOCHET can keep closing them faster than the marketplace adapts. Ask me again in a month.</p>
+
+</div>
+
+<div class="watch-band">
+  <div class="watch-band-inner">
+    <div class="eyebrow">TALK IT OUT</div>
+    <h3 class="impact">Think Server Culling will actually hold up?</h3>
+    <p>Come tell me I'm wrong about the head start take. Or right. Either way, come shout about it.</p>
+    <div class="watch-links">
+      <a href="https://www.twitch.tv/itscra1g">WATCH ON TWITCH</a>
+      <a href="https://kick.com/itscra1g">WATCH ON KICK</a>
+    </div>
+  </div>
+</div>
+
+<footer>itsCRA1G &middot; THE CORPORATION</footer>
+
+</body>
+</html>
