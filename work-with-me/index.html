@@ -182,6 +182,10 @@ var MEDIA_KIT = "";      // e.g. "media-kit.pdf" once you've uploaded one into t
   var done=false,t=setTimeout(function(){done=true;tidy()},6000);
   fetch("/api/stats").then(function(r){return r.json()}).then(function(j){
     ["twitchFollowers","kickFollowers","discordMembers"].forEach(function(k){if(typeof j[k]==="number"&&!MANUAL[k])set(k,j[k])});
+    // Backup: if the server couldn't get the Discord count, ask Discord from the visitor's browser.
+    if(typeof j.discordMembers!=="number"&&!MANUAL.discordMembers)
+      return fetch("https://discord.com/api/v10/invites/MpxH5wesAD?with_counts=true").then(function(r){return r.json()})
+        .then(function(d){if(typeof d.approximate_member_count==="number")set("discordMembers",d.approximate_member_count)}).catch(function(){});
   }).catch(function(){}).finally(function(){clearTimeout(t);if(!done)tidy()});
   document.getElementById("cp").onclick=function(){var e=document.getElementById("em").textContent,me=this;
     (navigator.clipboard?navigator.clipboard.writeText(e):Promise.reject()).then(function(){me.textContent="Copied"},function(){var r=document.createRange();r.selectNodeContents(document.getElementById("em"));var s=getSelection();s.removeAllRanges();s.addRange(r)})};

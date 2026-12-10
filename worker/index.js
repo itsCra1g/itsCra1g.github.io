@@ -145,7 +145,10 @@ async function stats(env) {
       return typeof n === "number" ? n : null;
     })(),
     (async () => {
-      const r = await fetch("https://discord.com/api/v10/invites/" + DISCORD_INVITE + "?with_counts=true");
+      // Discord turns away requests with no User-Agent, which is what a Worker sends by default.
+      const r = await fetch("https://discord.com/api/v10/invites/" + DISCORD_INVITE + "?with_counts=true", {
+        headers: { "User-Agent": "DiscordBot (https://itscra1g.com, 1.0)", "Accept": "application/json" }
+      });
       if (!r.ok) return null;
       const j = await r.json();
       return typeof j.approximate_member_count === "number" ? j.approximate_member_count : null;
