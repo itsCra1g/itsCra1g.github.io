@@ -6,6 +6,7 @@
 // Everything else is served straight from the site files.
 // Keys live in Cloudflare (Worker > Settings > Variables and Secrets), never in this file:
 //   TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET, KICK_CLIENT_ID, KICK_CLIENT_SECRET
+//   YOUTUBE_API_KEY  (optional: YouTube subscriber count on /work-with-me/)
 //   CONTACT_TO  (the inbox contact-form messages go to; must be a verified Email Routing destination)
 
 const CHANNEL = "itscra1g";
@@ -13,6 +14,7 @@ const LIVE_TTL = 60;          // seconds: how long a live check is reused
 const CLIPS_TTL = 30 * 60;    // seconds: how long the clip list is reused
 const STATS_TTL = 60 * 60;    // seconds: how long follower counts are reused
 const DISCORD_INVITE = "MpxH5wesAD";
+const YOUTUBE_HANDLE = "@ItsCra1g";
 
 const tokens = {};            // app tokens, kept while this copy of the Worker is running
 
@@ -131,7 +133,7 @@ async function clips(env) {
 // ---- /api/stats: each count is left out if its platform doesn't answer
 async function stats(env) {
   const out = { checked: new Date().toISOString() };
-  const [tw, kk, dc] = await Promise.allSettled([
+  const [tw, kk, dc, yt] = await Promise.allSettled([
     (async () => {
       const u = await twitchGet(env, "users?login=" + CHANNEL);
       const id = u.data && u.data[0] && u.data[0].id;
@@ -140,8 +142,23 @@ async function stats(env) {
       return typeof f.total === "number" ? f.total : null;
     })(),
     (async () => {
-      const c = ((await kickGet(env, "channels?slug=" + CHANNEL)).data || [])[0] || {};
-      const n = c.followers_count ?? c.followersCount ?? c.followers;
+      // Kick's official API doesn't include followers, so first try the official one (in case it ever does),
+      // then Kick's own website data. That second one is unofficial and may be blocked or change without warning.
+      try {
+        const c = ((await kickGet(env, "channels?slug=" + CHANNEL)).data || [])[0] || {};
+        const n = c.followers_count ?? c.followersCount;
+        if (typeof n === "number") return n;
+      } catch (e) {}
+      const r = await fetch("https://kick.com/api/v2/channels/" + CHANNEL, {
+        headers: {
+          "Accept": "application/json",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+          "Accept-Language": "en-GB,en;q=0.9"
+        }
+      });
+      if (!r.ok) return null;
+      const j = await r.json().catch(() => null);
+      const n = j && (j.followers_count ?? j.followersCount);
       return typeof n === "number" ? n : null;
     })(),
     (async () => {
@@ -152,11 +169,21 @@ async function stats(env) {
       if (!r.ok) return null;
       const j = await r.json();
       return typeof j.approximate_member_count === "number" ? j.approximate_member_count : null;
+    })(),
+    (async () => {
+      if (!env.YOUTUBE_API_KEY) return null;
+      const r = await fetch("https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=" + encodeURIComponent(YOUTUBE_HANDLE) + "&key=" + encodeURIComponent(env.YOUTUBE_API_KEY));
+      if (!r.ok) return null;
+      const st = (((await r.json()).items || [])[0] || {}).statistics || {};
+      if (st.hiddenSubscriberCount) return null;
+      const n = parseInt(st.subscriberCount, 10);
+      return isNaN(n) ? null : n;
     })()
   ]);
   if (tw.status === "fulfilled" && tw.value != null) out.twitchFollowers = tw.value;
   if (kk.status === "fulfilled" && kk.value != null) out.kickFollowers = kk.value;
   if (dc.status === "fulfilled" && dc.value != null) out.discordMembers = dc.value;
+  if (yt.status === "fulfilled" && yt.value != null) out.youtubeSubs = yt.value;
   return out;
 }
 

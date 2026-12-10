@@ -113,9 +113,10 @@ footer{margin-top:0}
 <div class="stat wait" data-k="avgViewers"><div class="n">–</div><div class="l">Average viewers</div></div>
 <div class="stat wait" data-k="youtubeSubs"><div class="n">–</div><div class="l">YouTube subscribers</div></div>
 <div class="stat wait" data-k="tiktokFollowers"><div class="n">–</div><div class="l">TikTok followers</div></div>
+<div class="stat wait" data-k="xFollowers"><div class="n">–</div><div class="l">X followers</div></div>
 <div class="stat"><div class="n">3</div><div class="l">Streams a week</div><div class="s">Mon, Wed and Fri, 8–11pm UK</div></div>
 </div>
-<p class="period" id="period">Twitch and Discord numbers update automatically.</p>
+<p class="period" id="period"></p>
 </div></section>
 
 <section><div class="in">
@@ -167,8 +168,9 @@ footer{margin-top:0}
 var MANUAL = {
   avgViewers: "",        // Twitch Insights / Kick dashboard, last 30 days
   kickFollowers: "",     // only needed if Kick's count doesn't load by itself
-  youtubeSubs: "",
-  tiktokFollowers: ""
+  youtubeSubs: "",       // only needed if the automatic count doesn't load
+  tiktokFollowers: "",
+  xFollowers: ""
 };
 var STATS_FROM = "";     // e.g. "Average viewers: last 30 days, November 2026"
 var MEDIA_KIT = "";      // e.g. "media-kit.pdf" once you've uploaded one into this folder
@@ -177,16 +179,20 @@ var MEDIA_KIT = "";      // e.g. "media-kit.pdf" once you've uploaded one into t
   function set(k,v){var el=document.querySelector('.stat[data-k="'+k+'"]');if(!el)return;el.querySelector(".n").textContent=fmt(v);el.classList.remove("wait");el.hidden=false;el.dataset.ok=1}
   function tidy(){document.querySelectorAll(".stat[data-k]").forEach(function(el){if(!el.dataset.ok)el.hidden=true})}
   Object.keys(MANUAL).forEach(function(k){if(MANUAL[k])set(k,MANUAL[k])});
-  if(STATS_FROM)document.getElementById("period").textContent=STATS_FROM+". Twitch and Discord numbers update automatically.";
+  var auto=[];
+  function note(){var n={twitchFollowers:"Twitch",kickFollowers:"Kick",youtubeSubs:"YouTube",discordMembers:"Discord"},a=auto.map(function(k){return n[k]});
+    var t=a.length?(a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a[0])+" numbers update automatically.":"";
+    document.getElementById("period").textContent=(STATS_FROM?STATS_FROM+". ":"")+t}
+  note();
   if(MEDIA_KIT){var m=document.getElementById("mk");m.href=MEDIA_KIT;m.hidden=false}
   var done=false,t=setTimeout(function(){done=true;tidy()},6000);
   fetch("/api/stats").then(function(r){return r.json()}).then(function(j){
-    ["twitchFollowers","kickFollowers","discordMembers"].forEach(function(k){if(typeof j[k]==="number"&&!MANUAL[k])set(k,j[k])});
+    ["twitchFollowers","kickFollowers","discordMembers","youtubeSubs"].forEach(function(k){if(typeof j[k]==="number"&&!MANUAL[k]){set(k,j[k]);auto.push(k)}});
     // Backup: if the server couldn't get the Discord count, ask Discord from the visitor's browser.
     if(typeof j.discordMembers!=="number"&&!MANUAL.discordMembers)
       return fetch("https://discord.com/api/v10/invites/MpxH5wesAD?with_counts=true").then(function(r){return r.json()})
-        .then(function(d){if(typeof d.approximate_member_count==="number")set("discordMembers",d.approximate_member_count)}).catch(function(){});
-  }).catch(function(){}).finally(function(){clearTimeout(t);if(!done)tidy()});
+        .then(function(d){if(typeof d.approximate_member_count==="number"){set("discordMembers",d.approximate_member_count);auto.push("discordMembers")}}).catch(function(){});
+  }).catch(function(){}).finally(function(){clearTimeout(t);if(!done)tidy();note()});
   document.getElementById("cp").onclick=function(){var e=document.getElementById("em").textContent,me=this;
     (navigator.clipboard?navigator.clipboard.writeText(e):Promise.reject()).then(function(){me.textContent="Copied"},function(){var r=document.createRange();r.selectNodeContents(document.getElementById("em"));var s=getSelection();s.removeAllRanges();s.addRange(r)})};
 })();
