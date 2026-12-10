@@ -30,14 +30,15 @@ a{color:var(--acc)}
 .links a{color:#000;text-decoration:none;font:600 14px Inter,sans-serif;padding:8px 12px;border-radius:10px}
 .links a:hover{background:rgba(0,0,0,.08)}
 .links a.tl{color:var(--lime);background:#000}
-@media (max-width:760px){.links a:not(.tl){display:none}}
+.links a{white-space:nowrap}
+@media (max-width:1000px){.links a:not(.tl){display:none}}
 .mbtn{display:none;font:600 14px Inter,sans-serif;color:#000;background:transparent;border:2px solid #000;border-radius:10px;padding:6px 12px;cursor:pointer}
 .mmenu{background:var(--lime);border-top:2px solid #000;padding:6px max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));display:grid}
 .mmenu a{color:#000;text-decoration:none;font:600 17px Inter,sans-serif;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.15)}
 .mmenu a:last-child{border-bottom:0}
 .mmenu[hidden]{display:none}
-@media (max-width:760px){.mbtn{display:inline-block}.links{align-items:center;gap:8px}}
-@media (min-width:761px){.mmenu{display:none!important}}
+@media (max-width:1000px){.mbtn{display:inline-block}.links{align-items:center;gap:8px}}
+@media (min-width:1001px){.mmenu{display:none!important}}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:14px;font:700 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--edge2);color:var(--fg);background:var(--tile2);transition:transform .15s,border-color .15s}
 .btn svg{width:19px;height:19px;fill:var(--c,#fff)}
 .btn:hover{transform:translateY(-1px);border-color:var(--c,var(--acc))}
@@ -76,13 +77,13 @@ button.send:disabled{opacity:.6;cursor:default}
 <header class="nav"><div class="in">
   <a class="brand" href="../" aria-label="itsCRA1G home"><img src="../img/wordmark.png" alt="itsCra1g"></a>
   <nav class="links">
-    <a href="../#watch">Watch</a><a href="../#schedule">Schedule</a><a href="../blog/">Blog</a><a href="../#corporation">The Corporation</a>
+    <a href="../#watch">Watch</a><a href="../#schedule">Schedule</a><a href="../blog/">Blog</a><a href="../#corporation">The Corporation</a><a href="../work-with-me/">Work with me</a>
     <a href="./">Contact</a>
     <a class="tl" href="../tools/">Free tools</a>
     <button class="mbtn" type="button" aria-expanded="false" aria-controls="mmenu">Menu</button>
   </nav>
 </div>
-<nav class="mmenu" id="mmenu" hidden aria-label="Menu"><a href="../#watch">Watch</a><a href="../#schedule">Schedule</a><a href="../blog/">Blog</a><a href="../#corporation">The Corporation</a><a href="./">Contact</a></nav>
+<nav class="mmenu" id="mmenu" hidden aria-label="Menu"><a href="../#watch">Watch</a><a href="../#schedule">Schedule</a><a href="../blog/">Blog</a><a href="../#corporation">The Corporation</a><a href="../work-with-me/">Work with me</a><a href="./">Contact</a></nav>
 </header>
 <main><div class="in">
   <div class="eyebrow">Contact</div>
@@ -95,7 +96,7 @@ button.send:disabled{opacity:.6;cursor:default}
         <label>Your email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
       </div>
       <label>What's it about?
-        <select name="topic"><option>Collaboration</option><option>Sponsorship or business</option><option>Help with a tool</option><option>Something else</option></select></label>
+        <select name="topic"><option>Collaboration</option><option value="Sponsorship or business">Sponsorship or business</option><option>Help with a tool</option><option>Something else</option></select></label>
       <label>Message<textarea name="message" maxlength="4000" required></textarea></label>
       <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <button class="send" type="submit">Send message</button>
@@ -109,9 +110,10 @@ button.send:disabled{opacity:.6;cursor:default}
     </div>
   </div>
 </div></main>
-<footer><div class="in"><span>© 2025 itsCRA1G · <a href="../terms/">Terms of use</a></span><span class="fs"><a href="../blog/">Blog</a><a href="../tools/">Free tools</a><a href="https://discord.gg/MpxH5wesAD">Discord</a><a href="https://ko-fi.com/itscra1g">Ko-fi</a><a href="./">Contact</a></span></div></footer>
+<footer><div class="in"><span>© 2025 itsCRA1G · <a href="../terms/">Terms of use</a></span><span class="fs"><a href="../blog/">Blog</a><a href="../tools/">Free tools</a><a href="https://discord.gg/MpxH5wesAD">Discord</a><a href="https://ko-fi.com/itscra1g">Ko-fi</a><a href="../work-with-me/">Work with me</a><a href="./">Contact</a></span></div></footer>
 <script>
 (function(){
+try{if(/[?&]topic=sponsor/i.test(location.search))document.querySelector("select[name=topic]").value="Sponsorship or business"}catch(e){}
 var f=document.getElementById("f"),m=document.getElementById("msg"),b=f.querySelector("button.send"),t0=Date.now();
 document.getElementById("cp").onclick=function(){var e=document.getElementById("em").textContent,me=this;
   (navigator.clipboard?navigator.clipboard.writeText(e):Promise.reject()).then(function(){me.textContent="Copied"},function(){var r=document.createRange();r.selectNodeContents(document.getElementById("em"));var s=getSelection();s.removeAllRanges();s.addRange(r)})};

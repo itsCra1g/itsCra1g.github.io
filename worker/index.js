@@ -1,6 +1,7 @@
 // itscra1g.com: tiny server for the live bits of the home page.
 //   /api/live   -> is itsCRA1G live on Twitch / Kick, and how many viewers
 //   /api/clips  -> latest popular Twitch clips
+//   /api/stats  -> follower and member counts for the Work with me page
 //   /api/contact -> the contact form on /contact/, sent to Craig by email (Cloudflare Email Routing)
 // Everything else is served straight from the site files.
 // Keys live in Cloudflare (Worker > Settings > Variables and Secrets), never in this file:
@@ -10,6 +11,8 @@
 const CHANNEL = "itscra1g";
 const LIVE_TTL = 60;          // seconds: how long a live check is reused
 const CLIPS_TTL = 30 * 60;    // seconds: how long the clip list is reused
+const STATS_TTL = 60 * 60;    // seconds: how long follower counts are reused
+const DISCORD_INVITE = "MpxH5wesAD";
 
 const tokens = {};            // app tokens, kept while this copy of the Worker is running
 
@@ -18,6 +21,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/live") return cached(request, ctx, LIVE_TTL, () => live(env));
     if (url.pathname === "/api/clips") return cached(request, ctx, CLIPS_TTL, () => clips(env));
+    if (url.pathname === "/api/stats") return cached(request, ctx, STATS_TTL, () => stats(env));
     if (url.pathname === "/api/contact") return contact(request, env);
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     return env.ASSETS.fetch(request);
@@ -122,6 +126,35 @@ async function clips(env) {
     .slice(0, 6)
     .map(x => ({ title: x.title, url: x.url, thumb: x.thumbnail_url, views: x.view_count, duration: x.duration, created: x.created_at, by: x.creator_name }));
   return { clips: list };
+}
+
+// ---- /api/stats: each count is left out if its platform doesn't answer
+async function stats(env) {
+  const out = { checked: new Date().toISOString() };
+  const [tw, kk, dc] = await Promise.allSettled([
+    (async () => {
+      const u = await twitchGet(env, "users?login=" + CHANNEL);
+      const id = u.data && u.data[0] && u.data[0].id;
+      if (!id) return null;
+      const f = await twitchGet(env, "channels/followers?broadcaster_id=" + id + "&first=1");
+      return typeof f.total === "number" ? f.total : null;
+    })(),
+    (async () => {
+      const c = ((await kickGet(env, "channels?slug=" + CHANNEL)).data || [])[0] || {};
+      const n = c.followers_count ?? c.followersCount ?? c.followers;
+      return typeof n === "number" ? n : null;
+    })(),
+    (async () => {
+      const r = await fetch("https://discord.com/api/v10/invites/" + DISCORD_INVITE + "?with_counts=true");
+      if (!r.ok) return null;
+      const j = await r.json();
+      return typeof j.approximate_member_count === "number" ? j.approximate_member_count : null;
+    })()
+  ]);
+  if (tw.status === "fulfilled" && tw.value != null) out.twitchFollowers = tw.value;
+  if (kk.status === "fulfilled" && kk.value != null) out.kickFollowers = kk.value;
+  if (dc.status === "fulfilled" && dc.value != null) out.discordMembers = dc.value;
+  return out;
 }
 
 // ---- /api/contact

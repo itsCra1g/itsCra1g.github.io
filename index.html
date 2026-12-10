@@ -38,14 +38,15 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;color:var(--fg);text-wrap:
 .links a{color:#000;text-decoration:none;font:600 14px Inter,sans-serif;padding:8px 12px;border-radius:10px}
 .links a:hover{background:rgba(0,0,0,.08)}
 .links a.tl{color:var(--lime);background:#000}
-@media (max-width:760px){.links a:not(.tl){display:none}}
+.links a{white-space:nowrap}
+@media (max-width:1000px){.links a:not(.tl){display:none}}
 .mbtn{display:none;font:600 14px Inter,sans-serif;color:#000;background:transparent;border:2px solid #000;border-radius:10px;padding:6px 12px;cursor:pointer}
 .mmenu{background:var(--lime);border-top:2px solid #000;padding:6px max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));display:grid}
 .mmenu a{color:#000;text-decoration:none;font:600 17px Inter,sans-serif;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.15)}
 .mmenu a:last-child{border-bottom:0}
 .mmenu[hidden]{display:none}
-@media (max-width:760px){.mbtn{display:inline-block}.links{align-items:center;gap:8px}}
-@media (min-width:761px){.mmenu{display:none!important}}
+@media (max-width:1000px){.mbtn{display:inline-block}.links{align-items:center;gap:8px}}
+@media (min-width:1001px){.mmenu{display:none!important}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--lime);color:#000}
@@ -189,13 +190,13 @@ footer a{color:var(--mute)}
 <header class="nav"><div class="in">
   <a class="brand" href="./" aria-label="itsCRA1G home"><img src="img/wordmark.png" alt="itsCra1g"></a>
   <nav class="links">
-    <a href="#watch">Watch</a><a href="#schedule">Schedule</a><a href="blog/">Blog</a><a href="#corporation">The Corporation</a>
+    <a href="#watch">Watch</a><a href="#schedule">Schedule</a><a href="blog/">Blog</a><a href="#corporation">The Corporation</a><a href="work-with-me/">Work with me</a>
     <a href="contact/">Contact</a>
     <a class="tl" href="tools/">Free tools</a>
     <button class="mbtn" type="button" aria-expanded="false" aria-controls="mmenu">Menu</button>
   </nav>
 </div>
-<nav class="mmenu" id="mmenu" hidden aria-label="Menu"><a href="#watch">Watch</a><a href="#schedule">Schedule</a><a href="blog/">Blog</a><a href="#corporation">The Corporation</a><a href="contact/">Contact</a></nav>
+<nav class="mmenu" id="mmenu" hidden aria-label="Menu"><a href="#watch">Watch</a><a href="#schedule">Schedule</a><a href="blog/">Blog</a><a href="#corporation">The Corporation</a><a href="work-with-me/">Work with me</a><a href="contact/">Contact</a></nav>
 </header>
 
 <div class="hero" id="watch"><div class="in">
@@ -297,12 +298,12 @@ footer a{color:var(--mute)}
 </div></section>
 
 <section><div class="in support">
-  <div><div class="eyebrow">Support</div><h2>Support the stream</h2><p>The tools will always be free. If they've helped you, or you enjoy the stream, you can support what I do on Ko-fi. Business enquiries: <a href="contact/">get in touch</a>.</p></div>
+  <div><div class="eyebrow">Support</div><h2>Support the stream</h2><p>The tools will always be free. If they've helped you, or you enjoy the stream, you can support what I do on Ko-fi. Brands and business: <a href="work-with-me/">work with me</a>.</p></div>
   <a class="btn" style="--c:#FF5E5B" href="https://ko-fi.com/itscra1g"><svg viewBox="0 0 24 24"><path d="M3 5h14.5a4 4 0 0 1 0 8H17v1a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V5Zm14 2v4h.5a2 2 0 0 0 0-4H17Z"/></svg>Support on Ko-fi</a>
 </div></section>
 </main>
 
-<footer><div class="in"><span>© 2025 itsCRA1G · <a href="terms/">Terms of use</a></span><span class="fs"><a href="blog/">Blog</a><a href="tools/">Free tools</a><a href="https://discord.gg/MpxH5wesAD">Discord</a><a href="https://ko-fi.com/itscra1g">Ko-fi</a><a href="contact/">Contact</a></span></div></footer>
+<footer><div class="in"><span>© 2025 itsCRA1G · <a href="terms/">Terms of use</a></span><span class="fs"><a href="blog/">Blog</a><a href="tools/">Free tools</a><a href="https://discord.gg/MpxH5wesAD">Discord</a><a href="https://ko-fi.com/itscra1g">Ko-fi</a><a href="work-with-me/">Work with me</a><a href="contact/">Contact</a></span></div></footer>
 <script>
 /* Schedule in UK time. Days: 0=Sun … 6=Sat */
 (function(){
