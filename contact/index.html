@@ -31,6 +31,12 @@ a{color:var(--acc)}
 .links a:hover{background:rgba(0,0,0,.08)}
 .links a.tl{color:var(--lime);background:#000}
 @media (max-width:760px){.links a:not(.tl){display:none}}
+.mbtn{display:none;font:600 14px Inter,sans-serif;color:#000;background:transparent;border:2px solid #000;border-radius:10px;padding:6px 12px;cursor:pointer}
+.mmenu{background:var(--lime);border-top:2px solid #000;padding:6px max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));display:grid}
+.mmenu a{color:#000;text-decoration:none;font:600 17px Inter,sans-serif;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.15)}
+.mmenu a:last-child{border-bottom:0}
+@media (max-width:760px){.mbtn{display:inline-block}.links{align-items:center;gap:8px}}
+@media (min-width:761px){.mmenu{display:none!important}}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:14px;font:700 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--edge2);color:var(--fg);background:var(--tile2);transition:transform .15s,border-color .15s}
 .btn svg{width:19px;height:19px;fill:var(--c,#fff)}
 .btn:hover{transform:translateY(-1px);border-color:var(--c,var(--acc))}
@@ -70,9 +76,13 @@ button.send:disabled{opacity:.6;cursor:default}
   <a class="brand" href="../" aria-label="itsCRA1G home"><img src="../img/wordmark.png" alt="itsCra1g"></a>
   <nav class="links">
     <a href="../#watch">Watch</a><a href="../#schedule">Schedule</a><a href="../blog/">Blog</a><a href="../#corporation">The Corporation</a>
+    <a href="./">Contact</a>
     <a class="tl" href="../tools/">Free tools</a>
+    <button class="mbtn" type="button" aria-expanded="false" aria-controls="mmenu">Menu</button>
   </nav>
-</div></header>
+</div>
+<nav class="mmenu" id="mmenu" hidden aria-label="Menu"><a href="../#watch">Watch</a><a href="../#schedule">Schedule</a><a href="../blog/">Blog</a><a href="../#corporation">The Corporation</a><a href="./">Contact</a></nav>
+</header>
 <main><div class="in">
   <div class="eyebrow">Contact</div>
   <h1>Get in touch</h1>
@@ -115,5 +125,8 @@ f.onsubmit=function(ev){ev.preventDefault();m.className="msg";
   .finally(function(){b.disabled=false;b.textContent="Send message"})};
 })();
 </script>
+<script>(function(){var b=document.querySelector(".mbtn"),m=document.getElementById("mmenu");if(!b||!m)return;
+b.addEventListener("click",function(){var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",o);b.textContent=o?"Close":"Menu"});
+m.addEventListener("click",function(e){if(e.target.tagName==="A"){m.hidden=true;b.setAttribute("aria-expanded","false");b.textContent="Menu"}})})();</script>
 </body>
 </html>
