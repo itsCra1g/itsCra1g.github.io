@@ -1,5 +1,5 @@
 // Cloudflare settings for itscra1g.com. The whole repo is the website.
-// worker/index.js answers /api/live and /api/clips; everything else is plain site files.
+// worker/index.js answers /api/live, /api/clips and /api/contact; everything else is plain site files.
 {
   "name": "itscra1g",
   "main": "worker/index.js",
@@ -11,5 +11,6 @@
     "not_found_handling": "none",
     "run_worker_first": ["/api/*"]
   },
+  "send_email": [{ "name": "MAILER" }],
   "observability": { "enabled": true }
 }

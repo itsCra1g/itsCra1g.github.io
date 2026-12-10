@@ -1,9 +1,11 @@
 // itscra1g.com: tiny server for the live bits of the home page.
 //   /api/live   -> is itsCRA1G live on Twitch / Kick, and how many viewers
 //   /api/clips  -> latest popular Twitch clips
+//   /api/contact -> the contact form on /contact/, sent to Craig by email (Cloudflare Email Routing)
 // Everything else is served straight from the site files.
 // Keys live in Cloudflare (Worker > Settings > Variables and Secrets), never in this file:
 //   TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET, KICK_CLIENT_ID, KICK_CLIENT_SECRET
+//   CONTACT_TO  (the inbox contact-form messages go to; must be a verified Email Routing destination)
 
 const CHANNEL = "itscra1g";
 const LIVE_TTL = 60;          // seconds: how long a live check is reused
@@ -16,6 +18,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/live") return cached(request, ctx, LIVE_TTL, () => live(env));
     if (url.pathname === "/api/clips") return cached(request, ctx, CLIPS_TTL, () => clips(env));
+    if (url.pathname === "/api/contact") return contact(request, env);
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     return env.ASSETS.fetch(request);
   }
@@ -119,4 +122,53 @@ async function clips(env) {
     .slice(0, 6)
     .map(x => ({ title: x.title, url: x.url, thumb: x.thumbnail_url, views: x.view_count, duration: x.duration, created: x.created_at, by: x.creator_name }));
   return { clips: list };
+}
+
+// ---- /api/contact
+const FROM = "website@itscra1g.com";
+function clean(s, max) { return String(s == null ? "" : s).replace(/[\r\n]+/g, " ").trim().slice(0, max); }
+function b64(s) { return btoa(String.fromCharCode(...new TextEncoder().encode(s))); }
+
+async function contact(request, env) {
+  if (request.method !== "POST") return json({ error: "Use the form on itscra1g.com/contact/." }, 405);
+  let d;
+  try { d = await request.json(); } catch (e) { return json({ error: "That didn't send. Please try again." }, 400); }
+  // bots: the hidden box is filled, or the form was sent faster than a person could type
+  if (d.website || (+d.t || 0) < 3000) return json({ ok: true });
+  const name = clean(d.name, 80), email = clean(d.email, 120), topic = clean(d.topic, 40) || "Contact";
+  const message = String(d.message || "").replace(/\r/g, "").trim().slice(0, 4000);
+  if (!name || !/^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$/.test(email) || message.length < 10)
+    return json({ error: "Please fill in your name, a valid email and a message." }, 400);
+  if (!env.MAILER || !env.CONTACT_TO) return json({ error: "The form isn't switched on yet. Please email business@itscra1g.com." }, 503);
+
+  // at most 3 messages an hour from one connection
+  const ip = request.headers.get("cf-connecting-ip") || "x";
+  const key = new Request("https://itscra1g.com/__rate/contact/" + encodeURIComponent(ip));
+  const hit = await caches.default.match(key);
+  const count = hit ? +(await hit.text()) || 0 : 0;
+  if (count >= 3) return json({ error: "Thanks, I've got your messages. Please wait a while before sending another." }, 429);
+  await caches.default.put(key, new Response(String(count + 1), { headers: { "cache-control": "max-age=3600" } }));
+
+  const subject = "[itscra1g.com] " + topic + " from " + name;
+  const body = "From: " + name + " <" + email + ">\nAbout: " + topic + "\n\n" + message + "\n\n--\nSent from the contact form on itscra1g.com. Reply to this email to answer " + name + ".";
+  const raw = [
+    "From: itscra1g.com <" + FROM + ">",
+    "To: <" + env.CONTACT_TO + ">",
+    "Reply-To: =?UTF-8?B?" + b64(name) + "?= <" + email + ">",
+    "Subject: =?UTF-8?B?" + b64(subject) + "?=",
+    "Date: " + new Date().toUTCString(),
+    "Message-ID: <" + crypto.randomUUID() + "@itscra1g.com>",
+    "MIME-Version: 1.0",
+    "Content-Type: text/plain; charset=utf-8",
+    "Content-Transfer-Encoding: base64",
+    "",
+    b64(body.replace(/\n/g, "\r\n")).replace(/.{76}/g, "$&\r\n")
+  ].join("\r\n");
+  try {
+    const { EmailMessage } = await import("cloudflare:email");
+    await env.MAILER.send(new EmailMessage(FROM, env.CONTACT_TO, raw));
+  } catch (e) {
+    return json({ error: "That didn't send. Please email business@itscra1g.com instead." }, 502);
+  }
+  return json({ ok: true });
 }

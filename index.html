@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://itscra1g.com/">
 <title>itsCRA1G: streamer from Scotland</title>
 <meta name="description" content="itsCRA1G streams on Twitch and Kick from Scotland, Monday, Wednesday and Friday from 8pm UK. Join The Corporation, read the blog, and grab free tools for your own streams.">
 <meta property="og:title" content="itsCRA1G: streamer from Scotland">
@@ -103,6 +104,15 @@ section + section{border-top:1px solid var(--edge)}
 .day.on .lt{color:#1a1a1a}
 .day.today{outline:2px solid #fff;outline-offset:2px}
 .zones{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.cal{margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 28px;align-items:center;padding:22px;border:1px solid var(--edge);border-radius:20px;background:var(--tile)}
+.cal .k{display:block;font:700 11px Inter,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.cdbig b{font:400 clamp(30px,4vw,44px)/1 Anton,Impact,sans-serif;color:var(--lime);letter-spacing:.5px;white-space:nowrap}
+.calbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.calbtns .k{flex-basis:100%;margin-bottom:0}
+.calbtns .btn{padding:10px 14px;font-size:14px}
+.calnote{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--mute)}
+@media (max-width:700px){.cal{grid-template-columns:1fr}}
+.next .cd{margin-left:6px;font-weight:700;color:#000}
 .zones span{font-size:13.5px;color:var(--body);background:var(--tile);border:1px solid var(--edge);border-radius:999px;padding:6px 12px}
 .zones b{color:var(--fg);font-weight:600}
 
@@ -165,6 +175,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--mute)}
 @media (max-width:600px){.player{box-shadow:none;border-width:2px;border-radius:14px}.player .tag{left:12px;top:12px;font-size:10px;padding:4px 8px}.player .off{padding:44px 16px 16px}.player .off span{font-size:13px}.cta .btn{flex:1 1 auto;justify-content:center}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://itscra1g.com/#site", "url": "https://itscra1g.com/", "name": "itsCRA1G", "publisher": {"@id": "https://itscra1g.com/#me"}}, {"@type": "Person", "@id": "https://itscra1g.com/#me", "name": "itsCRA1G", "url": "https://itscra1g.com/", "image": "https://itscra1g.com/img/icon.png", "description": "Streamer from Scotland, live on Twitch and Kick.", "email": "business@itscra1g.com", "sameAs": ["https://www.twitch.tv/itscra1g", "https://kick.com/itscra1g", "https://www.youtube.com/@ItsCra1g", "https://www.tiktok.com/@itscra1g", "https://x.com/ItsCra1gtv", "https://ko-fi.com/itscra1g"]}]}</script>
 </head>
 <body>
 
@@ -194,7 +205,7 @@ footer a{color:var(--mute)}
       <div class="cover" id="cover"><div class="grid"></div><div class="tag">Twitch</div>
       <div class="off"><div><b>Offline right now</b><span>The stream plays here when I'm live.<br>Monday, Wednesday and Friday from 8pm UK.</span></div></div></div>
     </div>
-    <div class="next"><span id="nextL">Next stream: <b id="nextT">Monday, 8pm UK</b></span></div>
+    <div class="next"><span id="nextL">Next stream: <b id="nextT">Monday, 8pm UK</b></span><span class="cd" id="cdHero"></span></div>
   </div>
 </div></div>
 
@@ -212,6 +223,17 @@ footer a{color:var(--mute)}
   <div class="sh"><div><div class="eyebrow">Schedule</div><h2>When I'm live</h2><p>Monday, Wednesday and Friday, 8pm to 11pm UK time. <span id="yourTime"></span></p></div></div>
   <div class="week" id="week"></div>
   <div class="zones" id="zones"></div>
+  <div class="cal">
+    <div class="cdbig"><span class="k">Next stream in</span><b id="cdBig">…</b></div>
+    <div class="calbtns">
+      <span class="k">Add to your calendar</span>
+      <a class="btn" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fitscra1g.com%2Fschedule.ics" target="_blank" rel="noopener">Google Calendar</a>
+      <a class="btn" href="webcal://itscra1g.com/schedule.ics">Apple Calendar</a>
+      <a class="btn" href="https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Fitscra1g.com%2Fschedule.ics&amp;name=itsCRA1G%20streams" target="_blank" rel="noopener">Outlook</a>
+      <a class="btn" href="schedule.ics" download>Download .ics</a>
+    </div>
+    <p class="calnote">It updates by itself if the schedule changes, and reminds you 15 minutes before each stream.</p>
+  </div>
 </div></section>
 
 <section id="clips" hidden><div class="in">
@@ -264,12 +286,12 @@ footer a{color:var(--mute)}
 </div></section>
 
 <section><div class="in support">
-  <div><div class="eyebrow">Support</div><h2>Support the stream</h2><p>The tools will always be free. If they've helped you, or you enjoy the stream, you can support what I do on Ko-fi.</p></div>
+  <div><div class="eyebrow">Support</div><h2>Support the stream</h2><p>The tools will always be free. If they've helped you, or you enjoy the stream, you can support what I do on Ko-fi. Business enquiries: <a href="contact/">get in touch</a>.</p></div>
   <a class="btn" style="--c:#FF5E5B" href="https://ko-fi.com/itscra1g"><svg viewBox="0 0 24 24"><path d="M3 5h14.5a4 4 0 0 1 0 8H17v1a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V5Zm14 2v4h.5a2 2 0 0 0 0-4H17Z"/></svg>Support on Ko-fi</a>
 </div></section>
 </main>
 
-<footer><div class="in"><span>© 2025 itsCRA1G · <a href="terms/">Terms of use</a></span><span class="fs"><a href="blog/">Blog</a><a href="tools/">Free tools</a><a href="https://discord.gg/MpxH5wesAD">Discord</a><a href="https://ko-fi.com/itscra1g">Ko-fi</a></span></div></footer>
+<footer><div class="in"><span>© 2025 itsCRA1G · <a href="terms/">Terms of use</a></span><span class="fs"><a href="blog/">Blog</a><a href="tools/">Free tools</a><a href="https://discord.gg/MpxH5wesAD">Discord</a><a href="https://ko-fi.com/itscra1g">Ko-fi</a><a href="contact/">Contact</a></span></div></footer>
 <script>
 /* Schedule in UK time. Days: 0=Sun … 6=Sat */
 (function(){
@@ -296,6 +318,16 @@ if(next)document.getElementById("nextT").textContent=(ukParts(next).day===uk.day
 if(next){var z=[["US East","America/New_York"],["US Central","America/Chicago"],["US West","America/Los_Angeles"]],zh="";
   z.forEach(function(x){zh+='<span>'+x[0]+': <b>'+fmt(next,x[1],{hour:"numeric",minute:"2-digit",hour12:true})+'–'+fmt(new Date(next.getTime()+3*3600e3),x[1],{hour:"numeric",minute:"2-digit",hour12:true})+'</b></span>'});
   document.getElementById("zones").innerHTML=zh}
+/* countdown */
+function tick(){var t=new Date(),u=ukParts(t);
+  var on=SHOW.indexOf(u.day)>=0&&u.hour>=START&&u.hour<END;
+  var nx=null;for(var k=0;k<SHOW.length;k++){var c=nextUk(SHOW[k],START,t);if(c&&(!nx||c<nx))nx=c}
+  var txt;if(on)txt="On now";else if(nx){var m=Math.max(0,Math.round((nx-t)/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;
+    txt=d?d+"d "+h+"h":h?h+"h "+mm+"m":mm+"m"}
+  var b=document.getElementById("cdBig");if(b)b.textContent=txt||"";
+  var hc=document.getElementById("cdHero");if(hc)hc.textContent=on?"· on now":txt?"· in "+txt:"";
+  var k2=document.querySelector(".cdbig .k");if(k2)k2.textContent=on?"Scheduled":"Next stream in"}
+tick();setInterval(tick,30000);
 })();
 </script>
 <script src="https://player.twitch.tv/js/embed/v1.js"></script>
