@@ -235,6 +235,8 @@ html.dock .m.miss{display:none!important}
 .qpan .qa{display:flex;gap:6px;flex-wrap:wrap}
 .qpan .qi .qa .on{background:#4DA3FF;border-color:#4DA3FF;color:#000}.qpan .qi .qa .on:hover{color:#000;border-color:#fff}
 .qpan .qi.done .qa .ok{color:#3DDC97;border-color:rgba(61,220,151,.4)}
+.qpan .qi .qa .rf.sure{color:#fff;border-color:#FF6B6B;background:rgba(255,107,107,.14)}
+.qpan .qi .qa button:disabled{cursor:default}
 .dock .m.ev.big{border:1px solid rgb(var(--gr));border-left-width:3px;border-radius:8px;background:rgba(var(--gr),.16);box-shadow:0 0 10px rgba(var(--gr),.5),inset 0 0 10px rgba(var(--gr),.12);margin:6px 2px}
 .dock .m.ev.big.pulse{animation:bigP 1.3s ease-in-out 3}
 @keyframes bigP{50%{box-shadow:0 0 22px rgba(var(--gr),.95),inset 0 0 16px rgba(var(--gr),.3)}}
@@ -760,7 +762,7 @@ public class CPHInline
         <p class="hint">Messages go out from your own account, not your bot account. YouTube only takes 200 characters, so a longer message is cut short there.</p>
         <h3>Moderate from the dock</h3>
         <p>Click a chatter's name in the dock to delete their message (Twitch), time them out for 1 minute, 10 minutes, 1 hour or 1 day, ban them (it asks first), or lift a ban or timeout (Twitch and Kick). It works on Twitch, Kick and YouTube and acts as your own account. It needs one more small Streamer.bot action, imported the same way:</p>
-        <div class="copy"><input id="modImp" readonly aria-label="Mod import code" value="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"><button class="btn" data-copy="modImp">Copy</button></div>
+        <div class="copy"><input id="modImp" readonly aria-label="Mod import code" value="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"><button class="btn" data-copy="modImp">Copy</button></div>
         <details><summary>Or set it up by hand</summary>
           <ol class="steps" style="margin-top:12px">
             <li>In Streamer.bot's <strong>Actions</strong> tab, right-click and pick <strong>Add</strong>. Name it exactly <code>Combined Chat Mod</code>.</li>
@@ -768,8 +770,8 @@ public class CPHInline
           </ol>
           <pre class="code" id="modCode">// Combined Chat Mod for Streamer.bot, free from itsCRA1G (itscra1g.com/chat)
 // Lets the Combined Chat dock in OBS time out, ban, unban, delete and pin messages,
-// shout out raiders, list your channel point rewards, and show a chat message on stream
-// (the &quot;Show on stream&quot; overlay).
+// shout out raiders, list your channel point rewards, complete or refund Twitch redeems,
+// and show a chat message on stream (the "Show on stream" overlay).
 // No trigger needed: the dock runs this action itself.
 using System;
 
@@ -777,139 +779,156 @@ public class CPHInline
 {
     string Arg(string key)
     {
-        return args.ContainsKey(key) &amp;&amp; args[key] != null ? Convert.ToString(args[key]).Trim() : &quot;&quot;;
+        return args.ContainsKey(key) &amp;&amp; args[key] != null ? Convert.ToString(args[key]).Trim() : "";
     }
 
     public bool Execute()
     {
-        string platform = Arg(&quot;platform&quot;).ToLower();
-        string act = Arg(&quot;act&quot;).ToLower();
-        string user = Arg(&quot;user&quot;);
-        string userId = Arg(&quot;userId&quot;);
-        string msgId = Arg(&quot;msgId&quot;);
+        string platform = Arg("platform").ToLower();
+        string act = Arg("act").ToLower();
+        string user = Arg("user");
+        string userId = Arg("userId");
+        string msgId = Arg("msgId");
         int secs;
-        if (!int.TryParse(Arg(&quot;secs&quot;), out secs) || secs &lt; 1) secs = 600;
+        if (!int.TryParse(Arg("secs"), out secs) || secs &lt; 1) secs = 600;
         if (secs &gt; 1209600) secs = 1209600;
-        string reason = &quot;Combined Chat&quot;;
+        string reason = "Combined Chat";
         bool ok = false;
 
         // show a message on stream, or take it off: passed straight to the overlay
-        if (act == &quot;feature&quot; || act == &quot;unfeature&quot;)
+        if (act == "feature" || act == "unfeature")
         {
-            string payload = act == &quot;feature&quot; ? Arg(&quot;payload&quot;) : &quot;{\&quot;ccFeature\&quot;:\&quot;clear\&quot;}&quot;;
-            if (!payload.StartsWith(&quot;{\&quot;ccFeature\&quot;&quot;)) return false;
+            string payload = act == "feature" ? Arg("payload") : "{\"ccFeature\":\"clear\"}";
+            if (!payload.StartsWith("{\"ccFeature\"")) return false;
             CPH.WebsocketBroadcastJson(payload);
             return true;
         }
 
-        // pin or unpin a Twitch message (newer Streamer.bot versions only, so it&#x27;s looked up by name)
-        if (act == &quot;pin&quot; || act == &quot;unpin&quot;)
+        // pin or unpin a Twitch message (newer Streamer.bot versions only, so it's looked up by name)
+        if (act == "pin" || act == "unpin")
         {
-            if (platform != &quot;twitch&quot;) return false;
+            if (platform != "twitch") return false;
             try
             {
-                if (act == &quot;unpin&quot;)
+                if (act == "unpin")
                 {
-                    var un = CPH.GetType().GetMethod(&quot;TwitchUnpinMessage&quot;, Type.EmptyTypes);
+                    var un = CPH.GetType().GetMethod("TwitchUnpinMessage", Type.EmptyTypes);
                     return un != null &amp;&amp; (bool)un.Invoke(CPH, null);
                 }
                 if (msgId.Length == 0) return false;
                 System.Reflection.MethodInfo pin = null;
-                foreach (var x in CPH.GetType().GetMethods()) if (x.Name == &quot;TwitchPinChatMessage&quot; &amp;&amp; x.GetParameters().Length == 2) pin = x;
-                if (pin == null) { CPH.LogWarn(&quot;Combined Chat Mod: this Streamer.bot can&#x27;t pin messages, update Streamer.bot&quot;); return false; }
+                foreach (var x in CPH.GetType().GetMethods()) if (x.Name == "TwitchPinChatMessage" &amp;&amp; x.GetParameters().Length == 2) pin = x;
+                if (pin == null) { CPH.LogWarn("Combined Chat Mod: this Streamer.bot can't pin messages, update Streamer.bot"); return false; }
                 int ps;
-                object dur = int.TryParse(Arg(&quot;secs&quot;), out ps) &amp;&amp; ps &gt; 0 ? (object)Math.Min(1800, Math.Max(30, ps)) : null;
+                object dur = int.TryParse(Arg("secs"), out ps) &amp;&amp; ps &gt; 0 ? (object)Math.Min(1800, Math.Max(30, ps)) : null;
                 return (bool)pin.Invoke(CPH, new object[] { msgId, dur });
             }
-            catch (Exception ex) { CPH.LogWarn(&quot;Combined Chat Mod: pin failed (&quot; + ex.Message + &quot;)&quot;); return false; }
+            catch (Exception ex) { CPH.LogWarn("Combined Chat Mod: pin failed (" + ex.Message + ")"); return false; }
         }
 
         // send your Twitch channel point rewards to the dock, so you can pick which ones go in the Redeems list
-        if (act == &quot;rewards&quot;)
+        if (act == "rewards")
         {
-            var sb = new System.Text.StringBuilder(&quot;{\&quot;ccRewards\&quot;:[&quot;);
+            var sb = new System.Text.StringBuilder("{\"ccRewards\":[");
             int n = 0;
             try
             {
-                var gr = CPH.GetType().GetMethod(&quot;TwitchGetRewards&quot;, Type.EmptyTypes);
+                var gr = CPH.GetType().GetMethod("TwitchGetRewards", Type.EmptyTypes);
                 var rs = gr == null ? null : gr.Invoke(CPH, null) as System.Collections.IEnumerable;
                 if (rs != null)
                     foreach (var r in rs)
                     {
                         var t = r.GetType();
                         Func&lt;string, object&gt; get = pn =&gt; { var p = t.GetProperty(pn); return p == null ? null : p.GetValue(r, null); };
-                        string title = Convert.ToString(get(&quot;Title&quot;) ?? &quot;&quot;);
+                        string title = Convert.ToString(get("Title") ?? "");
                         if (title.Length == 0) continue;
                         var esc = new System.Text.StringBuilder();
-                        foreach (char ch in title) { if (ch == &#x27;&quot;&#x27; || ch == &#x27;\\&#x27;) esc.Append(&#x27;\\&#x27;).Append(ch); else if (ch &lt; 32) esc.Append(&#x27; &#x27;); else esc.Append(ch); }
-                        sb.Append(n++ &gt; 0 ? &quot;,&quot; : &quot;&quot;).Append(&quot;{\&quot;t\&quot;:\&quot;&quot;).Append(esc).Append(&quot;\&quot;,\&quot;c\&quot;:&quot;).Append(Convert.ToInt32(get(&quot;Cost&quot;) ?? 0)).Append(&quot;,\&quot;on\&quot;:&quot;).Append(Convert.ToBoolean(get(&quot;Enabled&quot;) ?? true) ? &quot;true&quot; : &quot;false&quot;).Append(&quot;}&quot;);
+                        foreach (char ch in title) { if (ch == '"' || ch == '\\') esc.Append('\\').Append(ch); else if (ch &lt; 32) esc.Append(' '); else esc.Append(ch); }
+                        sb.Append(n++ &gt; 0 ? "," : "").Append("{\"t\":\"").Append(esc).Append("\",\"c\":").Append(Convert.ToInt32(get("Cost") ?? 0)).Append(",\"on\":").Append(Convert.ToBoolean(get("Enabled") ?? true) ? "true" : "false")
+                          .Append(",\"own\":").Append(Convert.ToBoolean(get("IsOurs") ?? false) ? "true" : "false").Append("}");
                     }
             }
             catch (Exception) { }
-            CPH.WebsocketBroadcastJson(sb.Append(&quot;]}&quot;).ToString());
+            CPH.WebsocketBroadcastJson(sb.Append("]}").ToString());
             return true;
         }
 
-        // shout out a raider: Twitch&#x27;s own shoutout plus a chat message (Kick gets the chat message)
-        if (act == &quot;shoutout&quot;)
+        // complete or refund a Twitch channel point redeem (the reward must be made in Streamer.bot)
+        if (act == "fulfil" || act == "refund")
+        {
+            string rewardId = Arg("rewardId"), redemptionId = Arg("redemptionId");
+            bool done = false;
+            if (platform == "twitch" &amp;&amp; rewardId.Length &gt; 0 &amp;&amp; redemptionId.Length &gt; 0)
+            {
+                try { done = act == "refund" ? CPH.TwitchRedemptionCancel(rewardId, redemptionId) : CPH.TwitchRedemptionFulfill(rewardId, redemptionId); }
+                catch (Exception ex) { CPH.LogWarn("Combined Chat Mod: redeem " + act + " failed (" + ex.Message + ")"); }
+            }
+            var safe = new System.Text.StringBuilder();
+            foreach (char ch in redemptionId) if (char.IsLetterOrDigit(ch) || ch == '-') safe.Append(ch);
+            CPH.WebsocketBroadcastJson("{\"ccRedeem\":{\"id\":\"" + safe + "\",\"act\":\"" + act + "\",\"ok\":" + (done ? "true" : "false") + "}}");
+            return true;
+        }
+
+        // shout out a raider: Twitch's own shoutout plus a chat message (Kick gets the chat message)
+        if (act == "shoutout")
         {
             if (user.Length == 0) return false;
-            string msg = Arg(&quot;msg&quot;);
-            if (platform == &quot;twitch&quot;)
+            string msg = Arg("msg");
+            if (platform == "twitch")
             {
                 try
                 {
-                    var so = CPH.GetType().GetMethod(&quot;TwitchSendShoutoutByLogin&quot;, new[] { typeof(string) });
+                    var so = CPH.GetType().GetMethod("TwitchSendShoutoutByLogin", new[] { typeof(string) });
                     if (so != null) so.Invoke(CPH, new object[] { user });
                 }
                 catch (Exception) { }
                 if (msg.Length &gt; 0) CPH.SendMessage(msg, false);
             }
-            else if (platform == &quot;kick&quot; &amp;&amp; msg.Length &gt; 0) CPH.SendKickMessage(msg, false);
+            else if (platform == "kick" &amp;&amp; msg.Length &gt; 0) CPH.SendKickMessage(msg, false);
             return true;
         }
 
         try
         {
-            if (platform == &quot;twitch&quot;)
+            if (platform == "twitch")
             {
                 // false = act as your own account, not the bot account
-                if (act == &quot;delete&quot; &amp;&amp; msgId.Length &gt; 0) ok = CPH.TwitchDeleteChatMessage(msgId, false);
+                if (act == "delete" &amp;&amp; msgId.Length &gt; 0) ok = CPH.TwitchDeleteChatMessage(msgId, false);
                 else if (user.Length == 0) return false;
-                else if (act == &quot;timeout&quot;) ok = CPH.TwitchTimeoutUser(user, secs, reason, false);
-                else if (act == &quot;ban&quot;) ok = CPH.TwitchBanUser(user, reason, false);
-                else if (act == &quot;unban&quot;) ok = CPH.TwitchUnbanUser(user, false);
+                else if (act == "timeout") ok = CPH.TwitchTimeoutUser(user, secs, reason, false);
+                else if (act == "ban") ok = CPH.TwitchBanUser(user, reason, false);
+                else if (act == "unban") ok = CPH.TwitchUnbanUser(user, false);
             }
-            else if (platform == &quot;kick&quot;)
+            else if (platform == "kick")
             {
                 if (user.Length == 0) return false;
-                if (act == &quot;timeout&quot;) ok = CPH.KickTimeoutUser(user, secs, reason, false);
-                else if (act == &quot;ban&quot;) ok = CPH.KickBanUser(user, reason, false);
-                else if (act == &quot;unban&quot;) ok = CPH.KickUnbanUser(user, false);
+                if (act == "timeout") ok = CPH.KickTimeoutUser(user, secs, reason, false);
+                else if (act == "ban") ok = CPH.KickBanUser(user, reason, false);
+                else if (act == "unban") ok = CPH.KickUnbanUser(user, false);
             }
-            else if (platform == &quot;youtube&quot;)
+            else if (platform == "youtube")
             {
                 string id = userId.Length &gt; 0 ? userId : user;
                 if (id.Length == 0) return false;
-                string broadcastId = Arg(&quot;broadcastId&quot;);
+                string broadcastId = Arg("broadcastId");
                 if (broadcastId.Length == 0)
                 {
                     object b = CPH.YouTubeGetLatestMonitoredBroadcast();
-                    var prop = b == null ? null : b.GetType().GetProperty(&quot;Id&quot;);
+                    var prop = b == null ? null : b.GetType().GetProperty("Id");
                     if (prop != null) broadcastId = Convert.ToString(prop.GetValue(b, null));
                 }
-                if (broadcastId.Length == 0) { CPH.LogWarn(&quot;Combined Chat Mod: no live YouTube broadcast found&quot;); return false; }
-                if (act == &quot;timeout&quot;) ok = CPH.YouTubeTimeoutUserById(id, secs, broadcastId);
-                else if (act == &quot;ban&quot;) ok = CPH.YouTubeBanUserById(id, broadcastId);
+                if (broadcastId.Length == 0) { CPH.LogWarn("Combined Chat Mod: no live YouTube broadcast found"); return false; }
+                if (act == "timeout") ok = CPH.YouTubeTimeoutUserById(id, secs, broadcastId);
+                else if (act == "ban") ok = CPH.YouTubeBanUserById(id, broadcastId);
             }
         }
         catch (Exception e)
         {
-            CPH.LogWarn(&quot;Combined Chat Mod (&quot; + platform + &quot; &quot; + act + &quot;): &quot; + e.Message);
+            CPH.LogWarn("Combined Chat Mod (" + platform + " " + act + "): " + e.Message);
             return false;
         }
 
-        if (!ok) CPH.LogWarn(&quot;Combined Chat Mod: &quot; + platform + &quot; &quot; + act + &quot; on &quot; + user + &quot; didn&#x27;t work&quot;);
+        if (!ok) CPH.LogWarn("Combined Chat Mod: " + platform + " " + act + " on " + user + " didn't work");
         return true;
     }
 }
@@ -919,7 +938,7 @@ public class CPHInline
         <p class="hint">The ban or timeout shows in the dock as a mod action once the platform confirms it. YouTube only allows timeouts and bans, while you're live. Kick and YouTube can't delete single messages through Streamer.bot. The same action sends <strong>Shoutout</strong> from raid rows: if you imported it before 12 December 2026, delete the old one and import it again.</p>
         <h3 id="extras">Handy extras in the dock</h3>
         <ul class="hint">
-          <li><strong>Redeems:</strong> channel point redeems land in a list with a <strong>Done</strong> button, so nothing gets forgotten mid-game. In settings (the cog), list rewards that need nothing from you to keep them out.</li>
+          <li><strong>Redeems:</strong> channel point redeems land in a list with a <strong>Done</strong> button, so nothing gets forgotten mid-game. On Twitch, <strong>Done</strong> also marks the redeem complete, and <strong>Refund</strong> gives the viewer their points back. That only works for rewards made in Streamer.bot with <em>Redemptions skip queue</em> left off. In settings (the cog), list rewards that need nothing from you to keep them out.</li>
           <li><strong>Highlights:</strong> messages that @ you stand out with a glow. Add your own words in settings, like <em>loadout</em> or <em>sens</em>, and switch on a ping if you want one. The ping plays on your PC, so check your desktop audio isn't sending it to stream.</li>
           <li><strong>Quick replies:</strong> save the things you type all the time in settings, one per line, then send them from the lightning button next to the message box.</li>
           <li><strong>Raid shoutouts:</strong> press <strong>Shoutout</strong> on a raid in the activity list to send Twitch's own shoutout and a chat message (Kick gets the chat message). Change the message in settings.</li>
@@ -1241,7 +1260,8 @@ function overlay(){
     var input=pick(x.userInput,x.user_input,d.userInput,d.user_input,x.rawInput,d.rawInput,x.input,d.input);
     var title=String(pick(r.title,r.name,x.rewardTitle,x.reward_title,x.rewardName,d.rewardTitle,d.rewardName,x.title));
     if(cfg.dock&&(!name||!title))sysLine((PL[src]||PL.twitch).n+" redeem arrived without a "+(!name?"name":"reward title")+". Fields: "+Object.keys(x).concat(Object.keys(r).map(function(k){return "reward."+k})).join(", ").slice(0,400));
-    return {type:"redeem",name:name||"Someone",title:title,amount:num(r.cost,x.cost,d.cost,x.rewardCost,r.points),msg:String(input||"").slice(0,300)}}
+    var ids=src==="twitch"?{xid:String(pick(x.id,x.redemptionId,d.redemptionId,d.id)||"").slice(0,64),rid:String(pick(r.id,x.rewardId,x.reward_id,d.rewardId)||"").slice(0,64)}:{};
+    return {type:"redeem",name:name||"Someone",title:title,amount:num(r.cost,x.cost,d.cost,x.rewardCost,r.points),msg:String(input||"").slice(0,300),xid:ids.xid||"",rid:ids.rid||""}}
   function twitchEv(type,d){
     switch(type){
       case "RewardRedemption":return redeem(d,"twitch");
@@ -1345,15 +1365,17 @@ function overlay(){
   function learnReward(t,src,cost){t=String(t||"").trim();if(!t)return;var k=t.toLowerCase(),f=RWL.filter(function(r){return r.t.toLowerCase()===k})[0];
     if(f){if(cost&&!f.c){f.c=cost;rwSave()}return}RWL.push({t:t,c:cost||0,p:src||"twitch"});rwSave();if(window.paintRw)paintRw()}
   function gotRewards(list){RWLOAD=0;var keep=RWL.filter(function(r){return r.p!=="twitch"});
-    list.forEach(function(r){if(r&&r.t)keep.push({t:String(r.t).slice(0,80),c:+r.c||0,p:"twitch",off:r.on===false})});
+    list.forEach(function(r){if(r&&r.t)keep.push({t:String(r.t).slice(0,80),c:+r.c||0,p:"twitch",off:r.on===false,own:r.own===undefined?null:!!r.own})});
     RWL=keep;rwSave();if(window.paintRw)paintRw();tell(list.length?"Loaded "+list.length+" Twitch rewards":"No Twitch rewards came back. Check Streamer.bot is logged in to Twitch.")}
+  // whether Streamer.bot made this reward (only those can be completed or refunded): true, false, or null if not known yet
+  function rwOwn(t){var k=String(t||"").toLowerCase(),f=RWL.filter(function(r){return r.p==="twitch"&&r.t.toLowerCase()===k})[0];return f&&f.own!=null?f.own:null}
   function loadRewards(){if(!live){tell("Not connected to Streamer.bot.");return}RWLOAD=1;if(window.paintRw)paintRw();
     send({request:"DoAction",id:"cc-rw",action:{name:"Combined Chat Mod"},args:{act:"rewards",platform:"twitch"}});
     setTimeout(function(){if(RWLOAD){RWLOAD=0;if(window.paintRw)paintRw();tell("No answer. Re-import the Combined Chat Mod action (Combined Chat page) so the dock can list your rewards.")}},6000)}
   function rqLoad(){if(cfg.demo||cfg.mod){RQ=[];return}try{RQ=(JSON.parse(localStorage.getItem(SK("cc_dock_rq"))||"[]")||[]).filter(function(r){return Date.now()-r.t<12*3600000})}catch(e){RQ=[]}rqBadge()}
   function rqSave(){if(cfg.demo||cfg.mod)return;RQ.forEach(function(r){if(!r.id)r.id=rnd(8)});if(rlive)rsend({t:"rq",list:RQ.slice(-80)});try{localStorage.setItem(SK("cc_dock_rq"),JSON.stringify(RQ.slice(-80)))}catch(e){}}
   function rqBadge(){if(!rBtn)return;var n=RQ.filter(function(r){return !r.done}).length,b=rBtn.querySelector(".qn");b.textContent=n;b.hidden=!n}
-  function rqAdd(a){if(cfg.mod||rqSkip(a.title))return;RQ.push({id:rnd(8),t:a.ts||Date.now(),src:a.src,name:a.name,title:a.title||"a reward",msg:a.msg||"",amount:a.amount||0,done:false});if(RQ.length>80)RQ.shift();rqSave();rqBadge();if(rpan&&!rpan.hidden)drawRq()}
+  function rqAdd(a){if(cfg.mod||rqSkip(a.title))return;RQ.push({id:rnd(8),t:a.ts||Date.now(),src:a.src,name:a.name,title:a.title||"a reward",msg:a.msg||"",amount:a.amount||0,xid:a.xid||"",rid:a.rid||"",done:false});if(RQ.length>80)RQ.shift();rqSave();rqBadge();if(rpan&&!rpan.hidden)drawRq()}
   function drawRq(){if(!rpan)return;rpan.innerHTML="";var open=RQ.filter(function(r){return !r.done}).length;
     var top=el("div","qtop"),sp=el("span");sp.textContent=RQ.length?open+" to do · oldest first":"";top.appendChild(sp);
     if(RQ.some(function(r){return r.done})){var cb=el("button");cb.type="button";cb.textContent="Clear done";cb.addEventListener("click",function(){shared("rq","clear","",false)});top.appendChild(cb)}
@@ -1365,17 +1387,33 @@ function overlay(){
       var rw=el("span","rw");rw.textContent=r.title;h.appendChild(rw);
       var tm=el("time"),d=new Date(r.t);tm.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);h.appendChild(tm);it.appendChild(h);
       if(r.msg){var tx=el("div","qt");addText(tx,r.msg);it.appendChild(tx)}
-      var a=el("div","qa"),ok=el("button","ok");ok.type="button";ok.textContent=r.done?"\u2713 Done"+(r.by?" · "+r.by:""):"Done";ok.addEventListener("click",function(e){e.stopPropagation();shared("rq","done",r.id,!r.done)});a.appendChild(ok);
+      var a=el("div","qa"),ok=el("button","ok"),tw=r.src==="twitch"&&r.xid&&r.rid&&rwOwn(r.title)!==false;ok.type="button";
+      if(r.pend){ok.textContent=r.pend==="refund"?"Refunding\u2026":"Completing\u2026";ok.disabled=true;a.appendChild(ok)}
+      else if(r.st==="refund"){ok.textContent="\u21a9 Refunded"+(r.by?" · "+r.by:"");ok.disabled=true;a.appendChild(ok)}
+      else if(r.st==="fulfil"){ok.textContent="\u2713 Done"+(r.by?" · "+r.by:"");ok.disabled=true;ok.title="Marked complete on Twitch";a.appendChild(ok)}
+      else{ok.textContent=r.done?"\u2713 Done"+(r.by?" · "+r.by:""):"Done";if(tw&&!r.done)ok.title="Marks it complete on Twitch. The points stay spent.";
+        ok.addEventListener("click",function(e){e.stopPropagation();if(tw&&!r.done)shared("rq","fulfil",r.id,true);else shared("rq","done",r.id,!r.done)});a.appendChild(ok);
+        if(tw&&!r.done){var rf=el("button","rf");rf.type="button";rf.textContent="Refund";rf.title="Cancels it on Twitch and gives the points back";
+          rf.addEventListener("click",function(e){e.stopPropagation();if(!rf.classList.contains("sure")){rf.classList.add("sure");rf.textContent="Refund "+(r.amount?r.amount.toLocaleString("en-GB")+" points":"points")+"?";setTimeout(function(){if(rf.isConnected){rf.classList.remove("sure");rf.textContent="Refund"}},4000);return}shared("rq","refund",r.id,true)});a.appendChild(rf)}}
       it.appendChild(a);rpan.appendChild(it)})}
   // ---------- shared lists: questions and redeems stay the same for you and your mods ----------
   // The streamer's dock holds the lists; mods send their ticks through the mod view room.
   function shared(what,op,id,done,by){
     if(cfg.mod){if(!rlive){tell("Not connected to the mod view.");return}rsend({t:"sync",what:what,op:op,id:id,done:!!done});by=ME.tw||ME.kk||"you"}
     var L=what==="q"?QS:RQ;
-    if(op==="done"){L.forEach(function(x){if(x.id===id){x.done=!!done;x.by=done?(by||""):""}})}
+    if(op==="fulfil"||op==="refund"){if(what!=="rq")return;L.forEach(function(x){if(x.id===id&&!x.st&&!x.pend){x.pend=op;x.by=by||"";if(!cfg.mod)redeemAct(x)}});}
+    else if(op==="done"){L.forEach(function(x){if(x.id===id){x.done=!!done;x.by=done?(by||""):""}})}
     else if(op==="clear"){L=L.filter(function(x){return !x.done})}
     else if(op==="clearall"){L=[]}
     if(what==="q"){QS=L;qSave();qBadge();if(qpan&&!qpan.hidden)drawQs()}else{RQ=L;rqSave();rqBadge();if(rpan&&!rpan.hidden)drawRq()}}
+  // ---------- complete or refund a Twitch redeem (runs the Combined Chat Mod action) ----------
+  var RDT={};
+  function redeemAct(x){if(!live){x.pend="";tell("Not connected to Streamer.bot, so the redeem wasn't changed.");return}
+    var op=x.pend;send({request:"DoAction",id:"cc-rd",action:{name:"Combined Chat Mod"},args:{platform:"twitch",act:op,rewardId:x.rid,redemptionId:x.xid}});
+    clearTimeout(RDT[x.xid]);RDT[x.xid]=setTimeout(function(){if(x.pend){x.pend="";x.by="";rqSave();if(rpan&&!rpan.hidden)drawRq();tell("No answer from Streamer.bot. Re-import the Combined Chat Mod action (version 1.3.0) from the guide.")}},8000)}
+  function gotRedeem(g){var id=String(g.id||"");RQ.forEach(function(x){if(!x.pend||String(x.xid).replace(/[^A-Za-z0-9-]/g,"")!==id)return;clearTimeout(RDT[x.xid]);var op=x.pend;x.pend="";
+      if(g.ok){x.st=op;x.done=true}else{x.by="";tell("Twitch wouldn't "+(op==="refund"?"refund":"complete")+" that redeem. It may already be handled in Twitch's queue, or the reward was made outside Streamer.bot or skips the queue.")}});
+    rqSave();rqBadge();if(rpan&&!rpan.hidden)drawRq()}
   // ---------- shoutouts from raid rows (runs the Combined Chat Mod action) ----------
   function shout(a,b){if(!live){tell("Not connected to Streamer.bot, so the shoutout wasn't sent.");return}
     var login=String(a.login||a.name||"").replace(/^@/,"").replace(/\s+/g,"");if(!login)return;
@@ -1539,7 +1577,7 @@ function overlay(){
     window.paintRw=function(){var box2=sp.querySelector(".rwlist"),lb=sp.querySelector(".rwl");if(!box2)return;lb.textContent=RWLOAD?"Loading\u2026":"Load my Twitch rewards";box2.innerHTML="";
       RWL.slice().sort(function(a,b){return a.t.localeCompare(b.t)}).forEach(function(r){var l=el("label","rwi"),c=el("input");c.type="checkbox";c.checked=RQOFF.indexOf(r.t.toLowerCase())<0;
         c.addEventListener("change",function(){var k=r.t.toLowerCase();RQOFF=RQOFF.filter(function(x){return x!==k});if(!c.checked)RQOFF.push(k);saveDock()});
-        l.appendChild(c);l.appendChild(pfEl(r.p||"twitch"));var t=el("span");t.textContent=r.t+(r.off?" (switched off)":"");l.appendChild(t);if(r.c){var cs=el("i");cs.textContent=r.c.toLocaleString("en-GB");l.appendChild(cs)}box2.appendChild(l)});
+        l.appendChild(c);l.appendChild(pfEl(r.p||"twitch"));var t=el("span");t.textContent=r.t+(r.off?" (switched off)":"")+(r.own===false?" (made outside Streamer.bot, can't refund)":"");l.appendChild(t);if(r.c){var cs=el("i");cs.textContent=r.c.toLocaleString("en-GB");l.appendChild(cs)}box2.appendChild(l)});
       if(!RWL.length){var n=el("small");n.textContent="None yet. Load your Twitch rewards, or they'll appear as people redeem them.";box2.appendChild(n)}};
     sp.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".rwl")){e.stopPropagation();loadRewards()}},true);
     sp.addEventListener("input",function(e){var i=e.target;if(!i.classList||!i.classList.contains("sin"))return;var k=i.dataset.s,v=i.value;
@@ -1931,7 +1969,7 @@ function overlay(){
         if(mid){var mk=String(m.event.source)+"|"+String(m.event.type)+"|"+String(mid);if(mseen[mk])return;mseen[mk]=1}}
       var src=String(m.event.source||"").toLowerCase(),type=String(m.event.type||"");
       if(cfg.feat){if(src==="general"&&type==="Custom")featured(m.data);return}
-      if(src==="general"){if(cfg.dock&&type==="Custom"){var gd=m.data;for(var gi=0;gi<2&&gd&&!gd.ccRewards;gi++){if(typeof gd==="string"){try{gd=JSON.parse(gd)}catch(e){gd=null}}else gd=gd.data}if(gd&&Array.isArray(gd.ccRewards))gotRewards(gd.ccRewards)}return}
+      if(src==="general"){if(cfg.dock&&type==="Custom"){var gd=m.data;for(var gi=0;gi<2&&gd&&!gd.ccRewards&&!gd.ccRedeem;gi++){if(typeof gd==="string"){try{gd=JSON.parse(gd)}catch(e){gd=null}}else gd=gd.data}if(gd&&Array.isArray(gd.ccRewards))gotRewards(gd.ccRewards);if(gd&&gd.ccRedeem&&typeof gd.ccRedeem==="object"&&!cfg.mod)gotRedeem(gd.ccRedeem)}return}
       if(!PL[src])return;
       if(type==="ChatMessage"||(src==="youtube"&&type==="Message"))add(norm(src,m.data));
       else if(cfg.dock&&statEvent(src,type,m.data))return;
