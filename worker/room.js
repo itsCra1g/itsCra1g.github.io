@@ -170,6 +170,14 @@ export class ChatRoom {
     if (m.t === "st") { this.stats = m.s || null; this.toMods({ t: "st", s: this.stats }); return; }
     if (m.t === "cfg") return this.setCfg(m.cfg || {});
     if (m.t === "unpin") return this.unpin(null);
+    if (m.t === "hpin" && m.pin && typeof m.pin === "object") {
+      // the streamer pinned from their own dock: share it with the mods
+      const p = m.pin;
+      this.pin = { x: p.x || null, by: String(p.by || "the streamer").slice(0, 40), p: p.p === "kick" ? "kick" : "twitch", msgId: String(p.msgId || "").slice(0, 80), until: +p.until || 0, tw: "" };
+      await this.ctx.storage.put("pin", this.pin);
+      this.toMods({ t: "pin", pin: this.pin });
+      return;
+    }
   }
 
   async setCfg(c) {
