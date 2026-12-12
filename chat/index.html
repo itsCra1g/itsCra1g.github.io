@@ -16,6 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.png">
+<script>(function(){try{var o=JSON.parse(sessionStorage.getItem("cc_oauth")||"null"),h=location.hash,q=location.search,r=null,p;if(!o)return;if(/(access_token|error)=/.test(h)&&/state=/.test(h)){p=new URLSearchParams(h.slice(1));r={k:"tw",tok:p.get("access_token"),state:p.get("state"),err:p.get("error")}}else if(/[?&](code|error)=/.test(q)){p=new URLSearchParams(q);r={k:"kk",code:p.get("code"),state:p.get("state"),err:p.get("error")}}if(r){sessionStorage.setItem("cc_oauth_ret",JSON.stringify(r));history.replaceState(null,"",location.pathname+o.back)}}catch(e){}})();</script>
 <script>if(/(^#|&)ov=1(&|$)/.test(location.hash))document.documentElement.className="ov"+(/(^#|&)dock=1(&|$)/.test(location.hash)?" dock":"");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -404,6 +405,52 @@ html.dock.split .act{background:var(--d1)}
 .mmenu button,.dset button{background:var(--d0);border-color:var(--hl);border-radius:9px}
 .mmenu .pri{background:var(--ac);border-color:var(--ac);color:#000;box-shadow:0 0 14px rgba(var(--acr),.3)}
 .mmenu .hist{background:var(--d0);border-color:var(--hl);border-radius:9px}
+/* mod view */
+.pinb{background:rgba(255,176,32,.08);border-top-color:rgba(255,176,32,.4)}
+.pinb .lv{background:#FFB020;color:#000}
+.pinb .ot .pf{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}.pinb .ot .pf svg{width:9px;height:9px;fill:#fff}.pinb .ot .pf.kk svg{fill:#000}
+.pinb .ot .pf.tw{background:#9146FF}.pinb .ot .pf.kk{background:#53FC18}.pinb .ot .pf.yt{background:#FF0033}
+.pinb .ot img.em{height:1.3em;vertical-align:-.3em}
+.pinb small{color:#8A94A6;font-size:11.5px;flex:0 0 auto}
+.dtl .vb.ping{border-color:#FFB020}
+.mpan .mp{color:#AEB6C3;line-height:1.5;margin:4px 2px 10px}
+.mpan .mp.warn,.mgate .warn{color:#FFC55C}
+.mpan .mst{margin:4px 2px 8px;color:#8A94A6;display:flex;align-items:center;gap:7px}
+.mpan .mst::before{content:"";width:8px;height:8px;border-radius:50%;background:#6B7585}
+.mpan .mst.ok{color:#E8ECF2}.mpan .mst.ok::before{background:#3DDC97}
+.mpan .mb{font:600 12px var(--text);color:#C3CAD5;background:transparent;border:1px solid #2A303B;border-radius:7px;height:30px;padding:0 10px;cursor:pointer;white-space:nowrap}
+.mpan .mb:hover{border-color:#4DA3FF;color:#fff}
+.mpan .mb.pri{background:#4DA3FF;border-color:#4DA3FF;color:#000}
+.mpan .mb.bad{color:#FF6B6B}.mpan .mb.bad:hover{border-color:#FF6B6B}
+.mpan .mrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.mpan .mrow input{flex:1 1 110px;min-width:0;height:30px;font:500 13px var(--text);color:#E8ECF2;background:#0B0C0F;border:1px solid #2A303B;border-radius:8px;padding:0 9px}
+.mpan .mrow input:focus{outline:none;border-color:#4DA3FF}
+.mpan .pf{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;flex:0 0 auto}.mpan .pf svg{width:10px;height:10px}
+.mpan .pf.tw{background:#9146FF}.mpan .pf.tw svg{fill:#fff}.mpan .pf.kk{background:#53FC18}.mpan .pf.kk svg{fill:#000}
+.mpan .mmod{background:#111318;border:1px solid #1C2028;border-radius:8px;padding:8px 9px;margin:0 0 6px}
+.mpan .mn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;min-width:0}
+.mpan .mn span{display:inline-flex;align-items:center;gap:5px;min-width:0;overflow-wrap:anywhere}
+.mpan .dot{width:8px;height:8px;border-radius:50%;background:#3A414D;flex:0 0 auto}.mpan .dot.on{background:#3DDC97}
+.mpan .mops{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:#C3CAD5}
+.mpan .mops label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.mpan .mops .mb{height:26px}
+.mpan .mlog{display:flex;align-items:center;gap:7px;padding:6px 2px;border-bottom:1px solid #1C2028;font-size:12.5px;min-width:0}
+.mpan .mlog time{font:500 11px ui-monospace,Consolas,monospace;color:#8A94A6;flex:0 0 auto}
+.mpan .mlog span{flex:1;min-width:0;overflow-wrap:anywhere}
+.mpan .mlog .mb{height:24px;flex:0 0 auto}
+.mpan .offb{margin-top:16px}
+.mmenu .rsn{display:block;width:calc(100% - 8px);margin:2px 4px 6px;height:30px;box-sizing:border-box;font:500 13px var(--text);color:#E8ECF2;background:#0B0C0F;border:1px solid #2A303B;border-radius:7px;padding:0 8px}
+.mmenu .note{padding:6px;color:#AEB6C3;line-height:1.4;font-weight:500}
+.mgate{position:fixed;inset:0;z-index:9;background:#0B0C0F;display:grid;place-items:center;padding:20px;font:500 14px var(--text);color:#E8ECF2}
+.mgate[hidden]{display:none}
+.mgate .card{width:100%;max-width:340px;background:#111318;border:1px solid #2A303B;border-radius:12px;padding:20px;display:grid;gap:10px}
+.mgate h3{margin:0;font:700 18px var(--display)}
+.mgate p{margin:0;color:#AEB6C3;line-height:1.5}
+.mgate button{height:40px;border-radius:9px;border:0;font:700 14px var(--text);cursor:pointer}
+.mgate button.tw{background:#9146FF;color:#fff}.mgate button.kk{background:#53FC18;color:#000}
+.mgate small{color:#8A94A6;line-height:1.45}
+.dbar .brandc{white-space:nowrap}
+@media(max-width:380px){.pinb small{display:none}}
 </style>
 <script>/* keep the Streamer.bot link alive: if it stops answering, drop it so the overlay reconnects.
    Also checks Streamer.bot confirms each event subscription; if it doesn't (e.g. it was still starting up), ask again, then reconnect. */
@@ -673,6 +720,16 @@ public class CPHInline
         <div class="copy"><input id="featUrl" readonly aria-label="Show on stream link"><button class="btn" data-copy="featUrl">Copy</button></div>
         <div class="lbl" style="margin-top:12px"><label for="featT">How long it stays up</label> <span id="featTV" class="hint"></span></div>
         <input type="range" id="featT" min="5" max="60" step="5" value="15" style="width:100%;max-width:360px">
+        <h3 id="mods">Give your mods their own chat</h3>
+        <p>Press <strong>Mods</strong> at the top of the dock, then <strong>Turn on mod view</strong>. Add your Twitch and Kick channel names, then add each mod by the username they use on Twitch, Kick or both, and press <strong>Copy link</strong> to send them their own private link.</p>
+        <p>Your mods open the link in any browser, or as a dock in their own OBS, and sign in with Twitch or Kick. They see this dock as you do: every platform's chat, the stream stats, viewers and questions. From there they can chat, delete messages, time people out, ban, unban and pin messages, all <strong>from their own accounts</strong>, so Twitch and Kick show their name, not yours. YouTube chat shows in the mod view but can't be moderated from it yet.</p>
+        <ul class="hint">
+          <li>A link only opens for the account you added, so a forwarded link is no use to anyone else. Twitch and Kick also check they're a mod on your channel.</li>
+          <li>Untick <strong>Can ban</strong> to give a mod timeouts only. Tick <strong>Can show on stream</strong> to let them use Show on stream.</li>
+          <li>Everything your mods do shows under <strong>Mod activity</strong>, with an Unban button on each ban and timeout. Press <strong>Remove</strong> to turn a mod's link off straight away.</li>
+          <li>To pin on Twitch, your mods need permission: in your Twitch chat settings, allow moderators to pin messages. Kick pins show in the dock and mod view only.</li>
+          <li>It only works while your dock is open. Chat passes through itscra1g.com to reach your mods, but none of it is saved.</li>
+        </ul>
       </div>
       <div><div class="stage dockst"><iframe id="dockFrame" title="Chat dock preview" tabindex="-1"></iframe></div><p class="hint">The preview uses made-up messages.</p></div>
     </div>
@@ -717,17 +774,20 @@ setup();
 function overlay(){
   var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={},modN=0,pendMod={},menu=null,dtop=null,qv="",CNT={twitch:0,kick:0,youtube:0},openCard=null,featFn=null,onst=null,onT=null,vpan=null,vBtn=null,qpan=null,qBtn=null,QS=[],SEEN={},split=false,ahf=.38,actPos="top",cDir="up",modOn=true,statsOn=true,act=null,alist=null,evStore=[],restoring=false;
   var EVCAT={follow:"follow",ytsub:"follow",sub:"sub",resub:"sub",member:"sub",milestone:"sub",gift:"gift",bomb:"gift",ytgift:"gift",cheer:"tip",kicks:"tip",superchat:"tip",sticker:"tip",raid:"raid",redeem:"redeem",streak:"streak",ban:"mod",timeout:"mod",unban:"mod",untimeout:"mod",deleted:"mod",cleared:"mod"};
+  function SK(k){return cfg&&cfg.mod?k+"_m"+cfg.mod.room:k}
   function read(){
     var p=new URLSearchParams(location.hash.slice(1));
     var g=p.get("g")||"platform";if(g!=="platform"&&!/^[0-9a-fA-F]{6}$/.test(g))g="platform";
     var o=parseInt(p.get("o"),10);if(isNaN(o))o=85;
-    var dock=p.get("dock")==="1";
+    var mm=String(p.get("mod")||"").match(/^([A-Za-z0-9]{16,40})\.([A-Za-z0-9]{6,24})\.([A-Za-z0-9]{16,64})$/);
+    var dock=p.get("dock")==="1"||!!mm;
     cfg={dir:["down","top"].indexOf(p.get("dir"))>=0?p.get("dir"):"up",ly:["cards","classic","clean"].indexOf(p.get("ly"))>=0?p.get("ly"):"cards",g:g,o:Math.max(0,Math.min(100,o))/100,
       fs:Math.max(12,Math.min(48,parseInt(p.get("fs"),10)||22)),ttl:Math.max(0,parseInt(p.get("ttl"),10)||0),
       pf:p.get("pf")!=="0",av:p.get("av")!=="0",bd:p.get("bd")!=="0",col:p.get("col")!=="0",cmd:p.get("cmd")!=="0",bot:p.get("bot")!=="0",
       ev:(p.get("ev")||"").split(",").filter(function(x){return ["follow","sub","gift","tip","raid","redeem","streak"].indexOf(x)>=0}),
       hide:(p.get("hide")||"").toLowerCase().split(",").map(function(x){return x.trim().replace(/^@/,"")}).filter(Boolean),
-      h:p.get("h")||"127.0.0.1",port:p.get("p")||"8080",pw:p.get("pw")||"",demo:p.get("demo")==="1",max:60,dock:dock,feat:!dock&&p.get("feat")==="1",ft:Math.max(3,Math.min(120,parseInt(p.get("ft"),10)||15))};
+      h:p.get("h")||"127.0.0.1",port:p.get("p")||"8080",pw:p.get("pw")||"",demo:p.get("demo")==="1",max:60,dock:dock,feat:!dock&&p.get("feat")==="1",ft:Math.max(3,Math.min(120,parseInt(p.get("ft"),10)||15)),mod:mm?{room:mm[1],mid:mm[2],s:mm[3]}:null};
+    if(cfg.mod)cfg.demo=false;
     if(cfg.feat){cfg.ev=[];cfg.cmd=cfg.bot=false;cfg.hide=[];cfg.max=1;cfg.ttl=cfg.ft;cfg.fs=Math.round(cfg.fs*1.3)}
     if(dock){cfg.ev=["follow","sub","gift","tip","raid","redeem","streak","mod"];cfg.ttl=0;cfg.max=300;cfg.dir="up";cfg.ly="dock";cfg.o=1;cfg.pf=cfg.av=cfg.bd=cfg.col=true;
       try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(["all","twitch","kick","youtube"].indexOf(ds.to)>=0)dockTo=ds.to;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs;split=!!ds.split;if(ds.ap==="bottom")actPos="bottom";if(ds.cd==="down")cDir="down";if(ds.mod===false)modOn=false;if(ds.stats===false)statsOn=false;if(ds.ahf>=.15&&ds.ahf<=.75)ahf=ds.ahf}catch(e){}
@@ -860,12 +920,12 @@ function overlay(){
   // ---------- regulars: remembered across streams (localStorage cc_dock_seen) ----------
   var GAP=3*3600000,DAY=86400000;
   var SINCE=Date.now();
-  function seenLoad(){try{SEEN=JSON.parse(localStorage.getItem("cc_dock_seen")||"{}")||{}}catch(e){SEEN={}}
-    try{SINCE=+localStorage.getItem("cc_dock_seen_since")||0;if(!SINCE){SINCE=Date.now();localStorage.setItem("cc_dock_seen_since",String(SINCE))}}catch(e){SINCE=Date.now()}
+  function seenLoad(){try{SEEN=JSON.parse(localStorage.getItem(SK("cc_dock_seen"))||"{}")||{}}catch(e){SEEN={}}
+    try{SINCE=+localStorage.getItem(SK("cc_dock_seen_since"))||0;if(!SINCE){SINCE=Date.now();localStorage.setItem(SK("cc_dock_seen_since"),String(SINCE))}}catch(e){SINCE=Date.now()}
     if(cfg.demo)SINCE=Date.now()-200*DAY;
     if(cfg.demo){var t=Date.now();SEEN={"twitch|morag":{s:23,l:t-2*DAY,f:t-120*DAY},"twitch|nightowltv":{s:6,l:t-23*DAY,f:t-90*DAY},"kick|pixelpete":{s:9,l:t-3*DAY,f:t-60*DAY},"kick|kezza_plays":{s:3,l:t-1*DAY,f:t-9*DAY}}}}
   function seenSave(){if(cfg.demo)return;try{var k=Object.keys(SEEN);if(k.length>4000){k.sort(function(a,b){return SEEN[a].l-SEEN[b].l});k.slice(0,k.length-3500).forEach(function(x){delete SEEN[x]})}
-    localStorage.setItem("cc_dock_seen",JSON.stringify(SEEN))}catch(e){}}
+    localStorage.setItem(SK("cc_dock_seen"),JSON.stringify(SEEN))}catch(e){}}
   function seenTag(o,prev,first){
     if(!o||o.s<=1)return first?{c:"new",t:"First time",x:"First message in your chat"}:o&&o.s===1&&!prev&&Date.now()-SINCE>14*DAY?{c:"new",t:"New here",x:"First time the dock has seen them"}:null;
     var gap=prev?Date.now()-prev:0;
@@ -878,8 +938,8 @@ function overlay(){
     o.n=x.name;seenSave();var tg=seenTag(o,prev&&now-prev>GAP?prev:0,firstMsg(x.d));if(tg)tg.o=o;return tg}
   // ---------- questions inbox (localStorage cc_dock_q) ----------
   function isQ(t){t=String(t||"").trim();if(t.length<6||t[0]==="!"||/^https?:\/\//i.test(t))return false;return /^q[:\-]\s*\S/i.test(t)||(/\?/.test(t)&&/[a-z]{2,}.*\?/i.test(t))}
-  function qLoad(){if(cfg.demo){QS=[];return}try{QS=(JSON.parse(localStorage.getItem("cc_dock_q")||"[]")||[]).filter(function(q){return Date.now()-q.t<12*3600000})}catch(e){QS=[]}qBadge()}
-  function qSave(){if(cfg.demo)return;try{localStorage.setItem("cc_dock_q",JSON.stringify(QS.slice(-60).map(function(q){return {t:q.t,done:q.done,x:{src:q.x.src,name:q.x.name,login:q.x.login,text:q.x.text,color:q.x.color,badges:q.x.badges,avatar:q.x.avatar,d:{parts:q.x.d&&q.x.d.parts,emotes:q.x.d&&q.x.d.emotes}}}})))}catch(e){}}
+  function qLoad(){if(cfg.demo){QS=[];return}try{QS=(JSON.parse(localStorage.getItem(SK("cc_dock_q"))||"[]")||[]).filter(function(q){return Date.now()-q.t<12*3600000})}catch(e){QS=[]}qBadge()}
+  function qSave(){if(cfg.demo)return;try{localStorage.setItem(SK("cc_dock_q"),JSON.stringify(QS.slice(-60).map(function(q){return {t:q.t,done:q.done,x:{src:q.x.src,name:q.x.name,login:q.x.login,text:q.x.text,color:q.x.color,badges:q.x.badges,avatar:q.x.avatar,d:{parts:q.x.d&&q.x.d.parts,emotes:q.x.d&&q.x.d.emotes}}}})))}catch(e){}}
   function qBadge(){if(!qBtn)return;var n=QS.filter(function(q){return !q.done}).length,b=qBtn.querySelector(".qn");b.textContent=n;b.hidden=!n}
   function qAdd(x,m){QS.push({t:Date.now(),done:false,x:x,m:m});if(QS.length>60)QS.shift();qSave();qBadge();if(qpan&&!qpan.hidden)drawQs()}
   function drawQs(){if(!qpan)return;qpan.innerHTML="";var open=QS.filter(function(q){return !q.done}).length;
@@ -1044,7 +1104,7 @@ function overlay(){
     if(a.msg){var t=el("span","tx evm");addText(t,a.msg);m.appendChild(t)}
     var ts=a.ts||Date.now();stamp(m,ts);place(m);
     // the dock keeps the last 60 events, so they're still there after OBS restarts
-    if(cfg.dock&&!cfg.demo&&!restoring){var c={};for(var k in a)c[k]=a[k];c.ts=ts;evStore.push(c);if(evStore.length>60)evStore=evStore.slice(-60);try{localStorage.setItem("cc_dock_ev",JSON.stringify(evStore))}catch(e){}}
+    if(cfg.dock&&!cfg.demo&&!restoring){var c={};for(var k in a)c[k]=a[k];c.ts=ts;evStore.push(c);if(evStore.length>60)evStore=evStore.slice(-60);try{localStorage.setItem(SK("cc_dock_ev"),JSON.stringify(evStore))}catch(e){}}
   }
   function handleEv(src,type,d){
     if(!cfg.ev.length||!onceOnly(d))return;
@@ -1083,7 +1143,7 @@ function overlay(){
   var strip=null,STK="cc_dock_stats",ST={};
   try{ST=JSON.parse(localStorage.getItem(STK)||"{}")||{}}catch(e){ST={}}
   function sp0(p){return ST[p]||(ST[p]={v:null,live:null,f:0,s:0,b:0,k:0,m:0,cur:"",seen:0,off:0,start:0,t:Date.now()})}
-  function stSave(){if(cfg.demo)return;try{localStorage.setItem(STK,JSON.stringify(ST))}catch(e){}}
+  function stSave(){if(cfg.demo||cfg.mod)return;try{localStorage.setItem(STK,JSON.stringify(ST))}catch(e){}}
   function botPx(){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bot"))||52}
   function topPx(){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top"))||44}
   function fitTop(){var h=dtop?dtop.offsetHeight:strip&&!strip.hidden?strip.offsetHeight:0;document.documentElement.style.setProperty("--top",(44+h)+"px")}
@@ -1132,7 +1192,7 @@ function overlay(){
         if(p==="youtube"&&o.m)r2.appendChild(sv("t",(o.cur||"")+o.m.toFixed(2).replace(/\.00$/,""),"Super Chats this stream"));
         if(r2._pk)r2.appendChild(r2._pk);strip.appendChild(t)});
       if(nl>1){var tt=el("div","tot");tt.title="Everyone watching, all platforms";tt.innerHTML="<small>Watching now</small><i></i>";tt.appendChild(document.createTextNode(fmt(tot)));tt.appendChild(Object.assign(el("small"),{textContent:"across "+nl+" platforms"}));strip.insertBefore(tt,strip.firstChild)}}
-    fitTop()}
+    fitTop();stPush()}
   // ---------- dock controls ----------
   function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({f:dockF,fs:dockFs,to:dockTo,split:split,ahf:ahf,ap:actPos,cd:cDir,mod:modOn,stats:statsOn}))}catch(e){}}
   function order(t,list){list.sort(function(a,b){return (+a.dataset.t||0)-(+b.dataset.t||0)});if(cDir==="down")list.reverse();list.forEach(function(m){t.appendChild(m)})}
@@ -1185,19 +1245,22 @@ function overlay(){
     qIn.addEventListener("keydown",function(e){if(e.key==="Escape"){qIn.value="";qv="";qx.hidden=true;searchAll()}});
     onst=el("div","onst");onst.hidden=true;onst.innerHTML='<span class="lv"><i></i>On stream</span><span class="ot"></span><button type="button">Clear</button>';dtop.appendChild(onst);
     onst.querySelector("button").addEventListener("click",function(){if(featFn)featFn(null,null)});
+    pinb=el("div","onst pinb");pinb.hidden=true;dtop.appendChild(pinb);
+    if(!cfg.mod&&!cfg.demo){mBtn=el("button","vb mbn");mBtn.type="button";mBtn.setAttribute("aria-pressed","false");mBtn.title="Give your mods their own link to this chat";mBtn.innerHTML="Mods<b></b>";tl.appendChild(mBtn);
+      mpan=el("div","vpan mpan");mpan.hidden=true;document.body.appendChild(mpan);mBtn.addEventListener("click",function(){panel("m")})}
     vpan=el("div","vpan");vpan.hidden=true;document.body.appendChild(vpan);
     qpan=el("div","vpan qpan");qpan.hidden=true;document.body.appendChild(qpan);
-    function panel(which){var showV=which==="v"&&vpan.hidden,showQ=which==="q"&&qpan.hidden;vpan.hidden=!showV;qpan.hidden=!showQ;
-      vBtn.setAttribute("aria-pressed",showV);qBtn.setAttribute("aria-pressed",showQ);if(showV)drawViewers();if(showQ)drawQs()}
+    function panel(which){var showV=which==="v"&&vpan.hidden,showQ=which==="q"&&qpan.hidden,showM=which==="m"&&!!mpan&&mpan.hidden;vpan.hidden=!showV;qpan.hidden=!showQ;if(mpan)mpan.hidden=!showM;
+      vBtn.setAttribute("aria-pressed",showV);qBtn.setAttribute("aria-pressed",showQ);if(mBtn){mBtn.setAttribute("aria-pressed",showM);if(showM)mBtn.classList.remove("ping")}if(showV)drawViewers();if(showQ)drawQs();if(showM)drawMods()}
     vBtn.addEventListener("click",function(){panel("v")});qBtn.addEventListener("click",function(){panel("q")});
-    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&(!vpan.hidden||!qpan.hidden)&&(!menu||menu.hidden)){vpan.hidden=qpan.hidden=true;vBtn.setAttribute("aria-pressed","false");qBtn.setAttribute("aria-pressed","false")}});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&(!vpan.hidden||!qpan.hidden||(mpan&&!mpan.hidden))&&(!menu||menu.hidden)){vpan.hidden=qpan.hidden=true;if(mpan){mpan.hidden=true;mBtn.setAttribute("aria-pressed","false")}vBtn.setAttribute("aria-pressed","false");qBtn.setAttribute("aria-pressed","false")}});
     seenLoad();qLoad();
     if(window.ResizeObserver)new ResizeObserver(fitTop).observe(dtop);
     // activity panel, shown when the dock is split
     act=el("div","act");act.innerHTML='<div class="ahd"><span>Activity</span><button type="button" class="clr">Clear</button></div><div class="alist"></div><div class="grip" title="Drag to resize"></div>';
     alist=act.querySelector(".alist");document.body.appendChild(act);
     bar.querySelector(".spl").addEventListener("click",function(){setSplit(!split);saveDock()});
-    act.querySelector(".clr").addEventListener("click",function(){alist.innerHTML="";[].slice.call(box.querySelectorAll(":scope>.m.ev")).forEach(function(m){m.remove()});evStore=[];try{localStorage.removeItem("cc_dock_ev")}catch(e){}});
+    act.querySelector(".clr").addEventListener("click",function(){alist.innerHTML="";[].slice.call(box.querySelectorAll(":scope>.m.ev")).forEach(function(m){m.remove()});evStore=[];try{localStorage.removeItem(SK("cc_dock_ev"))}catch(e){}});
     var grip=act.querySelector(".grip");
     grip.addEventListener("pointerdown",function(e){e.preventDefault();grip.setPointerCapture(e.pointerId);
       function mv(ev){var tp=topPx(),y=actPos==="bottom"?innerHeight-botPx()-ev.clientY:ev.clientY-tp;ahf=Math.max(.15,Math.min(.75,y/Math.max(1,innerHeight-tp-botPx())));document.documentElement.style.setProperty("--ahf",ahf)}
@@ -1213,11 +1276,12 @@ function overlay(){
     sel.addEventListener("change",function(){dockTo=sel.value;saveDock()});
     var to=el("div","to");to.setAttribute("role","group");to.setAttribute("aria-label","Send to");
     [["all","All chats"],["twitch","Twitch"],["kick","Kick"],["youtube","YouTube"]].forEach(function(x){var b=el("button");b.type="button";b.dataset.v=x[0];if(x[0]!=="all")b.appendChild(pfEl(x[0]));b.appendChild(document.createTextNode(x[1]));to.appendChild(b)});
-    function paintTo(){to.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===dockTo)});sel.value=dockTo;inp.placeholder=dockTo==="all"?"Send to all chats":"Message "+PL[dockTo].n+" chat"}
+    function paintTo(){if(cfg.mod){paintModTo();return}to.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===dockTo)});sel.value=dockTo;inp.placeholder=dockTo==="all"?"Send to all chats":"Message "+PL[dockTo].n+" chat"}
     to.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;dockTo=b.dataset.v;saveDock();paintTo();inp.focus()});
     cp.insertBefore(to,cp.firstChild);paintTo();
     note=el("div","cnote");note.hidden=true;note.addEventListener("click",function(){note.hidden=true});
     cp.addEventListener("submit",function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;
+      if(cfg.mod){modReq({t:"say",text:t,to:dockTo});inp.value="";note.hidden=true;toNewest(box);newBtn.hidden=true;return}
       if(cfg.demo){add({src:dockTo==="all"?"twitch":dockTo,name:"You",login:"you",text:t,color:"#4DA3FF",badges:[{n:"broadcaster"}],id:"",d:{},avatar:"",internal:false});inp.value="";toNewest(box);return}
       if(!live){tell("Not connected to Streamer.bot, so that wasn't sent.");return}
       var id="cc-send-"+(++sendN);pendSend[id]={t:t,timer:setTimeout(function(){if(pendSend[id]){delete pendSend[id];tell("Streamer.bot didn't answer. Check it's running.")}},5000)};
@@ -1248,6 +1312,7 @@ function overlay(){
       var so=SEEN[p+"|"+m.dataset.u];if(so&&so.s>1){var sx=el("span");sx.textContent="Seen in "+so.s+" streams since "+new Date(so.f).toLocaleDateString(undefined,{day:"numeric",month:"short"});vi.appendChild(sx)}
       var nn=el("span");nn.textContent=hs.n===1?"1 message since the dock opened":hs.n+" messages since the dock opened";vi.appendChild(nn);menu.appendChild(vi);
       if(hs.msgs.length>1){var hl=el("div","hist");hs.msgs.slice(-8).forEach(function(r){var ln=el("div"),tm=el("time"),d=new Date(r.t);tm.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);ln.appendChild(tm);ln.appendChild(body(r.x.d,r.x.text));hl.appendChild(ln)});menu.appendChild(hl);setTimeout(function(){hl.scrollTop=hl.scrollHeight},0)}
+      if(cfg.mod){modItems(m,info);menu.hidden=false;place2(w);return}
       if(m._x)menu.appendChild(btn("Show this message on stream","row pri",function(){feat(m._x,info)}));
       if(Date.now()-featAt<120000)menu.appendChild(btn("Take it off stream","row",function(){feat(null,info)}));
       if(p==="twitch"&&info.msgId&&!m.classList.contains("del"))menu.appendChild(btn("Delete message","row",function(){go("delete",0,info)}));
@@ -1257,12 +1322,30 @@ function overlay(){
       if(p!=="youtube")menu.appendChild(btn("Unban / remove timeout","row",function(){go("unban",0,info)}));
       menu.hidden=false;place2(w)}
     openCard=open;
+    function modItems(m,info){var p=info.platform;
+      if(m._x&&PERM.feat)menu.appendChild(btn("Show this message on stream","row pri",function(){feat(m._x,info)}));
+      if(PERM.feat&&Date.now()-featAt<120000)menu.appendChild(btn("Take it off stream","row",function(){feat(null,info)}));
+      if(p==="youtube"){var n=el("div","note");n.textContent="YouTube chat can't be moderated from the mod view yet.";menu.appendChild(n);return}
+      if(!(p==="twitch"?ME.tw:ME.kk)){var n2=el("div","note");n2.textContent="You're not signed in to "+PL[p].n+" here, so you can't moderate "+PL[p].n+" chat.";menu.appendChild(n2);
+        if(p==="twitch"?NEED.tw:NEED.kk)menu.appendChild(btn("Sign in with "+PL[p].n,"row pri",function(){signIn(p==="twitch"?"tw":"kk")}));return}
+      if(m._x&&(p==="kick"||info.msgId))menu.appendChild(btn("Pin message","row",function(){pinAsk(m._x,info)}));
+      if(info.msgId&&!m.classList.contains("del"))menu.appendChild(btn("Delete message","row",function(){go("delete",0,info)}));
+      var l=el("div","ml");l.textContent="Time out";menu.appendChild(l);
+      var g=el("div","tos");MODTO.forEach(function(o){g.appendChild(btn(o[0],"",function(){go("timeout",o[1],info)}))});menu.appendChild(g);
+      if(PERM.ban)menu.appendChild(btn("Ban "+info.name,"row bad",function(){ask(info)}));
+      menu.appendChild(btn("Unban / remove timeout","row",function(){go("unban",0,info)}))}
+    function pinAsk(x,info){menu.innerHTML="";var q=el("div","q");q.textContent="Pin "+info.name+"\u2019s message for how long?";menu.appendChild(q);
+      var pg=el("div","tos");[["2m",120],["5m",300],["10m",600],["30m",1800]].forEach(function(o){pg.appendChild(btn(o[0],"",function(){pinIt(x,info,o[1])}))});menu.appendChild(pg);
+      menu.appendChild(btn("Until the stream ends","row",function(){pinIt(x,info,0)}));menu.appendChild(btn("Cancel","row",close))}
+    function pinIt(x,info,secs){close();modReq({t:"act",a:"pin",p:info.platform,msgId:info.msgId,secs:secs,name:info.name,x:slim(x)},"Pinned")}
     function ask(info){menu.innerHTML="";var q=el("div","q");q.textContent="Ban "+info.name+" from "+PL[info.platform].n+"?";menu.appendChild(q);
-      var r=el("div","two");r.appendChild(btn("Cancel","",close));r.appendChild(btn("Ban","yes",function(){go("ban",0,info)}));menu.appendChild(r)}
+      var ri=null;if(cfg.mod){ri=el("input","rsn");ri.placeholder="Reason (optional)";ri.maxLength=200;menu.appendChild(ri);setTimeout(function(){ri.focus()},0)}
+      var r=el("div","two");r.appendChild(btn("Cancel","",close));r.appendChild(btn("Ban","yes",function(){go("ban",0,info,ri?ri.value.trim():"")}));menu.appendChild(r)}
     function place2(w){var r=w.getBoundingClientRect(),mw=menu.offsetWidth,mh=menu.offsetHeight,x=Math.max(8,Math.min(r.left,innerWidth-mw-8)),y=r.bottom+4;
       if(y+mh>innerHeight-56)y=Math.max(8,r.top-mh-4);menu.style.left=x+"px";menu.style.top=y+"px"}
     featFn=function(x,info){feat(x,info||{})};
     function feat(x,info){close();showOnst(x);
+      if(cfg.mod){featAt=x?Date.now():0;modReq({t:"feat",x:x?slim(x):null},x?"Sent to the stream":"Taken off stream");return}
       if(cfg.demo){featAt=x?Date.now():0;return}
       if(!live){tell("Not connected to Streamer.bot, so nothing was shown.");return}
       var args={act:x?"feature":"unfeature",platform:x?x.src:"twitch"};
@@ -1271,16 +1354,168 @@ function overlay(){
       featAt=x?Date.now():0;
       var id="cc-mod-"+(++modN);pendMod[id]={timer:setTimeout(function(){if(pendMod[id]){delete pendMod[id];tell("Streamer.bot didn't answer. Check it's running.")}},5000)};
       send({request:"DoAction",id:id,action:{name:"Combined Chat Mod"},args:args})}
-    function go(act,secs,info){close();
+    function go(act,secs,info,reason){close();
       var lab=act==="delete"?"Deleted a message from "+info.name:act==="timeout"?"Timed out "+info.name+" for "+(MODTO.filter(function(o){return o[1]===secs})[0]||["?"])[0]:act==="ban"?"Banned "+info.name:"Unbanned "+info.name;
+      if(cfg.mod){modReq({t:"act",a:act,p:info.platform,user:info.user,uid:info.uid,msgId:info.msgId,secs:secs,name:info.name,reason:reason||""},lab+" on "+PL[info.platform].n);return}
       if(cfg.demo){if(act==="delete")info.m.classList.add("del");sysLine("Preview: "+lab+" on "+PL[info.platform].n);return}
       if(!live){tell("Not connected to Streamer.bot, so nothing was done.");return}
       var id="cc-mod-"+(++modN);pendMod[id]={timer:setTimeout(function(){if(pendMod[id]){delete pendMod[id];tell("Streamer.bot didn't answer. Check it's running.")}},5000)};
-      send({request:"DoAction",id:id,action:{name:"Combined Chat Mod"},args:{platform:info.platform,act:act,secs:secs,user:info.user,userId:info.uid||info.user,msgId:info.msgId,broadcastId:info.broadcastId}})}
+      send({request:"DoAction",id:id,action:{name:"Combined Chat Mod"},args:{platform:info.platform,act:act,secs:secs,user:info.user,userId:info.uid||info.user,msgId:info.msgId||"",broadcastId:info.broadcastId||""}})}
+    unbanFn=function(info){go("unban",0,info)};
   }
   function modAck(m){var r=pendMod[m.id];if(!r)return;clearTimeout(r.timer);delete pendMod[m.id];
     if(m.status&&m.status!=="ok"||m.error)tell("Couldn't do that. Import the Combined Chat Mod action into Streamer.bot (Combined Chat page, step 4).")}
   function status(ok,t){if(!bar)return;bar.querySelector(".st").className="st"+(ok?" ok":"");bar.querySelector(".st span").textContent=t}
+  // ---------- mod view: private rooms on itscra1g.com ----------
+  // The streamer's dock passes chat up to its room; each mod opens their own link and signs in.
+  var rws=null,rlive=false,rcred=null,RC=null,RWHO=[],RLOG=[],mpan=null,mBtn=null,pinb=null,PIN=null,ME={},PERM={},CHAN={},NEED={},mgate=null,mseen={},rq={},rqN=0,stT=0,stLast="",gateMsg="",unbanFn=null,CC=null;
+  function rnd(n){var a="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789",b=crypto.getRandomValues(new Uint8Array(n)),s="";for(var i=0;i<n;i++)s+=a[b[i]%a.length];return s}
+  function rsend(o){try{if(rws&&rws.readyState===1)rws.send(JSON.stringify(o))}catch(e){}}
+  function wsBase(){return (location.protocol==="https:"?"wss://":"ws://")+location.host+"/api/chat/room/"}
+  function hm(ts){var d=new Date(ts);return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+  function slim(x){var dd={};if(x.d&&Array.isArray(x.d.parts))dd.parts=x.d.parts;if(x.d&&x.d.emotes)dd.emotes=x.d.emotes;return {src:x.src,name:x.name,login:x.login,text:x.text,color:x.color,badges:x.badges,avatar:x.avatar,d:dd}}
+  function copyTxt(u,b){var o=b.textContent,done=function(){b.textContent="Copied";setTimeout(function(){b.textContent=o},1400)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){tell(u)});else tell(u)}
+  function stPush(){if(!rlive||cfg.mod)return;clearTimeout(stT);stT=setTimeout(function(){var s=JSON.stringify(ST);if(s!==stLast){stLast=s;rsend({t:"st",s:ST})}},1500)}
+  function drawPin(){if(!pinb)return;var p=PIN;if(p&&p.until&&p.until<Date.now())p=PIN=null;pinb.hidden=!p;pinb.innerHTML="";
+    if(p){var lv=el("span","lv");lv.textContent="Pinned";pinb.appendChild(lv);
+      var t=el("span","ot");if(p.x&&typeof p.x==="object"){if(PL[p.x.src])t.appendChild(pfEl(p.x.src));var b=el("b");b.textContent=String(p.x.name||"");t.appendChild(b);t.appendChild(body(p.x.d&&typeof p.x.d==="object"?p.x.d:{},String(p.x.text||"")))}pinb.appendChild(t);
+      var by=el("small");by.textContent="by "+p.by+(p.until?" · "+Math.max(1,Math.ceil((p.until-Date.now())/60000))+" min left":"");pinb.appendChild(by);
+      var u=el("button");u.type="button";u.textContent="Unpin";u.addEventListener("click",function(){if(cfg.mod)modReq({t:"act",a:"unpin",p:p.p||"twitch"},"Unpinned");else rsend({t:"unpin"})});pinb.appendChild(u)}
+    fitTop()}
+  setInterval(function(){if(PIN)drawPin()},15000);
+  // --- the streamer's side ---
+  function rcredGet(){try{rcred=JSON.parse(localStorage.getItem("cc_room")||"null")}catch(e){rcred=null}}
+  function rcredSave(){try{localStorage.setItem("cc_room",JSON.stringify(rcred))}catch(e){}}
+  function roomHost(){if(cfg.demo||cfg.mod||cfg.feat||!cfg.dock)return;rcredGet();if(!rcred||!rcred.on||(rws&&rws.readyState<2))return;
+    try{rws=new WebSocket(wsBase()+rcred.id)}catch(e){setTimeout(roomHost,10000);return}
+    rws.onopen=function(){rsend({t:"hello",role:"host",k:rcred.k})};
+    rws.onmessage=function(e){var m;try{m=JSON.parse(e.data)}catch(x){return}onHostMsg(m)};
+    rws.onclose=function(){rlive=false;drawMods();setTimeout(roomHost,5000)}}
+  function pushCfg(){rsend({t:"cfg",cfg:RC})}
+  function onHostMsg(m){
+    if(m.t==="ok"){rlive=true;RC=m.cfg||{tw:"",kk:"",mods:[]};RWHO=m.who||[];PIN=m.pin||null;drawPin();stLast="";stPush();drawMods();return}
+    if(m.t==="err"&&m.code==="host"){rcred={on:false};rcredSave();tell("Mod view needs setting up again. Open Mods and turn it on.");return}
+    if(m.t==="cfg"){RC=m.cfg;RWHO=m.who||RWHO;drawMods();return}
+    if(m.t==="who"){RWHO=m.on||[];drawMods();return}
+    if(m.t==="log"&&m.e){RLOG.unshift(m.e);if(RLOG.length>80)RLOG.pop();if(mBtn&&mpan&&mpan.hidden&&m.e.a!=="join")mBtn.classList.add("ping");drawMods();return}
+    if(m.t==="feat"){var fx=m.x&&typeof m.x==="object"?m.x:null;if(fx){fx.d=fx.d&&typeof fx.d==="object"?fx.d:{};fx.text=String(fx.text||"");fx.name=String(fx.name||"");fx.src=PL[fx.src]?fx.src:"twitch";fx.badges=Array.isArray(fx.badges)?fx.badges:[]}if(featFn)featFn(fx,{});RLOG.unshift({ts:Date.now(),mod:String(m.by||"A mod"),a:m.x?"feat":"unfeat"});drawMods();return}
+    if(m.t==="pin"){PIN=m.pin;drawPin();return}}
+  var MTX={join:"opened the mod view",ban:"banned",timeout:"timed out",unban:"unbanned",delete:"deleted a message from",pin:"pinned a message from",unpin:"unpinned the pinned message",feat:"put a message on stream",unfeat:"took the message off stream"};
+  function cleanName(v){return String(v||"").trim().replace(/^@/,"").toLowerCase()}
+  function drawMods(){
+    if(mBtn)mBtn.querySelector("b").textContent=rlive&&RWHO.length?RWHO.length:"";
+    if(!mpan||mpan.hidden)return;mpan.innerHTML="";
+    function h4(t){var h=el("h4");h.textContent=t;mpan.appendChild(h)}
+    function para(t,c){var p=el("p","mp"+(c?" "+c:""));p.textContent=t;mpan.appendChild(p);return p}
+    function mb(t,c,fn){var b=el("button","mb"+(c?" "+c:""));b.type="button";b.textContent=t;b.addEventListener("click",fn);return b}
+    if(!rcred||!rcred.on){h4("Mod view");
+      para("Give each of your mods a private link to this chat. They sign in with Twitch or Kick, see everything this dock shows, and can chat, time out, ban and pin from their own accounts.");
+      para("It only works while this dock is open, and nothing from chat is saved.");
+      mpan.appendChild(mb("Turn on mod view","pri",function(){rcredGet();if(!rcred||!rcred.id)rcred={id:rnd(20),k:rnd(32)};rcred.on=true;rcredSave();drawMods();roomHost()}));return}
+    var st=el("div","mst"+(rlive?" ok":""));st.textContent=rlive?(RWHO.length?"Mod view is on. "+RWHO.length+" online now.":"Mod view is on."):"Connecting to the mod view…";mpan.appendChild(st);
+    if(!rlive||!RC)return;
+    h4("Your channels");
+    var chf=el("div","mrow"),twi=el("input"),kki=el("input");twi.placeholder="Twitch channel";twi.value=RC.tw||"";kki.placeholder="Kick channel";kki.value=RC.kk||"";twi.setAttribute("aria-label","Your Twitch channel");kki.setAttribute("aria-label","Your Kick channel");
+    chf.appendChild(pfEl("twitch"));chf.appendChild(twi);chf.appendChild(pfEl("kick"));chf.appendChild(kki);
+    chf.appendChild(mb("Save","",function(){RC.tw=cleanName(twi.value);RC.kk=cleanName(kki.value);pushCfg();tell("Channels saved")}));mpan.appendChild(chf);
+    var miss=[RC.tw&&!RC.twId&&"twitch.tv/"+RC.tw,RC.kk&&!RC.kkId&&"kick.com/"+RC.kk].filter(Boolean);
+    if(miss.length)para("Couldn't find "+miss.join(" or ")+". Check the spelling.","warn");
+    else if(!RC.tw&&!RC.kk)para("Add your channel names so your mods' actions go to the right chat.","warn");
+    h4("Mods");
+    (RC.mods||[]).forEach(function(md){var r=el("div","mmod"),nmb=el("div","mn"),on=RWHO.indexOf(md.id)>=0,dot=el("i","dot"+(on?" on":""));dot.title=on?"Online now":"Not online";nmb.appendChild(dot);
+      [["twitch",md.tw],["kick",md.kk]].forEach(function(x){if(!x[1])return;var s=el("span");s.appendChild(pfEl(x[0]));s.appendChild(document.createTextNode(x[1]));nmb.appendChild(s)});
+      r.appendChild(nmb);var ops=el("div","mops");
+      [["ban","Can ban"],["feat","Can show on stream"]].forEach(function(x){var l=el("label"),c=el("input");c.type="checkbox";c.checked=!!md[x[0]];c.addEventListener("change",function(){md[x[0]]=c.checked;pushCfg()});l.appendChild(c);l.appendChild(document.createTextNode(x[1]));ops.appendChild(l)});
+      ops.appendChild(mb("Copy link","",function(){copyTxt(location.origin+"/chat/#ov=1&dock=1&mod="+rcred.id+"."+md.id+"."+md.s,this)}));
+      ops.appendChild(mb("Remove","bad",function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent="Click again to remove";return}RC.mods=RC.mods.filter(function(x){return x!==md});pushCfg()}));
+      r.appendChild(ops);mpan.appendChild(r)});
+    if(!(RC.mods||[]).length)para("No mods added yet.");
+    var af=el("div","mrow"),at=el("input"),ak=el("input");at.placeholder="Twitch username";ak.placeholder="Kick username";at.setAttribute("aria-label","Mod's Twitch username");ak.setAttribute("aria-label","Mod's Kick username");
+    af.appendChild(pfEl("twitch"));af.appendChild(at);af.appendChild(pfEl("kick"));af.appendChild(ak);
+    af.appendChild(mb("Add mod","pri",function(){var tw=cleanName(at.value),kk=cleanName(ak.value);
+      if(!tw&&!kk){tell("Type their Twitch or Kick username first.");return}
+      if(!/^[a-z0-9_.-]{0,40}$/.test(tw)||!/^[a-z0-9_.-]{0,40}$/.test(kk)){tell("Usernames can only have letters, numbers, dots, dashes and underscores.");return}
+      if((RC.mods||[]).length>=25){tell("That's the most mods a dock can have.");return}
+      RC.mods=(RC.mods||[]).concat([{id:rnd(10),s:rnd(24),tw:tw,kk:kk,ban:true,feat:false}]);pushCfg()}));
+    mpan.appendChild(af);
+    para("Add each mod by the username they use on Twitch, Kick or both, then send them their link. A link only opens for that account, so it's no use to anyone else. Twitch and Kick still check they're a mod on your channel.");
+    h4("Mod activity");
+    if(!RLOG.length)para("Nothing yet. Bans, timeouts, deletes and pins by your mods show here.");
+    RLOG.slice(0,40).forEach(function(x){var r=el("div","mlog"),t=el("time");t.textContent=hm(x.ts);r.appendChild(t);if(PL[x.p])r.appendChild(pfEl(x.p));
+      var s=el("span");s.textContent=x.mod+" "+(MTX[x.a]||x.a)+(x.name&&x.a!=="unpin"&&x.a!=="join"?" "+x.name:"")+(x.a==="timeout"&&x.secs?" for "+dur(x.secs):"")+(x.reason?". Reason: "+x.reason:"");r.appendChild(s);
+      if((x.a==="ban"||x.a==="timeout")&&unbanFn&&!x.undone&&PL[x.p])r.appendChild(mb("Unban","",function(){x.undone=1;unbanFn({platform:x.p,user:x.user||x.name,uid:x.uid||"",name:x.name});drawMods()}));
+      mpan.appendChild(r)});
+    var off=mb("Turn off mod view","offb",function(){rcred.on=false;rcredSave();var w=rws;rws=null;rlive=false;RWHO=[];try{w.onclose=null;w.close()}catch(e){}drawMods()});mpan.appendChild(off)}
+  // --- the mod's side ---
+  function tokGet(){try{return JSON.parse(localStorage.getItem("cc_mtok")||"{}")||{}}catch(e){return {}}}
+  function tokSet(k,v){var t=tokGet();if(v)t[k]=v;else delete t[k];try{localStorage.setItem("cc_mtok",JSON.stringify(t))}catch(e){}}
+  function ccfg(){return CC?Promise.resolve(CC):fetch("/api/chat/config").then(function(r){return r.json()}).then(function(j){CC=j;return j})}
+  function b64u(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+  function signIn(k){ccfg().then(function(c){var st=rnd(20),o={back:location.hash,st:st},ru=location.origin+"/chat/";
+    if(k==="tw"){if(!c.twitch){tell("Twitch sign-in isn't set up on this site yet.");return}sessionStorage.setItem("cc_oauth",JSON.stringify(o));
+      location.href=c.twAuth+"?"+new URLSearchParams({client_id:c.twitch,redirect_uri:ru,response_type:"token",scope:c.twScopes,state:"tw"+st,force_verify:"true"});return}
+    if(!c.kick){tell("Kick sign-in isn't set up on this site yet.");return}
+    var v=rnd(64);o.v=v;crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)).then(function(h){sessionStorage.setItem("cc_oauth",JSON.stringify(o));
+      location.href=c.kkAuth+"?"+new URLSearchParams({response_type:"code",client_id:c.kick,redirect_uri:ru,scope:c.kkScopes,code_challenge:b64u(h),code_challenge_method:"S256",state:"kk"+st})})}).catch(function(){tell("Couldn't start sign-in. Check your connection.")})}
+  function oauthBack(){var r=null,o=null;try{r=JSON.parse(sessionStorage.getItem("cc_oauth_ret")||"null");o=JSON.parse(sessionStorage.getItem("cc_oauth")||"null")}catch(e){}
+    sessionStorage.removeItem("cc_oauth_ret");if(!r||!o)return Promise.resolve();sessionStorage.removeItem("cc_oauth");
+    if(r.err){gateMsg="Sign-in was cancelled.";return Promise.resolve()}
+    if(r.k==="tw"&&r.state==="tw"+o.st&&r.tok){tokSet("tw",{tok:r.tok});return Promise.resolve()}
+    if(r.k==="kk"&&r.state==="kk"+o.st&&r.code)return fetch("/api/chat/kick-token",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:r.code,verifier:o.v})}).then(function(x){return x.json()})
+      .then(function(j){if(j.access_token)tokSet("kk",{tok:j.access_token,rt:j.refresh_token||"",exp:Date.now()+(j.expires_in||3600)*1000});else gateMsg=j.error||"Kick sign-in didn't work."}).catch(function(){gateMsg="Kick sign-in didn't work."});
+    return Promise.resolve()}
+  function kkRefresh(force){var t=tokGet().kk;if(!t||(!force&&(!t.exp||t.exp>Date.now()+120000)))return Promise.resolve();
+    if(!t.rt){tokSet("kk",null);return Promise.resolve()}
+    return fetch("/api/chat/kick-token",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({refresh_token:t.rt})}).then(function(x){return x.json()})
+      .then(function(j){if(j.access_token)tokSet("kk",{tok:j.access_token,rt:j.refresh_token||t.rt,exp:Date.now()+(j.expires_in||3600)*1000});else tokSet("kk",null)}).catch(function(){})}
+  function gate(kind){if(!mgate){mgate=el("div","mgate");document.body.appendChild(mgate)}mgate.hidden=!kind;if(!kind)return;mgate.innerHTML="";
+    var c=el("div","card"),h=el("h3"),p=el("p");mgate.appendChild(c);h.textContent="Mod view";c.appendChild(h);c.appendChild(p);
+    if(kind==="wait"){p.textContent="Connecting…";return}
+    if(kind==="link"){p.textContent="This mod link isn't working. It may have been turned off or replaced. Ask the streamer for a new one.";return}
+    var ch=[CHAN.tw&&"twitch.tv/"+CHAN.tw,CHAN.kk&&"kick.com/"+CHAN.kk].filter(Boolean).join(" and ");
+    p.textContent="Sign in to open the chat"+(ch?" for "+ch:"")+". Use the account the streamer added you with.";
+    if(gateMsg){var w=el("p","warn");w.textContent=gateMsg;c.appendChild(w)}
+    if(NEED.tw){var b=el("button","tw");b.type="button";b.textContent="Sign in with Twitch";b.addEventListener("click",function(){signIn("tw")});c.appendChild(b)}
+    if(NEED.kk){var k=el("button","kk");k.type="button";k.textContent="Sign in with Kick";k.addEventListener("click",function(){signIn("kk")});c.appendChild(k)}
+    var s=el("small");s.textContent="Your messages, timeouts and bans go out from your own account. This site never sees your password.";c.appendChild(s)}
+  function modConnect(){rlive=live=false;if(!ME.tw&&!ME.kk)gate("wait");
+    kkRefresh(false).then(function(){
+      try{rws=new WebSocket(wsBase()+cfg.mod.room)}catch(e){setTimeout(modConnect,5000);return}
+      rws.onopen=function(){var t=tokGet();rsend({t:"hello",role:"mod",m:cfg.mod.mid,s:cfg.mod.s,tw:t.tw&&t.tw.tok||"",kk:t.kk&&t.kk.tok||""})};
+      rws.onmessage=function(e){var m;try{m=JSON.parse(e.data)}catch(x){return}onModMsg(m)};
+      rws.onclose=function(e){rlive=live=false;if(e.code===4003){gate("link");status(false,"Link turned off");return}status(false,"Reconnecting…");setTimeout(modConnect,3000)}})}
+  function onModMsg(m){
+    if(m.t==="need"){NEED=m.need||{};CHAN=m.chan||{};var b=m.bad||{};gateMsg="";
+      if(b.twExpired)tokSet("tw",null);if(b.kkExpired)tokSet("kk",null);
+      if(b.tw){tokSet("tw",null);gateMsg=b.tw==="?"?"That Twitch sign-in can't be used here. Sign in again.":"You're signed in to Twitch as "+b.tw+", but this link is for a different Twitch account."}
+      if(b.kk){tokSet("kk",null);gateMsg="You're signed in to Kick as "+b.kk+", but this link is for a different Kick account."}
+      gate("need");status(false,"Sign in to start");return}
+    if(m.t==="err"){if(m.code==="link"||m.code==="revoked"){var w=rws;try{w.onclose=null;w.close()}catch(e){}rlive=live=false;gate("link");status(false,"Link turned off")}return}
+    if(m.t==="ok"){ME=m.me||{};NEED=m.need||{};PERM=m.perm||{};CHAN=m.chan||{};rlive=live=true;gate(null);paintModTo();
+      var b2=m.bad||{};if(b2.tw||b2.kk)tell("Only one of your sign-ins matched this link, so you can only moderate "+(ME.tw?"Twitch":"Kick")+".");
+      status(!!m.host,m.host?"Connected":"Streamer's dock is closed");
+      if(m.st)applySt(m.st);restoring=true;(m.hist||[]).forEach(function(x){sbEv(x)});restoring=false;PIN=m.pin||null;drawPin();toNewest(box);return}
+    if(m.t==="ev"){sbEv(m.m);return}
+    if(m.t==="st"){applySt(m.s);return}
+    if(m.t==="host"){status(!!m.on,m.on?"Connected":"Streamer's dock is closed");return}
+    if(m.t==="perm"){PERM=m.perm||{};CHAN=m.chan||CHAN;return}
+    if(m.t==="pin"){PIN=m.pin;drawPin();return}
+    if(m.t==="res"){modRes(m);return}}
+  function applySt(s){if(!s||typeof s!=="object")return;["twitch","kick","youtube"].forEach(function(p){if(s[p]&&typeof s[p]==="object")ST[p]=s[p]});drawStats()}
+  function modReq(o,okMsg){if(!rlive){tell("Not connected to the mod view, so nothing was done.");return}var id="r"+(++rqN);o.id=id;
+    rq[id]={ok:okMsg,t:setTimeout(function(){if(rq[id]){delete rq[id];tell("No answer from the mod view. Try again.")}},12000)};rsend(o)}
+  function modRes(m){var r=rq[m.id];if(!r)return;clearTimeout(r.t);delete rq[m.id];
+    if(m.ok){if(r.ok)tell(r.ok);return}
+    tell(m.err||"That didn't work.");
+    if(/Twitch sign-in has expired/.test(m.err||"")){tokSet("tw",null);try{rws.close()}catch(e){}}
+    if(/Kick sign-in has expired/.test(m.err||""))kkRefresh(true).then(function(){try{rws.close()}catch(e){}})}
+  function paintModTo(){var to=document.querySelector(".cmp .to"),sel=document.querySelector(".cmp select"),inp=document.querySelector(".cmp input");if(!to)return;
+    var ok={all:!!(ME.tw&&ME.kk),twitch:!!ME.tw,kick:!!ME.kk,youtube:false};
+    if(!ok[dockTo])dockTo=ok.all?"all":ME.tw?"twitch":"kick";
+    to.querySelectorAll("button").forEach(function(b){b.hidden=!ok[b.dataset.v];b.setAttribute("aria-pressed",b.dataset.v===dockTo)});
+    if(sel){[].slice.call(sel.options).forEach(function(o){o.disabled=!ok[o.value]});sel.value=dockTo}
+    if(inp)inp.placeholder="Send as "+(ME.tw||ME.kk||"you")+(dockTo==="all"?" to Twitch and Kick":" to "+(PL[dockTo]?PL[dockTo].n:""))}
   // ---------- Streamer.bot ----------
   async function sha(s){var d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return btoa(String.fromCharCode.apply(null,new Uint8Array(d)))}
   function send(o){try{ws.send(JSON.stringify(o))}catch(e){}}
@@ -1309,6 +1544,16 @@ function overlay(){
       if(typeof m.id==="string"&&m.id.indexOf("cc-send-")===0){sent(m);return}
       if(typeof m.id==="string"&&m.id.indexOf("cc-mod-")===0){modAck(m);return}
       if(!m.event||!m.data)return;
+      if(rlive&&!cfg.feat&&cfg.dock)rsend({t:"ev",m:m});
+      sbEv(m);
+    };
+    ws.onclose=function(){clearTimeout(helloT);live=false;status(false,"Can't reach Streamer.bot, retrying…");setTimeout(connect,3000)};
+    ws.onerror=function(){try{ws.close()}catch(x){}};
+  }
+  function sbEv(m){
+      if(!m||!m.event||!m.data)return;
+      if(cfg.mod){var dd=m.data,mid=dd.messageId||dd.msgId||dd.eventId||dd.id||(dd.message&&typeof dd.message==="object"&&(dd.message.msgId||dd.message.id))||m.timeStamp||"";
+        if(mid){var mk=String(m.event.source)+"|"+String(m.event.type)+"|"+String(mid);if(mseen[mk])return;mseen[mk]=1}}
       var src=String(m.event.source||"").toLowerCase(),type=String(m.event.type||"");
       if(cfg.feat){if(src==="general"&&type==="Custom")featured(m.data);return}
       if(!PL[src])return;
@@ -1316,9 +1561,6 @@ function overlay(){
       else if(cfg.dock&&statEvent(src,type,m.data))return;
       else if(/delet|clear|ban|timeout|timedout|untimed/i.test(type))moderation(src,type,m.data);
       else handleEv(src,type,m.data);
-    };
-    ws.onclose=function(){clearTimeout(helloT);live=false;status(false,"Can't reach Streamer.bot, retrying…");setTimeout(connect,3000)};
-    ws.onerror=function(){try{ws.close()}catch(x){}};
   }
   var DEMO=[["twitch","NightOwlTV","#FF7F50","that clutch was unreal"],["kick","Kezza_Plays","#53FC18","GG from Kick! [emote:37227:LULW]"],["youtube","RetroRach","","watching on YouTube, this is class"],["twitch","Morag","#B57BFF","hi chat, just got here"],
     ["kick","pixelpete","#FFB020","what loadout is this?"],["youtube","DougieDrops","","first time catching you live"],["twitch","moddy_mcmod","#3DDC97","be nice in chat folks"],["kick","LateShift","#4DA3FF","one more game!!"],["twitch","ChattyCath","#FF6FB5","that was so close"],["kick","Big_Dave","#E8ECF2","W stream as always"]];
@@ -1334,13 +1576,16 @@ function overlay(){
       add({src:"kick",name:"pixelpete",login:"pixelpete",text:"!loadout",color:"#FFB020",badges:[],id:"",d:{},avatar:"",internal:false})}
     for(var k=0;k<6;k++)next();setInterval(next,1800)}
   read();
-  if(cfg.dock){dockUi();
+  if(cfg.mod){STK=SK(STK);ST={}}
+  if(cfg.dock){dockUi();if(cfg.mod)bar.querySelector(".brandc").textContent="Mod view";
     if(cfg.demo)ST={twitch:{v:142,pk:168,live:true,f:12,s:4,b:500,k:0,m:0,cur:"",seen:1,off:0,start:0,t:0},kick:{v:38,pk:44,live:true,f:6,s:5,b:0,k:100,m:0,cur:"",seen:1,off:0,start:0,t:0},youtube:{v:21,pk:25,live:true,f:3,s:1,b:0,k:0,m:5,cur:"£",seen:1,off:0,start:0,t:0}};
     drawStats();
-    if(!cfg.demo){try{evStore=JSON.parse(localStorage.getItem("cc_dock_ev")||"[]");if(!Array.isArray(evStore))evStore=[]}catch(e){evStore=[]}
+    if(!cfg.demo){try{evStore=JSON.parse(localStorage.getItem(SK("cc_dock_ev"))||"[]");if(!Array.isArray(evStore))evStore=[]}catch(e){evStore=[]}
       restoring=true;evStore.forEach(function(a){if(a&&a.name&&EVCAT[a.type])evLine(a)});restoring=false;toNewest(box);toNewest(alist)}}
   if(cfg.demo){status(true,"Preview");demo();return}
+  if(cfg.mod){status(false,"Connecting…");oauthBack().then(modConnect);return}
   connect();
+  roomHost();
 }
 
 function setup(){

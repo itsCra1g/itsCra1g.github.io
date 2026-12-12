@@ -3,11 +3,15 @@
 //   /api/clips  -> latest popular Twitch clips
 //   /api/stats  -> follower and member counts for the Work with me page
 //   /api/contact -> the contact form on /contact/, sent to Craig by email (Cloudflare Email Routing)
+//   /api/chat/*  -> Combined Chat mod view: private rooms for each streamer's mods (worker/room.js)
 // Everything else is served straight from the site files.
 // Keys live in Cloudflare (Worker > Settings > Variables and Secrets), never in this file:
 //   TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET, KICK_CLIENT_ID, KICK_CLIENT_SECRET
 //   YOUTUBE_API_KEY  (optional: YouTube subscriber count on /work-with-me/)
 //   CONTACT_TO  (the inbox contact-form messages go to; must be a verified Email Routing destination)
+
+import { chatApi, ChatRoom } from "./room.js";
+export { ChatRoom };
 
 const CHANNEL = "itscra1g";
 const LIVE_TTL = 60;          // seconds: how long a live check is reused
@@ -25,6 +29,7 @@ export default {
     if (url.pathname === "/api/clips") return cached(request, ctx, CLIPS_TTL, () => clips(env));
     if (url.pathname === "/api/stats") return cached(request, ctx, STATS_TTL, () => stats(env));
     if (url.pathname === "/api/contact") return contact(request, env);
+    if (url.pathname.startsWith("/api/chat/")) return chatApi(request, env, url);
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     return env.ASSETS.fetch(request);
   }

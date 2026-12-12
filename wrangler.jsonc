@@ -1,5 +1,5 @@
 // Cloudflare settings for itscra1g.com. The whole repo is the website.
-// worker/index.js answers /api/live, /api/clips and /api/contact; everything else is plain site files.
+// worker/index.js answers /api/live, /api/clips, /api/stats, /api/contact and /api/chat (mod view rooms); everything else is plain site files.
 {
   "name": "itscra1g",
   "main": "worker/index.js",
@@ -12,5 +12,8 @@
     "run_worker_first": ["/api/*"]
   },
   "send_email": [{ "name": "MAILER" }],
+  // Combined Chat mod view: one small room per streamer (free plan uses the SQLite kind)
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "ChatRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatRoom"] }],
   "observability": { "enabled": true }
 }
