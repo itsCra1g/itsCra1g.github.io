@@ -524,8 +524,8 @@ html.dock.cdown .newb{top:calc(var(--ct) + 12px)}
 .dock .m.sys{padding:.4em .85em}
 /* composer */
 .cmp{left:var(--gp);right:var(--gp);bottom:var(--gp);height:var(--bot);border:1px solid var(--hl);border-radius:12px;padding:0 7px;flex-wrap:nowrap;gap:6px}
-.cmp .to{display:none;position:absolute;left:6px;bottom:calc(100% + 6px);width:auto;flex-direction:column;gap:2px;padding:4px;background:var(--d2);border:1px solid var(--ed);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.7);z-index:4}
-.cmp.open .to{display:flex}
+.cmp .to{display:flex;position:fixed;left:12px;bottom:64px;width:auto;flex-direction:column;gap:2px;padding:4px;background:var(--d2);border:1px solid var(--ed);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.7);z-index:20}
+.cmp .to[hidden]{display:none!important}
 .cmp .to button{flex:0 0 auto;justify-content:flex-start;height:32px;padding:0 12px 0 9px;font:600 13px var(--text);gap:8px;background:transparent}
 .cmp .to button[hidden]{display:none}
 .cmp .tosel{flex:0 0 auto;height:36px;display:inline-flex;align-items:center;gap:4px;padding:0 9px;border-radius:10px;background:var(--d2);border:1px solid var(--hl);color:var(--mu);font:700 12px var(--text);cursor:pointer;box-shadow:none}
@@ -551,6 +551,8 @@ html.ov.dock{--cbd:#2E3440;--div:#21262F;--d1:#0D0F13}
 .stile,.stats .tot{border-color:var(--div)}
 .dock .alist .m.ev{border-top-color:var(--div)}
 .dbar,.dtop .stats,html.ov.dock #ovr,html.dock.split .act,.vpan,.cmp{box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+/* send-to list stays above the Viewers, Questions and Mods panels */
+html.ov.dock .cmp{z-index:4}
 </style>
 <script>/* keep the Streamer.bot link alive: if it stops answering, drop it so the overlay reconnects.
    Also checks Streamer.bot confirms each event subscription; if it doesn't (e.g. it was still starting up), ask again, then reconnect. */
@@ -1396,9 +1398,15 @@ function overlay(){
     function paintTo(){if(cfg.mod){paintModTo();return}paintChip();to.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===dockTo)});sel.value=dockTo;inp.placeholder=dockTo==="all"?"Send to all chats":"Message "+PL[dockTo].n+" chat"}
     to.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;dockTo=b.dataset.v;saveDock();paintTo();inp.focus()});
     var chip=tochip=el("button","tosel");chip.type="button";chip.setAttribute("aria-haspopup","true");chip.setAttribute("aria-expanded","false");
-    chip.addEventListener("click",function(e){e.stopPropagation();var o=!cp.classList.contains("open");cp.classList.toggle("open",o);chip.setAttribute("aria-expanded",o)});
-    document.addEventListener("click",function(e){if(cp.classList.contains("open")&&!to.contains(e.target)){cp.classList.remove("open");chip.setAttribute("aria-expanded","false")}});
-    to.addEventListener("click",function(){cp.classList.remove("open");chip.setAttribute("aria-expanded","false")});
+    // the "send to" list opens above the chip; fixed to the window so nothing can cover or clip it
+    function toOpen(o){if(o){var r=chip.getBoundingClientRect();to.style.left=Math.max(6,r.left)+"px";to.style.bottom=(innerHeight-r.top+6)+"px"}
+      to.hidden=!o;cp.classList.toggle("open",o);chip.setAttribute("aria-expanded",o?"true":"false")}
+    to.hidden=true;
+    chip.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();toOpen(to.hidden)});
+    document.addEventListener("pointerdown",function(e){if(!to.hidden&&!to.contains(e.target)&&!chip.contains(e.target))toOpen(false)});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!to.hidden)toOpen(false)});
+    addEventListener("resize",function(){if(!to.hidden)toOpen(false)});
+    to.addEventListener("click",function(){toOpen(false)});
     cp.insertBefore(to,cp.firstChild);cp.insertBefore(chip,inp);paintTo();
     note=el("div","cnote");note.hidden=true;note.addEventListener("click",function(){note.hidden=true});
     cp.addEventListener("submit",function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;
