@@ -545,6 +545,12 @@ html.dock.cdown .newb{top:calc(var(--ct) + 12px)}
 .mpan .mb:hover,.mpan .mrow input:focus,.mmenu .rsn:focus{border-color:var(--ac)}
 @media (max-width:600px){.stats .tot{flex-basis:100%;flex-direction:row;align-items:baseline;gap:8px;border-right:0;border-bottom:1px solid var(--hl);padding:6px 12px;font-size:18px}
   .stile{flex:1 1 0;min-width:0;padding:7px 10px}.stile .r2{font-size:11px}.stile .pk{display:none}}
+/* Pilot 3.1: stronger card edges */
+html.ov.dock{--cbd:#2E3440;--div:#21262F;--d1:#0D0F13}
+.dbar,.dtop .stats,.dtl input,.dtl .vb,html.ov.dock #ovr,html.dock.split .act,.vpan,.cmp,.cmp .tosel,.cmp input,.dbar .flt,.dbar .spl,.dbar .gear{border-color:var(--cbd)}
+.stile,.stats .tot{border-color:var(--div)}
+.dock .alist .m.ev{border-top-color:var(--div)}
+.dbar,.dtop .stats,html.ov.dock #ovr,html.dock.split .act,.vpan,.cmp{box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
 </style>
 <script>/* keep the Streamer.bot link alive: if it stops answering, drop it so the overlay reconnects.
    Also checks Streamer.bot confirms each event subscription; if it doesn't (e.g. it was still starting up), ask again, then reconnect. */
