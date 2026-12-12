@@ -987,7 +987,7 @@ setup();
 function overlay(){
   var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={},modN=0,pendMod={},menu=null,dtop=null,qv="",CNT={twitch:0,kick:0,youtube:0},openCard=null,featFn=null,onst=null,onT=null,vpan=null,vBtn=null,qpan=null,qBtn=null,QS=[],SEEN={},split=false,ahf=.38,actPos="top",cDir="up",modOn=true,statsOn=true,act=null,alist=null,evStore=[],restoring=false;
   var EVCAT={follow:"follow",ytsub:"follow",sub:"sub",resub:"sub",member:"sub",milestone:"sub",gift:"gift",bomb:"gift",ytgift:"gift",cheer:"tip",kicks:"tip",superchat:"tip",sticker:"tip",raid:"raid",redeem:"redeem",streak:"streak",ban:"mod",timeout:"mod",unban:"mod",untimeout:"mod",deleted:"mod",cleared:"mod"};
-  var tochip=null,RQOFF=[],RWL=[],RWLOAD=0,HW="",HPING=false,QR=[],RQSKIP="",SOMSG="Go show some love to {name}: {link}",HID={},MEL={},RQ=[],rBtn=null,rpan=null,GLOWC=[["#4DA3FF","Blue"],["#3DDC97","Green"],["#B57BFF","Violet"],["#FF6FB5","Pink"],["#C6FF00","Lime"],["#FFB020","Amber"],["#FFFFFF","White"]],dockAc="#4DA3FF";
+  var tochip=null,lastFeat=null,RQOFF=[],RWL=[],RWLOAD=0,HW="",HPING=false,QR=[],RQSKIP="",SOMSG="Go show some love to {name}: {link}",HID={},MEL={},RQ=[],rBtn=null,rpan=null,GLOWC=[["#4DA3FF","Blue"],["#3DDC97","Green"],["#B57BFF","Violet"],["#FF6FB5","Pink"],["#C6FF00","Lime"],["#FFB020","Amber"],["#FFFFFF","White"]],dockAc="#4DA3FF";
   function SK(k){return cfg&&cfg.mod?k+"_m"+cfg.mod.room:k}
   function read(){
     var p=new URLSearchParams(location.hash.slice(1));
@@ -1181,14 +1181,15 @@ function overlay(){
     o.n=x.name;seenSave();var tg=seenTag(o,prev&&now-prev>GAP?prev:0,firstMsg(x.d));if(tg)tg.o=o;return tg}
   // ---------- questions inbox (localStorage cc_dock_q) ----------
   function isQ(t){t=String(t||"").trim();if(t.length<6||t[0]==="!"||/^https?:\/\//i.test(t))return false;return /^q[:\-]\s*\S/i.test(t)||(/\?/.test(t)&&/[a-z]{2,}.*\?/i.test(t))}
-  function qLoad(){if(cfg.demo){QS=[];return}try{QS=(JSON.parse(localStorage.getItem(SK("cc_dock_q"))||"[]")||[]).filter(function(q){return Date.now()-q.t<12*3600000})}catch(e){QS=[]}qBadge()}
-  function qSave(){if(cfg.demo)return;try{localStorage.setItem(SK("cc_dock_q"),JSON.stringify(QS.slice(-60).map(function(q){return {t:q.t,done:q.done,x:{src:q.x.src,name:q.x.name,login:q.x.login,text:q.x.text,color:q.x.color,badges:q.x.badges,avatar:q.x.avatar,d:{parts:q.x.d&&q.x.d.parts,emotes:q.x.d&&q.x.d.emotes}}}})))}catch(e){}}
+  function qLoad(){if(cfg.demo||cfg.mod){QS=[];return}try{QS=(JSON.parse(localStorage.getItem(SK("cc_dock_q"))||"[]")||[]).filter(function(q){return Date.now()-q.t<12*3600000})}catch(e){QS=[]}QS.forEach(function(q){if(!q.id)q.id=rnd(8)});qBadge()}
+  function qSlim(q){return {id:q.id,t:q.t,done:q.done,by:q.by||"",x:{src:q.x.src,name:q.x.name,login:q.x.login,text:q.x.text,color:q.x.color,badges:q.x.badges,avatar:q.x.avatar,d:{parts:q.x.d&&q.x.d.parts,emotes:q.x.d&&q.x.d.emotes}}}}
+  function qSave(){if(cfg.demo||cfg.mod)return;if(rlive)rsend({t:"qs",list:QS.slice(-60).map(qSlim)});try{localStorage.setItem(SK("cc_dock_q"),JSON.stringify(QS.slice(-60).map(function(q){return {id:q.id,by:q.by||"",t:q.t,done:q.done,x:{src:q.x.src,name:q.x.name,login:q.x.login,text:q.x.text,color:q.x.color,badges:q.x.badges,avatar:q.x.avatar,d:{parts:q.x.d&&q.x.d.parts,emotes:q.x.d&&q.x.d.emotes}}}})))}catch(e){}}
   function qBadge(){if(!qBtn)return;var n=QS.filter(function(q){return !q.done}).length,b=qBtn.querySelector(".qn");b.textContent=n;b.hidden=!n}
-  function qAdd(x,m){QS.push({t:Date.now(),done:false,x:x,m:m});if(QS.length>60)QS.shift();qSave();qBadge();if(qpan&&!qpan.hidden)drawQs()}
+  function qAdd(x,m){if(cfg.mod)return;QS.push({id:rnd(8),t:Date.now(),done:false,x:x,m:m});if(QS.length>60)QS.shift();qSave();qBadge();if(qpan&&!qpan.hidden)drawQs()}
   function drawQs(){if(!qpan)return;qpan.innerHTML="";var open=QS.filter(function(q){return !q.done}).length;
     var top=el("div","qtop"),sp=el("span");sp.textContent=QS.length?open+" waiting · newest first":"";top.appendChild(sp);
-    if(QS.some(function(q){return q.done})){var cb=el("button");cb.type="button";cb.textContent="Clear answered";cb.addEventListener("click",function(){QS=QS.filter(function(q){return !q.done});qSave();qBadge();drawQs()});top.appendChild(cb)}
-    if(QS.length){var ca=el("button");ca.type="button";ca.textContent="Clear all";ca.addEventListener("click",function(){QS=[];qSave();qBadge();drawQs()});top.appendChild(ca)}
+    if(QS.some(function(q){return q.done})){var cb=el("button");cb.type="button";cb.textContent="Clear answered";cb.addEventListener("click",function(){shared("q","clear","",false)});top.appendChild(cb)}
+    if(QS.length){var ca=el("button");ca.type="button";ca.textContent="Clear all";ca.addEventListener("click",function(){shared("q","clearall","",false)});top.appendChild(ca)}
     qpan.appendChild(top);
     if(!QS.length){var e=el("div","emp");e.textContent="No questions yet. Messages with a question mark, or starting with Q:, land here.";qpan.appendChild(e);return}
     QS.slice().sort(function(a,b){return (a.done-b.done)||(b.t-a.t)}).forEach(function(q){
@@ -1199,7 +1200,7 @@ function overlay(){
       var tx=el("div","qt");tx.appendChild(body(q.x.d||{},q.x.text));it.appendChild(tx);
       var a=el("div","qa");
       var on=el("button","on");on.type="button";on.textContent="Show on stream";on.addEventListener("click",function(e){e.stopPropagation();if(featFn)featFn(q.x,{})});a.appendChild(on);
-      var ok=el("button","ok");ok.type="button";ok.textContent=q.done?"✓ Answered":"Mark answered";ok.addEventListener("click",function(e){e.stopPropagation();q.done=!q.done;qSave();qBadge();drawQs()});a.appendChild(ok);
+      var ok=el("button","ok");ok.type="button";ok.textContent=q.done?"✓ Answered"+(q.by?" · "+q.by:""):"Mark answered";ok.addEventListener("click",function(e){e.stopPropagation();shared("q","done",q.id,!q.done)});a.appendChild(ok);
       it.appendChild(a);qpan.appendChild(it)})}
   function showOnst(x){if(!onst)return;clearTimeout(onT);if(!x){onst.hidden=true;return}
     var ot=onst.querySelector(".ot");ot.innerHTML="";var b=el("b");b.textContent=x.name+":";ot.appendChild(b);ot.appendChild(document.createTextNode(x.text));onst.hidden=false;
@@ -1349,14 +1350,14 @@ function overlay(){
   function loadRewards(){if(!live){tell("Not connected to Streamer.bot.");return}RWLOAD=1;if(window.paintRw)paintRw();
     send({request:"DoAction",id:"cc-rw",action:{name:"Combined Chat Mod"},args:{act:"rewards",platform:"twitch"}});
     setTimeout(function(){if(RWLOAD){RWLOAD=0;if(window.paintRw)paintRw();tell("No answer. Re-import the Combined Chat Mod action (Combined Chat page) so the dock can list your rewards.")}},6000)}
-  function rqLoad(){if(cfg.demo){RQ=[];return}try{RQ=(JSON.parse(localStorage.getItem(SK("cc_dock_rq"))||"[]")||[]).filter(function(r){return Date.now()-r.t<12*3600000})}catch(e){RQ=[]}rqBadge()}
-  function rqSave(){if(cfg.demo)return;try{localStorage.setItem(SK("cc_dock_rq"),JSON.stringify(RQ.slice(-80)))}catch(e){}}
+  function rqLoad(){if(cfg.demo||cfg.mod){RQ=[];return}try{RQ=(JSON.parse(localStorage.getItem(SK("cc_dock_rq"))||"[]")||[]).filter(function(r){return Date.now()-r.t<12*3600000})}catch(e){RQ=[]}rqBadge()}
+  function rqSave(){if(cfg.demo||cfg.mod)return;RQ.forEach(function(r){if(!r.id)r.id=rnd(8)});if(rlive)rsend({t:"rq",list:RQ.slice(-80)});try{localStorage.setItem(SK("cc_dock_rq"),JSON.stringify(RQ.slice(-80)))}catch(e){}}
   function rqBadge(){if(!rBtn)return;var n=RQ.filter(function(r){return !r.done}).length,b=rBtn.querySelector(".qn");b.textContent=n;b.hidden=!n}
-  function rqAdd(a){if(rqSkip(a.title))return;RQ.push({t:a.ts||Date.now(),src:a.src,name:a.name,title:a.title||"a reward",msg:a.msg||"",amount:a.amount||0,done:false});if(RQ.length>80)RQ.shift();rqSave();rqBadge();if(rpan&&!rpan.hidden)drawRq()}
+  function rqAdd(a){if(cfg.mod||rqSkip(a.title))return;RQ.push({id:rnd(8),t:a.ts||Date.now(),src:a.src,name:a.name,title:a.title||"a reward",msg:a.msg||"",amount:a.amount||0,done:false});if(RQ.length>80)RQ.shift();rqSave();rqBadge();if(rpan&&!rpan.hidden)drawRq()}
   function drawRq(){if(!rpan)return;rpan.innerHTML="";var open=RQ.filter(function(r){return !r.done}).length;
     var top=el("div","qtop"),sp=el("span");sp.textContent=RQ.length?open+" to do · oldest first":"";top.appendChild(sp);
-    if(RQ.some(function(r){return r.done})){var cb=el("button");cb.type="button";cb.textContent="Clear done";cb.addEventListener("click",function(){RQ=RQ.filter(function(r){return !r.done});rqSave();rqBadge();drawRq()});top.appendChild(cb)}
-    if(RQ.length){var ca=el("button");ca.type="button";ca.textContent="Clear all";ca.addEventListener("click",function(){RQ=[];rqSave();rqBadge();drawRq()});top.appendChild(ca)}
+    if(RQ.some(function(r){return r.done})){var cb=el("button");cb.type="button";cb.textContent="Clear done";cb.addEventListener("click",function(){shared("rq","clear","",false)});top.appendChild(cb)}
+    if(RQ.length){var ca=el("button");ca.type="button";ca.textContent="Clear all";ca.addEventListener("click",function(){shared("rq","clearall","",false)});top.appendChild(ca)}
     rpan.appendChild(top);
     if(!RQ.length){var e=el("div","emp");e.textContent="No redeems waiting. Channel point redeems land here so you can tick them off. Rewards that need nothing from you can be left out in settings.";rpan.appendChild(e);return}
     RQ.slice().sort(function(a,b){return (a.done-b.done)||(a.t-b.t)}).forEach(function(r){
@@ -1364,8 +1365,17 @@ function overlay(){
       var rw=el("span","rw");rw.textContent=r.title;h.appendChild(rw);
       var tm=el("time"),d=new Date(r.t);tm.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);h.appendChild(tm);it.appendChild(h);
       if(r.msg){var tx=el("div","qt");addText(tx,r.msg);it.appendChild(tx)}
-      var a=el("div","qa"),ok=el("button","ok");ok.type="button";ok.textContent=r.done?"\u2713 Done":"Done";ok.addEventListener("click",function(e){e.stopPropagation();r.done=!r.done;rqSave();rqBadge();drawRq()});a.appendChild(ok);
+      var a=el("div","qa"),ok=el("button","ok");ok.type="button";ok.textContent=r.done?"\u2713 Done"+(r.by?" · "+r.by:""):"Done";ok.addEventListener("click",function(e){e.stopPropagation();shared("rq","done",r.id,!r.done)});a.appendChild(ok);
       it.appendChild(a);rpan.appendChild(it)})}
+  // ---------- shared lists: questions and redeems stay the same for you and your mods ----------
+  // The streamer's dock holds the lists; mods send their ticks through the mod view room.
+  function shared(what,op,id,done,by){
+    if(cfg.mod){if(!rlive){tell("Not connected to the mod view.");return}rsend({t:"sync",what:what,op:op,id:id,done:!!done});by=ME.tw||ME.kk||"you"}
+    var L=what==="q"?QS:RQ;
+    if(op==="done"){L.forEach(function(x){if(x.id===id){x.done=!!done;x.by=done?(by||""):""}})}
+    else if(op==="clear"){L=L.filter(function(x){return !x.done})}
+    else if(op==="clearall"){L=[]}
+    if(what==="q"){QS=L;qSave();qBadge();if(qpan&&!qpan.hidden)drawQs()}else{RQ=L;rqSave();rqBadge();if(rpan&&!rpan.hidden)drawRq()}}
   // ---------- shoutouts from raid rows (runs the Combined Chat Mod action) ----------
   function shout(a,b){if(!live){tell("Not connected to Streamer.bot, so the shoutout wasn't sent.");return}
     var login=String(a.login||a.name||"").replace(/^@/,"").replace(/\s+/g,"");if(!login)return;
@@ -1695,7 +1705,7 @@ function overlay(){
     function place2(w){var r=w.getBoundingClientRect(),mw=menu.offsetWidth,mh=menu.offsetHeight,x=Math.max(8,Math.min(r.left,innerWidth-mw-8)),y=r.bottom+4;
       if(y+mh>innerHeight-56)y=Math.max(8,r.top-mh-4);menu.style.left=x+"px";menu.style.top=y+"px"}
     featFn=function(x,info){feat(x,info||{})};
-    function feat(x,info){close();showOnst(x);
+    function feat(x,info){close();showOnst(x);lastFeat=x?slim(x):null;if(!cfg.mod&&rlive)rsend({t:"onst",x:lastFeat});
       if(cfg.mod){featAt=x?Date.now():0;modReq({t:"feat",x:x?slim(x):null},x?"Sent to the stream":"Taken off stream");return}
       if(cfg.demo){featAt=x?Date.now():0;return}
       if(!live){tell("Not connected to Streamer.bot, so nothing was shown.");return}
@@ -1748,13 +1758,14 @@ function overlay(){
     rws.onclose=function(){rlive=false;drawMods();setTimeout(roomHost,5000)}}
   function pushCfg(){rsend({t:"cfg",cfg:RC})}
   function onHostMsg(m){
-    if(m.t==="ok"){rlive=true;RC=m.cfg||{tw:"",kk:"",mods:[]};RWHO=m.who||[];PIN=m.pin||null;drawPin();stLast="";stPush();drawMods();return}
+    if(m.t==="ok"){rlive=true;RC=m.cfg||{tw:"",kk:"",mods:[]};RWHO=m.who||[];PIN=m.pin||null;drawPin();qSave();rqSave();if(onst&&!onst.hidden&&lastFeat)rsend({t:"onst",x:lastFeat});stLast="";stPush();drawMods();return}
     if(m.t==="err"&&m.code==="host"){rcred={on:false};rcredSave();tell("Mod view needs setting up again. Open Mods and turn it on.");return}
     if(m.t==="cfg"){RC=m.cfg;RWHO=m.who||RWHO;drawMods();return}
     if(m.t==="who"){RWHO=m.on||[];drawMods();return}
     if(m.t==="log"&&m.e){RLOG.unshift(m.e);if(RLOG.length>80)RLOG.pop();if(mBtn&&mpan&&mpan.hidden&&m.e.a!=="join")mBtn.classList.add("ping");drawMods();return}
     if(m.t==="feat"){var fx=m.x&&typeof m.x==="object"?m.x:null;if(fx){fx.d=fx.d&&typeof fx.d==="object"?fx.d:{};fx.text=String(fx.text||"");fx.name=String(fx.name||"");fx.src=PL[fx.src]?fx.src:"twitch";fx.badges=Array.isArray(fx.badges)?fx.badges:[]}if(featFn)featFn(fx,{});RLOG.unshift({ts:Date.now(),mod:String(m.by||"A mod"),a:m.x?"feat":"unfeat"});drawMods();return}
-    if(m.t==="pin"){PIN=m.pin;drawPin();return}}
+    if(m.t==="pin"){PIN=m.pin;drawPin();return}
+    if(m.t==="sync"&&(m.what==="q"||m.what==="rq")){shared(m.what,String(m.op||""),String(m.id||""),!!m.done,String(m.by||"A mod"));return}}
   var MTX={join:"opened the mod view",ban:"banned",timeout:"timed out",unban:"unbanned",delete:"deleted a message from",pin:"pinned a message from",unpin:"unpinned the pinned message",feat:"put a message on stream",unfeat:"took the message off stream"};
   function cleanName(v){return String(v||"").trim().replace(/^@/,"").toLowerCase()}
   function drawMods(){
@@ -1849,13 +1860,18 @@ function overlay(){
     if(m.t==="ok"){ME=m.me||{};NEED=m.need||{};PERM=m.perm||{};CHAN=m.chan||{};rlive=live=true;gate(null);paintModTo();
       var b2=m.bad||{};if(b2.tw||b2.kk)tell("Only one of your sign-ins matched this link, so you can only moderate "+(ME.tw?"Twitch":"Kick")+".");
       status(!!m.host,m.host?"Connected":"Streamer's dock is closed");
-      if(m.st)applySt(m.st);restoring=true;(m.hist||[]).forEach(function(x){sbEv(x)});restoring=false;PIN=m.pin||null;drawPin();toNewest(box);return}
+      if(m.st)applySt(m.st);gotQs(m.qs||[]);gotRq(m.rq||[]);if(m.onst)showOnst(m.onst);restoring=true;(m.hist||[]).forEach(function(x){sbEv(x)});restoring=false;PIN=m.pin||null;drawPin();toNewest(box);return}
     if(m.t==="ev"){sbEv(m.m);return}
     if(m.t==="st"){applySt(m.s);return}
     if(m.t==="host"){status(!!m.on,m.on?"Connected":"Streamer's dock is closed");return}
     if(m.t==="perm"){PERM=m.perm||{};CHAN=m.chan||CHAN;return}
     if(m.t==="pin"){PIN=m.pin;drawPin();return}
+    if(m.t==="qs"){gotQs(m.list);return}
+    if(m.t==="rq"){gotRq(m.list);return}
+    if(m.t==="onst"){showOnst(m.x&&typeof m.x==="object"?m.x:null);return}
     if(m.t==="res"){modRes(m);return}}
+  function gotQs(list){if(!Array.isArray(list))return;QS=list.filter(function(q){return q&&q.x&&PL[q.x.src]});qBadge();if(qpan&&!qpan.hidden)drawQs()}
+  function gotRq(list){if(!Array.isArray(list))return;RQ=list.filter(function(r){return r&&PL[r.src]});rqBadge();if(rpan&&!rpan.hidden)drawRq()}
   function applySt(s){if(!s||typeof s!=="object")return;["twitch","kick","youtube"].forEach(function(p){if(s[p]&&typeof s[p]==="object")ST[p]=s[p]});drawStats()}
   function modReq(o,okMsg){if(!rlive){tell("Not connected to the mod view, so nothing was done.");return}var id="r"+(++rqN);o.id=id;
     rq[id]={ok:okMsg,t:setTimeout(function(){if(rq[id]){delete rq[id];tell("No answer from the mod view. Try again.")}},12000)};rsend(o)}

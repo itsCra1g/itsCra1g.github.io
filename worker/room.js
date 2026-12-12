@@ -103,7 +103,7 @@ async function kickUserId(env, slug) {
 export class ChatRoom {
   constructor(ctx, env) {
     this.ctx = ctx; this.env = env;
-    this.hist = []; this.stats = null; this.pin = null;
+    this.hist = []; this.stats = null; this.pin = null; this.qs = []; this.rq = []; this.onst = null;
     this.ctx.blockConcurrencyWhile(async () => {
       this.host = (await ctx.storage.get("host")) || null;
       this.cfg = (await ctx.storage.get("cfg")) || null;
@@ -168,6 +168,10 @@ export class ChatRoom {
       return;
     }
     if (m.t === "st") { this.stats = m.s || null; this.toMods({ t: "st", s: this.stats }); return; }
+    // the questions and redeems lists, and what's on stream: the dock's copy is the one everyone sees
+    if (m.t === "qs" && Array.isArray(m.list)) { this.qs = m.list.slice(-60); this.toMods({ t: "qs", list: this.qs }); return; }
+    if (m.t === "rq" && Array.isArray(m.list)) { this.rq = m.list.slice(-80); this.toMods({ t: "rq", list: this.rq }); return; }
+    if (m.t === "onst") { this.onst = m.x && typeof m.x === "object" ? m.x : null; this.toMods({ t: "onst", x: this.onst }); return; }
     if (m.t === "cfg") return this.setCfg(m.cfg || {});
     if (m.t === "unpin") return this.unpin(null);
     if (m.t === "hpin" && m.pin && typeof m.pin === "object") {
@@ -239,7 +243,7 @@ export class ChatRoom {
     if (!at.tw && !at.kk) { this.send(ws, { t: "need", need, chan, bad }); return; }   // stays open so they can sign in and say hello again
     ws.serializeAttachment(at);
     const hostOn = this.socks("host").length > 0;
-    this.send(ws, { t: "ok", me: { tw: at.tw && at.tw.login, kk: at.kk && at.kk.name }, need, bad, perm: { ban: mod.ban, feat: mod.feat }, chan, host: hostOn, hist: this.hist, st: this.stats, pin: this.pin });
+    this.send(ws, { t: "ok", me: { tw: at.tw && at.tw.login, kk: at.kk && at.kk.name }, need, bad, perm: { ban: mod.ban, feat: mod.feat }, chan, host: hostOn, hist: this.hist, st: this.stats, pin: this.pin, qs: this.qs, rq: this.rq, onst: this.onst });
     this.toHost({ t: "who", on: this.online() });
     this.toHost({ t: "log", e: { ts: Date.now(), mod: at.tw ? at.tw.login : at.kk.name, a: "join" } });
   }
@@ -270,6 +274,11 @@ export class ChatRoom {
       return errs.length ? done(false, errs[0]) : done(true);
     }
     if (m.t === "act") return this.act(ws, a, mod, m, done, who);
+    if (m.t === "sync" && (m.what === "q" || m.what === "rq")) {
+      if (!this.socks("host").length) return done(false, "The streamer's dock is closed.");
+      this.toHost({ t: "sync", what: m.what, op: String(m.op || "").slice(0, 10), id: String(m.id || "").slice(0, 24), done: !!m.done, by: who });
+      return done(true);
+    }
   }
 
   async act(ws, a, mod, m, done, who) {
