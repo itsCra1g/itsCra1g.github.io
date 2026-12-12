@@ -553,6 +553,31 @@ html.ov.dock{--cbd:#2E3440;--div:#21262F;--d1:#0D0F13}
 .dbar,.dtop .stats,html.ov.dock #ovr,html.dock.split .act,.vpan,.cmp{box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
 /* send-to list stays above the Viewers, Questions and Mods panels */
 html.ov.dock .cmp{z-index:4}
+/* QOL: links, highlights, redeems, quick replies, shoutouts, hidden chatters */
+.dock .m a.lnk{color:var(--ac);text-decoration:underline;text-decoration-color:rgba(var(--acr),.45);text-underline-offset:2px;overflow-wrap:anywhere;cursor:pointer}
+.dock .m a.lnk:hover{text-decoration-color:var(--ac)}
+.dock .m.hl{background:rgba(var(--acr),.09);box-shadow:inset 3px 0 0 var(--ac)}
+.dock .m.hl:hover{background:rgba(var(--acr),.14)}
+.rpan .ri{border-left-color:#B57BFF}
+.rpan .qh .rw{color:#B57BFF;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.rpan .qi.done{border-left-color:#3DDC97}
+.dock .m.ev .sob{flex:0 0 auto;font:700 .78em var(--text);color:#000;background:var(--ac);border:0;border-radius:999px;padding:.35em .8em;cursor:pointer}
+.dock .m.ev .sob:disabled{background:var(--d0);color:var(--mu);border:1px solid var(--hl);cursor:default}
+.dset{max-height:calc(100vh - 70px);overflow:auto}
+.dset .sin{font:500 13px var(--text);color:#E8ECF2;background:#0B0C0F;border:1px solid #2A303B;border-radius:8px;padding:7px 9px;width:100%;box-sizing:border-box;resize:vertical}
+.dset .sin:focus{outline:none;border-color:var(--ac)}
+.dset small{color:#8A94A6;font-size:11.5px;line-height:1.4}
+.dset .hidl{display:flex;flex-direction:column;gap:4px}
+.dset .hidi{display:flex;align-items:center;gap:7px;font-size:13px}.dset .hidi span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dset .hidi .pf{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px}.dset .hidi .pf svg{width:9px;height:9px}
+.dset .hidi .pf.tw{background:#9146FF}.dset .hidi .pf.tw svg,.dset .hidi .pf.yt svg{fill:#fff}.dset .hidi .pf.kk{background:#53FC18}.dset .hidi .pf.yt{background:#FF0033}
+.cmp .qrb{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--d2);border:1px solid var(--cbd,var(--hl));color:var(--mu);cursor:pointer;padding:0}
+.cmp .qrb svg{width:16px;height:16px;fill:currentColor}
+.cmp .qrb:hover,.cmp .qrb[aria-expanded=true]{border-color:rgba(var(--acr),.6);color:var(--ac)}
+.cmp .qrl{max-width:min(420px,calc(100vw - 24px))}
+.cmp .qrl button{display:block;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cmp .qrl .qre{padding:8px 10px;color:var(--mu);font-size:12.5px;max-width:260px;line-height:1.4}
+@media (max-width:460px){.dtl{flex-wrap:wrap}.dtl .q{flex:1 1 100%}.dtl .vb{flex:1 1 0;min-width:0;justify-content:center;padding:0 6px}}
 </style>
 <script>/* keep the Streamer.bot link alive: if it stops answering, drop it so the overlay reconnects.
    Also checks Streamer.bot confirms each event subscription; if it doesn't (e.g. it was still starting up), ask again, then reconnect. */
@@ -727,15 +752,15 @@ public class CPHInline
         <p class="hint">Messages go out from your own account, not your bot account. YouTube only takes 200 characters, so a longer message is cut short there.</p>
         <h3>Moderate from the dock</h3>
         <p>Click a chatter's name in the dock to delete their message (Twitch), time them out for 1 minute, 10 minutes, 1 hour or 1 day, ban them (it asks first), or lift a ban or timeout (Twitch and Kick). It works on Twitch, Kick and YouTube and acts as your own account. It needs one more small Streamer.bot action, imported the same way:</p>
-        <div class="copy"><input id="modImp" readonly aria-label="Mod import code" value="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"><button class="btn" data-copy="modImp">Copy</button></div>
+        <div class="copy"><input id="modImp" readonly aria-label="Mod import code" value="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"><button class="btn" data-copy="modImp">Copy</button></div>
         <details><summary>Or set it up by hand</summary>
           <ol class="steps" style="margin-top:12px">
             <li>In Streamer.bot's <strong>Actions</strong> tab, right-click and pick <strong>Add</strong>. Name it exactly <code>Combined Chat Mod</code>.</li>
             <li>Right-click in <strong>Sub-Actions</strong>, pick <strong>Core → C# → Execute C# Code</strong>, paste this code over what's there, press <strong>Compile</strong>, then <strong>Save and Compile</strong>.</li>
           </ol>
           <pre class="code" id="modCode">// Combined Chat Mod for Streamer.bot, free from itsCRA1G (itscra1g.com/chat)
-// Lets the Combined Chat dock in OBS time out, ban, unban, delete messages
-// and show a chat message on stream (the &quot;Show on stream&quot; overlay).
+// Lets the Combined Chat dock in OBS time out, ban, unban, delete messages,
+// shout out raiders, and show a chat message on stream (the &quot;Show on stream&quot; overlay).
 // No trigger needed: the dock runs this action itself.
 using System;
 
@@ -765,6 +790,25 @@ public class CPHInline
             string payload = act == &quot;feature&quot; ? Arg(&quot;payload&quot;) : &quot;{\&quot;ccFeature\&quot;:\&quot;clear\&quot;}&quot;;
             if (!payload.StartsWith(&quot;{\&quot;ccFeature\&quot;&quot;)) return false;
             CPH.WebsocketBroadcastJson(payload);
+            return true;
+        }
+
+        // shout out a raider: Twitch&#x27;s own shoutout plus a chat message (Kick gets the chat message)
+        if (act == &quot;shoutout&quot;)
+        {
+            if (user.Length == 0) return false;
+            string msg = Arg(&quot;msg&quot;);
+            if (platform == &quot;twitch&quot;)
+            {
+                try
+                {
+                    var so = CPH.GetType().GetMethod(&quot;TwitchSendShoutoutByLogin&quot;, new[] { typeof(string) });
+                    if (so != null) so.Invoke(CPH, new object[] { user });
+                }
+                catch (Exception) { }
+                if (msg.Length &gt; 0) CPH.SendMessage(msg, false);
+            }
+            else if (platform == &quot;kick&quot; &amp;&amp; msg.Length &gt; 0) CPH.SendKickMessage(msg, false);
             return true;
         }
 
@@ -815,7 +859,17 @@ public class CPHInline
 </pre>
           <button class="btn ghost" type="button" id="copyModCode">Copy code</button>
         </details>
-        <p class="hint">The ban or timeout shows in the dock as a mod action once the platform confirms it. YouTube only allows timeouts and bans, while you're live. Kick and YouTube can't delete single messages through Streamer.bot.</p>
+        <p class="hint">The ban or timeout shows in the dock as a mod action once the platform confirms it. YouTube only allows timeouts and bans, while you're live. Kick and YouTube can't delete single messages through Streamer.bot. The same action sends <strong>Shoutout</strong> from raid rows: if you imported it before 12 December 2026, delete the old one and import it again.</p>
+        <h3 id="extras">Handy extras in the dock</h3>
+        <ul class="hint">
+          <li><strong>Redeems:</strong> channel point redeems land in a list with a <strong>Done</strong> button, so nothing gets forgotten mid-game. In settings (the cog), list rewards that need nothing from you to keep them out.</li>
+          <li><strong>Highlights:</strong> messages that @ you stand out with a glow. Add your own words in settings, like <em>loadout</em> or <em>sens</em>, and switch on a ping if you want one. The ping plays on your PC, so check your desktop audio isn't sending it to stream.</li>
+          <li><strong>Quick replies:</strong> save the things you type all the time in settings, one per line, then send them from the lightning button next to the message box.</li>
+          <li><strong>Raid shoutouts:</strong> press <strong>Shoutout</strong> on a raid in the activity list to send Twitch's own shoutout and a chat message (Kick gets the chat message). Change the message in settings.</li>
+          <li><strong>Hide a chatter:</strong> click their name and pick <strong>Hide in my dock</strong>. They stay in chat for everyone else. Unhide them in settings.</li>
+          <li><strong>Links</strong> in chat can be clicked and open in a new window.</li>
+          <li><strong>Chat commands from the dock:</strong> Streamer.bot ignores commands in messages it sends itself, and the dock sends through Streamer.bot. To let <code>!commands</code> typed in the dock work, open each command in Streamer.bot's <strong>Commands</strong> tab and untick <strong>Ignore Internal</strong>.</li>
+        </ul>
         <h3>Show a chat message on stream</h3>
         <p>Click a chatter's name in the dock and pick <strong>Show this message on stream</strong>. Their message pops up big on your stream in the style you picked in step 2, then goes away after 15 seconds (or press <strong>Take it off stream</strong>). The same menu shows a <strong>viewer card</strong>: their messages since the dock opened, and a <strong>First time chatter</strong> tag when Twitch says it's their first message in your chat.</p>
         <p>Add this as a second Browser source in OBS (1920 × 1080), above your game. It uses the Combined Chat Mod action above. If you imported that before 6 December, delete the old one in Streamer.bot and import it again.</p>
@@ -876,7 +930,7 @@ setup();
 function overlay(){
   var box=document.getElementById("ovr"),cfg,ws=null,live=false,seen={},kickHold={},kickMute={},bar=null,newBtn=null,dockF="all",dockFs=15,dockTo="all",note=null,sendN=0,pendSend={},modN=0,pendMod={},menu=null,dtop=null,qv="",CNT={twitch:0,kick:0,youtube:0},openCard=null,featFn=null,onst=null,onT=null,vpan=null,vBtn=null,qpan=null,qBtn=null,QS=[],SEEN={},split=false,ahf=.38,actPos="top",cDir="up",modOn=true,statsOn=true,act=null,alist=null,evStore=[],restoring=false;
   var EVCAT={follow:"follow",ytsub:"follow",sub:"sub",resub:"sub",member:"sub",milestone:"sub",gift:"gift",bomb:"gift",ytgift:"gift",cheer:"tip",kicks:"tip",superchat:"tip",sticker:"tip",raid:"raid",redeem:"redeem",streak:"streak",ban:"mod",timeout:"mod",unban:"mod",untimeout:"mod",deleted:"mod",cleared:"mod"};
-  var tochip=null,GLOWC=[["#4DA3FF","Blue"],["#3DDC97","Green"],["#B57BFF","Violet"],["#FF6FB5","Pink"],["#C6FF00","Lime"],["#FFB020","Amber"],["#FFFFFF","White"]],dockAc="#4DA3FF";
+  var tochip=null,HW="",HPING=false,QR=[],RQSKIP="",SOMSG="Go show some love to {name}: {link}",HID={},MEL={},RQ=[],rBtn=null,rpan=null,GLOWC=[["#4DA3FF","Blue"],["#3DDC97","Green"],["#B57BFF","Violet"],["#FF6FB5","Pink"],["#C6FF00","Lime"],["#FFB020","Amber"],["#FFFFFF","White"]],dockAc="#4DA3FF";
   function SK(k){return cfg&&cfg.mod?k+"_m"+cfg.mod.room:k}
   function read(){
     var p=new URLSearchParams(location.hash.slice(1));
@@ -893,7 +947,8 @@ function overlay(){
     if(cfg.mod)cfg.demo=false;
     if(cfg.feat){cfg.ev=[];cfg.cmd=cfg.bot=false;cfg.hide=[];cfg.max=1;cfg.ttl=cfg.ft;cfg.fs=Math.round(cfg.fs*1.3)}
     if(dock){cfg.ev=["follow","sub","gift","tip","raid","redeem","streak","mod"];cfg.ttl=0;cfg.max=300;cfg.dir="up";cfg.ly="dock";cfg.o=1;cfg.pf=cfg.av=cfg.bd=cfg.col=true;
-      try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(["all","twitch","kick","youtube"].indexOf(ds.to)>=0)dockTo=ds.to;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs;split=!!ds.split;if(ds.ap==="bottom")actPos="bottom";if(ds.cd==="down")cDir="down";if(ds.mod===false)modOn=false;if(ds.stats===false)statsOn=false;if(ds.ahf>=.15&&ds.ahf<=.75)ahf=ds.ahf;if(GLOWC.some(function(g){return g[0]===ds.ac}))dockAc=ds.ac}catch(e){}
+      try{var ds=JSON.parse(localStorage.getItem("cc_dock")||"{}");if(["all","twitch","kick","youtube"].indexOf(ds.f)>=0)dockF=ds.f;if(["all","twitch","kick","youtube"].indexOf(ds.to)>=0)dockTo=ds.to;if(ds.fs>=11&&ds.fs<=28)dockFs=ds.fs;split=!!ds.split;if(ds.ap==="bottom")actPos="bottom";if(ds.cd==="down")cDir="down";if(ds.mod===false)modOn=false;if(ds.stats===false)statsOn=false;if(ds.ahf>=.15&&ds.ahf<=.75)ahf=ds.ahf;if(GLOWC.some(function(g){return g[0]===ds.ac}))dockAc=ds.ac;if(typeof ds.hw==="string")HW=ds.hw;HPING=!!ds.hp;if(Array.isArray(ds.qr))QR=ds.qr.filter(function(x){return typeof x==="string"&&x.trim()}).slice(0,12);if(typeof ds.rs==="string")RQSKIP=ds.rs;if(typeof ds.so==="string"&&ds.so.trim())SOMSG=ds.so;if(ds.hid&&typeof ds.hid==="object")HID=ds.hid}catch(e){}
+      try{MEL=JSON.parse(localStorage.getItem("cc_me")||"{}")||{}}catch(e){MEL={}}
       cfg.fs=dockFs}
     document.documentElement.className="ov ov-"+cfg.ly+" dir-"+cfg.dir+(dock?" dock f-"+dockF:"")+(cfg.feat?" feat":"");box.style.setProperty("--fs",cfg.fs+"px");
   }
@@ -903,9 +958,22 @@ function overlay(){
   // text with Kick's [emote:123:name] codes turned into pictures
   function addText(node,t){
     var re=/\[emote:(\d+):([^\]]*)\]/g,last=0,m;
-    while((m=re.exec(t))){if(m.index>last)node.appendChild(document.createTextNode(t.slice(last,m.index)));node.appendChild(emoteImg("https://files.kick.com/emotes/"+m[1]+"/fullsize",m[2]));last=re.lastIndex}
+    while((m=re.exec(t))){if(m.index>last)addLinks(node,t.slice(last,m.index));node.appendChild(emoteImg("https://files.kick.com/emotes/"+m[1]+"/fullsize",m[2]));last=re.lastIndex}
+    if(last<t.length)addLinks(node,t.slice(last));
+  }
+  // in the dock, web links in chat can be clicked (they open in a new window)
+  function addLinks(node,t){
+    if(!cfg.dock){node.appendChild(document.createTextNode(t));return}
+    var re=/\b(?:https?:\/\/|www\.)[^\s<>"']+/gi,last=0,m;
+    while((m=re.exec(t))){var u=m[0].replace(/[).,!?:;'"\]]+$/,"");if(!u){continue}
+      if(m.index>last)node.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var href=/^www\./i.test(u)?"https://"+u:u,a=el("a","lnk");a.textContent=u;a.href=href;a.target="_blank";a.rel="noopener noreferrer";a.title=href;node.appendChild(a);
+      last=m.index+u.length;re.lastIndex=last}
     if(last<t.length)node.appendChild(document.createTextNode(t.slice(last)));
   }
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.lnk");if(!a)return;e.preventDefault();e.stopPropagation();
+    var w=null;try{w=window.open(a.href,"_blank","noopener")}catch(x){}
+    if(!w&&navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(a.href).then(function(){tell("Link copied: "+a.href)},function(){tell(a.href)})},true);
   function body(d,text){
     var span=el("span","tx");
     var parts=Array.isArray(d.parts)?d.parts.filter(function(pt){return pt&&typeof pt==="object"}):null;
@@ -984,6 +1052,8 @@ function overlay(){
     if(cfg.cmd&&/^\s*!/.test(x.text))dim=true;
     // your own messages always show, even ones sent through Streamer.bot (like from the dock)
     var me=x.badges.some(function(b){return b.n==="broadcaster"||b.n==="owner"});
+    if(cfg.dock&&me&&x.login&&!MEL[x.login]){MEL[x.login]=1;try{localStorage.setItem("cc_me",JSON.stringify(MEL))}catch(e){}}
+    if(cfg.dock&&!me&&HID[x.src+"|"+x.login])return;
     var isBot=cfg.bot&&!me&&(BOTS.indexOf(x.login)>=0||/bot$/.test(x.login)||x.internal);if(isBot)dim=true;
     if(cfg.hide.indexOf(x.login)>=0||cfg.hide.indexOf(x.name.toLowerCase())>=0)dim=true;
     if(dim&&!cfg.dock)return;
@@ -1007,8 +1077,20 @@ function overlay(){
       h.src=x.src;h.name=x.name;h.last=Date.now();h.me=me;h.bot=BOTS.indexOf(x.login)>=0||/bot$/.test(x.login)||!!x.internal;h.color=x.color;if(!me)h.el=m;if(!h.el)h.el=m}
     if(cfg.dock&&CNT[x.src]!=null){CNT[x.src]++;var cn=document.querySelector('.flt .cnt[data-c="'+x.src+'"]');if(cn)cn.textContent=fmt(CNT[x.src]);if(vBtn)vBtn.querySelector("b").textContent=Object.keys(HIST).filter(function(k){return !HIST[k].me&&!HIST[k].bot}).length;if(vpan&&!vpan.hidden)drawViewers()}
     m.appendChild(body(x.d,x.text));stamp(m);
+    if(cfg.dock&&!me&&!dim&&hlHit(x.text)){m.classList.add("hl");if(!restoring)ping()}
     place(m);
   }
+  // highlight messages that mention you (your usernames are learnt from your own messages) or use your words
+  function hlHit(t){t=String(t||"").toLowerCase().replace(/\b(?:https?:\/\/|www\.)\S+/g," ");if(!t.trim())return false;
+    for(var k in MEL)if(MEL.hasOwnProperty(k)&&k&&(t.indexOf("@"+k)>=0||new RegExp("(^|[^a-z0-9_])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^a-z0-9_])").test(t)))return true;
+    var ws=HW.split(",").map(function(w){return w.trim().toLowerCase()}).filter(Boolean);
+    for(var i=0;i<ws.length;i++){var w=ws[i].replace(/[.*+?^${}()|[\]\\]/g,"\\$&");if(new RegExp("(^|[^a-z0-9_])"+w+"($|[^a-z0-9_])").test(t))return true}
+    return false}
+  var pingAt=0,actx=null;
+  function ping(){if(!HPING||Date.now()-pingAt<3000)return;pingAt=Date.now();
+    try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=880;
+      g.gain.setValueAtTime(0.0001,actx.currentTime);g.gain.exponentialRampToValueAtTime(0.18,actx.currentTime+0.02);g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+0.35);
+      o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+0.4)}catch(e){}}
   var HIST={},featAt=0;
   function searchOne(m){if(!cfg.dock)return;if(!qv||m.classList.contains("sys")){m.classList.remove("miss");return}m.classList.toggle("miss",m.textContent.toLowerCase().indexOf(qv)<0)}
   function searchAll(){[box,alist].forEach(function(t){if(t)[].slice.call(t.children).forEach(searchOne)});if(!qv)toNewest(box)}
@@ -1197,6 +1279,33 @@ function overlay(){
     redeem:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M8.5 10.5h5a2 2 0 0 1 0 4h-5"/>'};
   // activity colours in the dock: one per kind of event
   var EVC={follow:"255,111,181",sub:"255,176,32",gift:"255,176,32",tip:"61,220,151",raid:"77,163,255",redeem:"181,123,255",streak:"255,138,61",mod:"255,107,107"};
+  // ---------- redeem queue (localStorage cc_dock_rq) ----------
+  function rqSkip(t){t=String(t||"").trim().toLowerCase();return RQSKIP.split(",").map(function(w){return w.trim().toLowerCase()}).filter(Boolean).indexOf(t)>=0}
+  function rqLoad(){if(cfg.demo){RQ=[];return}try{RQ=(JSON.parse(localStorage.getItem(SK("cc_dock_rq"))||"[]")||[]).filter(function(r){return Date.now()-r.t<12*3600000})}catch(e){RQ=[]}rqBadge()}
+  function rqSave(){if(cfg.demo)return;try{localStorage.setItem(SK("cc_dock_rq"),JSON.stringify(RQ.slice(-80)))}catch(e){}}
+  function rqBadge(){if(!rBtn)return;var n=RQ.filter(function(r){return !r.done}).length,b=rBtn.querySelector(".qn");b.textContent=n;b.hidden=!n}
+  function rqAdd(a){if(rqSkip(a.title))return;RQ.push({t:a.ts||Date.now(),src:a.src,name:a.name,title:a.title||"a reward",msg:a.msg||"",amount:a.amount||0,done:false});if(RQ.length>80)RQ.shift();rqSave();rqBadge();if(rpan&&!rpan.hidden)drawRq()}
+  function drawRq(){if(!rpan)return;rpan.innerHTML="";var open=RQ.filter(function(r){return !r.done}).length;
+    var top=el("div","qtop"),sp=el("span");sp.textContent=RQ.length?open+" to do · oldest first":"";top.appendChild(sp);
+    if(RQ.some(function(r){return r.done})){var cb=el("button");cb.type="button";cb.textContent="Clear done";cb.addEventListener("click",function(){RQ=RQ.filter(function(r){return !r.done});rqSave();rqBadge();drawRq()});top.appendChild(cb)}
+    if(RQ.length){var ca=el("button");ca.type="button";ca.textContent="Clear all";ca.addEventListener("click",function(){RQ=[];rqSave();rqBadge();drawRq()});top.appendChild(ca)}
+    rpan.appendChild(top);
+    if(!RQ.length){var e=el("div","emp");e.textContent="No redeems waiting. Channel point redeems land here so you can tick them off. Rewards that need nothing from you can be left out in settings.";rpan.appendChild(e);return}
+    RQ.slice().sort(function(a,b){return (a.done-b.done)||(a.t-b.t)}).forEach(function(r){
+      var it=el("div","qi ri"+(r.done?" done":"")),h=el("div","qh");h.appendChild(pfEl(r.src));var b=el("b");b.textContent=r.name;h.appendChild(b);
+      var rw=el("span","rw");rw.textContent=r.title;h.appendChild(rw);
+      var tm=el("time"),d=new Date(r.t);tm.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);h.appendChild(tm);it.appendChild(h);
+      if(r.msg){var tx=el("div","qt");addText(tx,r.msg);it.appendChild(tx)}
+      var a=el("div","qa"),ok=el("button","ok");ok.type="button";ok.textContent=r.done?"\u2713 Done":"Done";ok.addEventListener("click",function(e){e.stopPropagation();r.done=!r.done;rqSave();rqBadge();drawRq()});a.appendChild(ok);
+      it.appendChild(a);rpan.appendChild(it)})}
+  // ---------- shoutouts from raid rows (runs the Combined Chat Mod action) ----------
+  function shout(a,b){if(!live){tell("Not connected to Streamer.bot, so the shoutout wasn't sent.");return}
+    var login=String(a.login||a.name||"").replace(/^@/,"").replace(/\s+/g,"");if(!login)return;
+    var link=a.src==="kick"?"kick.com/"+login.toLowerCase():"twitch.tv/"+login.toLowerCase();
+    var msg=SOMSG.replace(/\{name\}/g,a.name).replace(/\{link\}/g,link);
+    var id="cc-mod-"+(++modN);pendMod[id]={lab:"Shoutout for "+a.name+" on "+PL[a.src].n,t:setTimeout(function(){if(pendMod[id]){delete pendMod[id];tell("No answer from Streamer.bot. Update the Combined Chat Mod action (see the Combined Chat page) to use shoutouts.")}},8000)};
+    send({request:"DoAction",id:id,action:{name:"Combined Chat Mod"},args:{platform:a.src,act:"shoutout",user:login,msg:msg}});
+    a.so=1;b.textContent="Shouted out";b.disabled=true}
   function evLine(a){
     if(cfg.dock&&!restoring)tally(a);
     var cat=EVCAT[a.type];if(!cat||cfg.ev.indexOf(cat)<0||!a.name||cat==="mod"&&!modOn)return;
@@ -1208,7 +1317,10 @@ function overlay(){
       if(a.type==="redeem"&&a.amount){w0="redeemed "+(a.title||"a reward");amt=a.amount.toLocaleString("en-GB")}
       b0.textContent=a.name;ln.appendChild(b0);ln.appendChild(document.createTextNode(" "+w0));eb.appendChild(ln);
       if(a.msg){var t0=el("span","tx evm");addText(t0,a.msg);eb.appendChild(t0)}m.appendChild(eb);
-      if(amt){var ap=el("span","amt");ap.textContent=amt;m.appendChild(ap)}}
+      if(amt){var ap=el("span","amt");ap.textContent=amt;m.appendChild(ap)}
+      if(a.type==="raid"&&!cfg.mod&&!cfg.demo&&(a.src==="twitch"||a.src==="kick")){var sob=el("button","sob");sob.type="button";sob.textContent=a.so?"Shouted out":"Shoutout";sob.disabled=!!a.so;
+        sob.addEventListener("click",function(e){e.stopPropagation();shout(a,sob)});m.appendChild(sob)}
+      if(a.type==="redeem"&&!restoring&&!cfg.demo)rqAdd(a)}
     else{
     var head=el("span","head");
     if(cfg.pf)head.appendChild(pfEl(a.src));
@@ -1309,7 +1421,7 @@ function overlay(){
     fitTop();stPush()}
   // ---------- dock controls ----------
   function setAc(h){dockAc=h;var r=document.documentElement.style;r.setProperty("--ac",h);r.setProperty("--acr",parseInt(h.slice(1,3),16)+","+parseInt(h.slice(3,5),16)+","+parseInt(h.slice(5,7),16))}
-  function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({ac:dockAc,f:dockF,fs:dockFs,to:dockTo,split:split,ahf:ahf,ap:actPos,cd:cDir,mod:modOn,stats:statsOn}))}catch(e){}}
+  function saveDock(){try{localStorage.setItem("cc_dock",JSON.stringify({hw:HW,hp:HPING,qr:QR,rs:RQSKIP,so:SOMSG,hid:HID,ac:dockAc,f:dockF,fs:dockFs,to:dockTo,split:split,ahf:ahf,ap:actPos,cd:cDir,mod:modOn,stats:statsOn}))}catch(e){}}
   function order(t,list){list.sort(function(a,b){return (+a.dataset.t||0)-(+b.dataset.t||0)});if(cDir==="down")list.reverse();list.forEach(function(m){t.appendChild(m)})}
   function layout(){var h=document.documentElement.classList;h.toggle("act-bottom",actPos==="bottom");h.toggle("cdown",cDir==="down");
     if(newBtn)newBtn.textContent=cDir==="down"?"↑ New messages":"↓ New messages";
@@ -1330,20 +1442,33 @@ function overlay(){
       '<div class="row"><span>Newest messages</span><span class="sg" data-k="cd"><button type="button" data-v="up">At the bottom</button><button type="button" data-v="down">At the top</button></span></div>'+
       '<div class="row"><span>Mod actions (bans, timeouts, deletes)</span><span class="sg" data-k="mod"><button type="button" data-v="on">Show</button><button type="button" data-v="off">Hide</button></span></div>'+
       '<div class="row"><span>Stream stats at the top</span><span class="sg" data-k="stats"><button type="button" data-v="on">Show</button><button type="button" data-v="off">Hide</button></span><button type="button" class="rst">Reset this stream\u2019s counts</button></div>'+
-      '<div class="row"><span>Activity panel (when split)</span><span class="sg" data-k="ap"><button type="button" data-v="top">Top</button><button type="button" data-v="bottom">Bottom</button></span></div>';
+      '<div class="row"><span>Activity panel (when split)</span><span class="sg" data-k="ap"><button type="button" data-v="top">Top</button><button type="button" data-v="bottom">Bottom</button></span></div>'+
+      '<div class="row"><span>Highlight messages with these words</span><input class="sin" data-s="hw" placeholder="loadout, sens, drop" maxlength="300"><small>Messages that @ you are always highlighted. Use commas between words.</small><span class="sg" data-k="hp"><button type="button" data-v="off">No sound</button><button type="button" data-v="on">Ping</button></span></div>'+
+      '<div class="row"><span>Quick replies</span><textarea class="sin" data-s="qr" rows="4" placeholder="One per line, like: Join the Discord: discord.gg/yourlink"></textarea><small>They show on the \u26A1 button next to the message box.</small></div>'+
+      '<div class="row"><span>Redeems that need nothing from you</span><input class="sin" data-s="rs" placeholder="Hydrate, Highlight my message" maxlength="400"><small>These rewards stay out of the Redeems list. Use commas.</small></div>'+
+      '<div class="row"><span>Raid shoutout message</span><input class="sin" data-s="so" maxlength="300"><small>{name} and {link} are filled in.</small></div>'+
+      '<div class="row hidr"><span>Hidden chatters</span><div class="hidl"></div></div>';
     document.body.appendChild(sp);
     var glw=sp.querySelector(".glw");GLOWC.forEach(function(g){var b=el("button","gsw");b.type="button";b.dataset.ac=g[0];b.title=g[1];b.setAttribute("aria-label","Glow colour "+g[1]);b.style.background=g[0];glw.appendChild(b)});
     function paintGlw(){glw.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.ac===dockAc)})}
     glw.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;e.stopPropagation();setAc(b.dataset.ac);saveDock();paintGlw()});
     setAc(dockAc);paintGlw();
     var gear=bar.querySelector(".gear");
-    gear.addEventListener("click",function(){sp.hidden=!sp.hidden;gear.setAttribute("aria-expanded",!sp.hidden)});
+    function sinPaint(){sp.querySelectorAll(".sin").forEach(function(i){var k=i.dataset.s;if(document.activeElement===i)return;i.value=k==="hw"?HW:k==="qr"?QR.join("\n"):k==="rs"?RQSKIP:SOMSG});
+      var hl=sp.querySelector(".hidl");hl.innerHTML="";var ks=Object.keys(HID);
+      if(!ks.length){var n=el("small");n.textContent="Nobody. Hide someone from the menu when you click their name.";hl.appendChild(n)}
+      ks.forEach(function(k){var r=el("div","hidi");r.appendChild(pfEl(k.split("|")[0]));var t=el("span");t.textContent=HID[k];r.appendChild(t);var u=el("button");u.type="button";u.textContent="Unhide";u.addEventListener("click",function(e){e.stopPropagation();delete HID[k];saveDock();sinPaint()});r.appendChild(u);hl.appendChild(r)})}
+    sp.addEventListener("input",function(e){var i=e.target;if(!i.classList||!i.classList.contains("sin"))return;var k=i.dataset.s,v=i.value;
+      if(k==="hw")HW=v;else if(k==="qr")QR=v.split("\n").map(function(x){return x.trim()}).filter(Boolean).slice(0,12);else if(k==="rs")RQSKIP=v;else if(k==="so")SOMSG=v.trim()||"Go show some love to {name}: {link}";
+      saveDock();if(k==="qr"&&window.paintQr)paintQr()});
+    gear.addEventListener("click",function(){sp.hidden=!sp.hidden;gear.setAttribute("aria-expanded",!sp.hidden);if(!sp.hidden)sinPaint()});
     document.addEventListener("click",function(e){if(!sp.hidden&&!sp.contains(e.target)&&!gear.contains(e.target)){sp.hidden=true;gear.setAttribute("aria-expanded","false")}});
     function paintSet(){sp.querySelector(".fsv").textContent=dockFs;
-      sp.querySelectorAll(".sg").forEach(function(g){var v=g.dataset.k==="cd"?cDir:g.dataset.k==="mod"?(modOn?"on":"off"):g.dataset.k==="stats"?(statsOn?"on":"off"):actPos;g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)})})}
+      sp.querySelectorAll(".sg").forEach(function(g){var v=g.dataset.k==="cd"?cDir:g.dataset.k==="mod"?(modOn?"on":"off"):g.dataset.k==="stats"?(statsOn?"on":"off"):g.dataset.k==="hp"?(HPING?"on":"off"):actPos;g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)})})}
     sp.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var g=b.closest(".sg");
       if(b.classList.contains("rst")){statReset("all");b.textContent="Counts reset";setTimeout(function(){b.textContent="Reset this stream\u2019s counts"},1500);return}
       if(g&&g.dataset.k==="stats"){statsOn=b.dataset.v==="on";saveDock();paintSet();drawStats();return}
+      if(g&&g.dataset.k==="hp"){HPING=b.dataset.v==="on";saveDock();paintSet();if(HPING){pingAt=0;ping()}return}
       if(g){if(g.dataset.k==="cd")cDir=b.dataset.v;else if(g.dataset.k==="mod"){modOn=b.dataset.v==="on";[].slice.call(document.querySelectorAll(".m.ev-mod")).forEach(function(m){m.hidden=!modOn})}else actPos=b.dataset.v;saveDock();paintSet();layout();return}
       if(b.dataset.z){dockFs=Math.max(11,Math.min(28,dockFs+(+b.dataset.z)));saveDock();paint();paintSet();toNewest(box)}});
     var f=bar.querySelector(".flt");
@@ -1356,9 +1481,9 @@ function overlay(){
     document.body.appendChild(bar);
     dtop=el("div","dtop");document.body.appendChild(dtop);
     strip=el("div","stats");strip.hidden=true;dtop.appendChild(strip);
-    var tl=el("div","dtl");tl.innerHTML='<div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" placeholder="Search chat" aria-label="Search chat" autocomplete="off"><button type="button" class="qx" aria-label="Clear search" hidden>×</button></div><button type="button" class="vb" aria-pressed="false" title="Everyone who has chatted since the dock opened">Viewers<b>0</b></button><button type="button" class="vb qb" aria-pressed="false" title="Questions from chat: messages with a ? or starting with Q:">Questions<span class="qn" hidden>0</span></button>';
+    var tl=el("div","dtl");tl.innerHTML='<div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" placeholder="Search chat" aria-label="Search chat" autocomplete="off"><button type="button" class="qx" aria-label="Clear search" hidden>×</button></div><button type="button" class="vb" aria-pressed="false" title="Everyone who has chatted since the dock opened">Viewers<b>0</b></button><button type="button" class="vb qb" aria-pressed="false" title="Questions from chat: messages with a ? or starting with Q:">Questions<span class="qn" hidden>0</span></button><button type="button" class="vb rb" aria-pressed="false" title="Channel point redeems to tick off">Redeems<span class="qn" hidden>0</span></button>';
     dtop.appendChild(tl);
-    var qIn=tl.querySelector("input"),qx=tl.querySelector(".qx");vBtn=tl.querySelector(".vb:not(.qb)");qBtn=tl.querySelector(".qb");
+    var qIn=tl.querySelector("input"),qx=tl.querySelector(".qx");vBtn=tl.querySelector(".vb:not(.qb):not(.rb)");qBtn=tl.querySelector(".qb");rBtn=tl.querySelector(".rb");
     qIn.addEventListener("input",function(){qv=qIn.value.trim().toLowerCase();qx.hidden=!qv;searchAll()});
     qx.addEventListener("click",function(){qIn.value="";qv="";qx.hidden=true;searchAll();qIn.focus()});
     qIn.addEventListener("keydown",function(e){if(e.key==="Escape"){qIn.value="";qv="";qx.hidden=true;searchAll()}});
@@ -1369,11 +1494,12 @@ function overlay(){
       mpan=el("div","vpan mpan");mpan.hidden=true;document.body.appendChild(mpan);mBtn.addEventListener("click",function(){panel("m")})}
     vpan=el("div","vpan");vpan.hidden=true;document.body.appendChild(vpan);
     qpan=el("div","vpan qpan");qpan.hidden=true;document.body.appendChild(qpan);
-    function panel(which){var showV=which==="v"&&vpan.hidden,showQ=which==="q"&&qpan.hidden,showM=which==="m"&&!!mpan&&mpan.hidden;vpan.hidden=!showV;qpan.hidden=!showQ;if(mpan)mpan.hidden=!showM;
-      vBtn.setAttribute("aria-pressed",showV);qBtn.setAttribute("aria-pressed",showQ);if(mBtn){mBtn.setAttribute("aria-pressed",showM);if(showM)mBtn.classList.remove("ping")}if(showV)drawViewers();if(showQ)drawQs();if(showM)drawMods()}
-    vBtn.addEventListener("click",function(){panel("v")});qBtn.addEventListener("click",function(){panel("q")});
-    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&(!vpan.hidden||!qpan.hidden||(mpan&&!mpan.hidden))&&(!menu||menu.hidden)){vpan.hidden=qpan.hidden=true;if(mpan){mpan.hidden=true;mBtn.setAttribute("aria-pressed","false")}vBtn.setAttribute("aria-pressed","false");qBtn.setAttribute("aria-pressed","false")}});
-    seenLoad();qLoad();
+    rpan=el("div","vpan qpan rpan");rpan.hidden=true;document.body.appendChild(rpan);
+    function panel(which){var showV=which==="v"&&vpan.hidden,showQ=which==="q"&&qpan.hidden,showR=which==="r"&&rpan.hidden,showM=which==="m"&&!!mpan&&mpan.hidden;vpan.hidden=!showV;qpan.hidden=!showQ;rpan.hidden=!showR;if(mpan)mpan.hidden=!showM;
+      vBtn.setAttribute("aria-pressed",showV);qBtn.setAttribute("aria-pressed",showQ);rBtn.setAttribute("aria-pressed",showR);if(showR)drawRq();if(mBtn){mBtn.setAttribute("aria-pressed",showM);if(showM)mBtn.classList.remove("ping")}if(showV)drawViewers();if(showQ)drawQs();if(showM)drawMods()}
+    vBtn.addEventListener("click",function(){panel("v")});qBtn.addEventListener("click",function(){panel("q")});rBtn.addEventListener("click",function(){panel("r")});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&(!vpan.hidden||!qpan.hidden||!rpan.hidden||(mpan&&!mpan.hidden))&&(!menu||menu.hidden)){vpan.hidden=qpan.hidden=rpan.hidden=true;rBtn.setAttribute("aria-pressed","false");if(mpan){mpan.hidden=true;mBtn.setAttribute("aria-pressed","false")}vBtn.setAttribute("aria-pressed","false");qBtn.setAttribute("aria-pressed","false")}});
+    seenLoad();qLoad();rqLoad();
     if(window.ResizeObserver)new ResizeObserver(fitTop).observe(dtop);
     // activity panel, shown when the dock is split
     act=el("div","act");act.innerHTML='<div class="ahd"><span>Activity</span><button type="button" class="clr">Clear</button></div><div class="alist"></div><div class="grip" title="Drag to resize"></div>';
@@ -1407,7 +1533,16 @@ function overlay(){
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!to.hidden)toOpen(false)});
     addEventListener("resize",function(){if(!to.hidden)toOpen(false)});
     to.addEventListener("click",function(){toOpen(false)});
-    cp.insertBefore(to,cp.firstChild);cp.insertBefore(chip,inp);paintTo();
+    cp.insertBefore(to,cp.firstChild);cp.insertBefore(chip,inp);
+    var qrb=el("button","qrb");qrb.type="button";qrb.title="Quick replies";qrb.setAttribute("aria-label","Quick replies");qrb.setAttribute("aria-expanded","false");qrb.innerHTML='<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';cp.insertBefore(qrb,inp);
+    var qrl=el("div","to qrl");qrl.hidden=true;cp.insertBefore(qrl,cp.firstChild);
+    window.paintQr=function(){qrl.innerHTML="";if(!QR.length){var n=el("div","qre");n.textContent="No quick replies yet. Add them in settings (the cog at the top).";qrl.appendChild(n);return}
+      QR.forEach(function(t){var b=el("button");b.type="button";b.textContent=t;b.title=t;b.addEventListener("click",function(){qrOpen(false);inp.value=t;if(cp.requestSubmit)cp.requestSubmit();else cp.dispatchEvent(new Event("submit",{cancelable:true}))});qrl.appendChild(b)})};
+    function qrOpen(o){if(o){var r=qrb.getBoundingClientRect();qrl.style.left=Math.max(6,r.left)+"px";qrl.style.bottom=(innerHeight-r.top+6)+"px";paintQr();toOpen(false)}qrl.hidden=!o;qrb.setAttribute("aria-expanded",o?"true":"false")}
+    qrb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();qrOpen(qrl.hidden)});
+    document.addEventListener("pointerdown",function(e){if(!qrl.hidden&&!qrl.contains(e.target)&&!qrb.contains(e.target))qrOpen(false)});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!qrl.hidden)qrOpen(false)});
+    paintTo();
     note=el("div","cnote");note.hidden=true;note.addEventListener("click",function(){note.hidden=true});
     cp.addEventListener("submit",function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;
       if(cfg.mod){modReq({t:"say",text:t,to:dockTo});inp.value="";note.hidden=true;toNewest(box);newBtn.hidden=true;return}
@@ -1441,7 +1576,7 @@ function overlay(){
       var so=SEEN[p+"|"+m.dataset.u];if(so&&so.s>1){var sx=el("span");sx.textContent="Seen in "+so.s+" streams since "+new Date(so.f).toLocaleDateString(undefined,{day:"numeric",month:"short"});vi.appendChild(sx)}
       var nn=el("span");nn.textContent=hs.n===1?"1 message since the dock opened":hs.n+" messages since the dock opened";vi.appendChild(nn);menu.appendChild(vi);
       if(hs.msgs.length>1){var hl=el("div","hist");hs.msgs.slice(-8).forEach(function(r){var ln=el("div"),tm=el("time"),d=new Date(r.t);tm.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);ln.appendChild(tm);ln.appendChild(body(r.x.d,r.x.text));hl.appendChild(ln)});menu.appendChild(hl);setTimeout(function(){hl.scrollTop=hl.scrollHeight},0)}
-      if(cfg.mod){modItems(m,info);menu.hidden=false;place2(w);return}
+      if(cfg.mod){modItems(m,info);hideRow(info);menu.hidden=false;place2(w);return}
       if(m._x)menu.appendChild(btn("Show this message on stream","row pri",function(){feat(m._x,info)}));
       if(Date.now()-featAt<120000)menu.appendChild(btn("Take it off stream","row",function(){feat(null,info)}));
       if(p==="twitch"&&info.msgId&&!m.classList.contains("del"))menu.appendChild(btn("Delete message","row",function(){go("delete",0,info)}));
@@ -1449,7 +1584,11 @@ function overlay(){
       var g=el("div","tos");MODTO.forEach(function(o){g.appendChild(btn(o[0],"",function(){go("timeout",o[1],info)}))});menu.appendChild(g);
       menu.appendChild(btn("Ban "+info.name,"row bad",function(){ask(info)}));
       if(p!=="youtube")menu.appendChild(btn("Unban / remove timeout","row",function(){go("unban",0,info)}));
-      menu.hidden=false;place2(w)}
+      hideRow(info);menu.hidden=false;place2(w)}
+    function hideRow(info){var key=info.platform+"|"+String(info.m.dataset.u||"").toLowerCase();
+      menu.appendChild(btn("Hide "+info.name+" in my dock","row",function(){close();HID[key]=info.name;saveDock();
+        [].slice.call(document.querySelectorAll('.m[data-login="'+key.replace(/"/g,"")+'"]')).forEach(function(x){if(x.parentNode)x.parentNode.removeChild(x)});
+        tell(info.name+" is hidden in your dock only. Unhide them in settings.")}))}
     openCard=open;
     function modItems(m,info){var p=info.platform;
       if(m._x&&PERM.feat)menu.appendChild(btn("Show this message on stream","row pri",function(){feat(m._x,info)}));
