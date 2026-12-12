@@ -300,8 +300,6 @@ html.dk #dock{display:block}
   <div class="dk-vol" id="dVolRow"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.5 6a8.5 8.5 0 0 1 0 12l-1.4-1.4a6.5 6.5 0 0 0 0-9.2z"/></svg><input type="range" id="dVol" min="0" max="100" value="50" aria-label="Volume"><span id="dVolN">50%</span></div>
   <div class="dk-dev" id="dDev"></div>
   <div class="dk-msg" id="dMsg" hidden></div>
-  <div class="dk-req" id="dReq" hidden></div>
-  <div class="dk-sb" id="dSb" hidden></div>
 </div></div>
 
 <div class="site">
@@ -429,15 +427,16 @@ html.dk #dock{display:block}
 
   <section id="chat">
     <div class="sec-head"><span class="num">6</span><h2>Chat commands: !song and !sr</h2></div>
-    <p>Let chat ask what's playing with <strong>!song</strong>, and add songs to your Spotify queue with <strong>!sr</strong>. Replies go back to whichever chat asked: Twitch, Kick or YouTube. It runs through Streamer.bot and the control dock from step 5, so keep the dock open in OBS while you're live.</p>
+    <p>Let chat ask what's playing with <strong>!song</strong>, and add songs to your Spotify queue with <strong>!sr</strong>. Replies go back to whichever chat asked: Twitch, Kick or YouTube. It runs through Streamer.bot and your Now Playing overlay in OBS, so there's nothing extra to keep open. When a requested song plays, the overlay shows who asked for it.</p>
     <div class="note warn"><div><b>Song requests need Spotify Premium.</b> That's Spotify's rule for adding to the queue. <strong>!song</strong> works on any account.</div></div>
-    <div class="chatgrid">
+    <div class="tog" style="margin:14px 0 0"><label><input type="checkbox" id="cCm">Turn on chat commands in my overlay link</label></div>
+    <div class="chatgrid chatopt">
       <div><div class="lbl">What's playing command</div><input class="tin" id="cSong" maxlength="80"><div class="hint">Separate more than one with commas, like <code>!song, !np</code></div></div>
       <div><div class="lbl">Song request command</div><input class="tin" id="cReq" maxlength="80"><div class="hint">Like <code>!sr</code> or <code>!sr, !songrequest</code></div></div>
       <div class="tog"><label><input type="checkbox" id="cOn">Let viewers request songs</label><label><input type="checkbox" id="cExp">Block songs marked explicit</label></div>
       <div><div class="lbl">Longest song allowed</div><select class="tin" id="cMax"><option value="0">Any length</option><option value="5">5 minutes</option><option value="7">7 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></div>
       <div><div class="lbl">Streamer.bot address</div><div class="sbrow"><input class="tin" id="cHost" aria-label="Streamer.bot host" placeholder="127.0.0.1"><input class="tin" id="cPort" aria-label="Streamer.bot port" placeholder="8080"></div>
-        <input class="tin" id="cPw" type="password" autocomplete="off" placeholder="WebSocket password (only if you set one)" style="margin-top:8px"><div class="hint" id="cSbHint">The dock uses 127.0.0.1:8080 unless you change it here.</div></div>
+        <input class="tin" id="cPw" type="password" autocomplete="off" placeholder="WebSocket password (only if you set one)" style="margin-top:8px"><div class="hint" id="cSbHint"></div></div>
     </div>
     <div class="code"><div class="top"><span>NowPlayingChat.cs</span><button class="btn" id="cCopy" type="button">Copy code</button></div><pre id="cCode"></pre></div>
     <ol class="steps">
@@ -446,9 +445,10 @@ html.dk #dock{display:block}
       <li>Right-click <strong>Sub-Actions</strong>, pick <strong>Core → C# → Execute C# Code</strong>, paste the code over everything, then press <strong>Save and Compile</strong>.</li>
       <li>In the <strong>Commands</strong> tab, add your commands: <code>!song</code> (a global cooldown of about 10 seconds stops spam) and <code>!sr</code> (a user cooldown of about 5 minutes is fair). Tick the platforms you stream on, and set who can use them under Permissions if you want requests for subs only.</li>
       <li>Back on the <strong>Now Playing Chat</strong> action, right-click <strong>Triggers</strong> and add <strong>Core → Commands → Command Triggered</strong> for each command.</li>
-      <li>Open the control dock in OBS. When it shows <strong>!song and !sr are on</strong> at the bottom, you're done. If you changed the address or set a password above, make the dock link again in step 5 and paste it over the old one.</li>
+      <li>Connected before December 2026? Press <strong>Connect Spotify</strong> in step 2 again (Spotify now also asks to add songs to your queue), then copy your overlay link from step 4 and paste it over the old one in OBS.</li>
+      <li>Type <strong>!song</strong> in your Twitch or Kick chat to check it. Commands only work from your real chat, not from messages Streamer.bot sends itself, so test from twitch.tv, kick.com or your phone.</li>
     </ol>
-    <div class="note"><div>Requested songs go to the end of your Spotify queue, and the dock lists the last few requests with who asked. When a requested song plays, <strong>!song</strong> says who requested it.</div></div>
+    <div class="note"><div>Requested songs go to the end of your Spotify queue. When one plays, the overlay and <strong>!song</strong> say who requested it. The overlay keeps running as long as OBS is open, so leave <strong>Shutdown source when not visible</strong> unticked in its properties.</div></div>
   </section>
 
   <section id="help">
@@ -461,9 +461,10 @@ html.dk #dock{display:block}
       <tr><td>It says <strong>lost its Spotify link</strong></td><td>Come back here, connect again (it's one click), and paste the new link into your browser source.</td></tr>
       <tr><td>The dock says <strong>Spotify isn't open anywhere</strong></td><td>Open Spotify on your PC (or phone) and play something once. After that the dock can take over.</td></tr>
       <tr><td>The dock buttons say Spotify <strong>won't allow</strong> it</td><td>Make a new dock link in step 5 and paste it over the old one in Custom Browser Docks.</td></tr>
-      <tr><td><strong>!song</strong> says nothing's playing</td><td>The control dock has to be open in OBS and connected: its bottom line should say <strong>!song and !sr are on</strong>. If it doesn't show, check Streamer.bot's WebSocket server is running and the action is named exactly <em>Now Playing Chat</em>.</td></tr>
+      <tr><td><strong>!song</strong> says nothing's playing</td><td>Your overlay link needs chat commands turned on (step 6) and OBS has to be open. Check Streamer.bot's WebSocket server is running, the action is named exactly <em>Now Playing Chat</em>, and you've pasted the newest overlay link from step 4.</td></tr>
       <tr><td><strong>!sr</strong> says requests need Premium</td><td>Spotify only lets Premium accounts add songs to the queue. <strong>!song</strong> still works.</td></tr>
       <tr><td><strong>!sr</strong> says Spotify isn't playing</td><td>Play something on Spotify first. Requests are added to whatever device is playing.</td></tr>
+      <tr><td><strong>!sr</strong> says requests aren't working</td><td>Your overlay link was made before song requests. Press <strong>Connect Spotify</strong> in step 2 again and paste the new overlay link from step 4.</td></tr>
       <tr><td>The glow doesn't match the album art</td><td>Some covers won't share their colours with the browser. It falls back to Pilot blue for those.</td></tr>
     </table></div>
   </section>
@@ -498,7 +499,7 @@ function overlay(){
   function read(){
     var p=hp();
     var hv=p.get("h");
-    cfg={cid:p.get("c")||"",l:SIZES[p.get("l")]?p.get("l"):"card",g:(p.get("g")||"4DA3FF").replace("#",""),a:p.get("a")!=="0",pr:p.get("p")!=="0",h:hv==="0"?0:hv==="2"?2:1,rt:p.get("rt")||"",at:p.get("at")||"",demo:p.get("demo")==="1",
+    cfg={cm:p.get("cm")==="1",cid:p.get("c")||"",l:SIZES[p.get("l")]?p.get("l"):"card",g:(p.get("g")||"4DA3FF").replace("#",""),a:p.get("a")!=="0",pr:p.get("p")!=="0",h:hv==="0"?0:hv==="2"?2:1,rt:p.get("rt")||"",at:p.get("at")||"",demo:p.get("demo")==="1",
       e:p.get("e")!=="0",by:p.get("by")!=="0",al:p.get("al")==="1",tm:p.get("tm")!=="0",b:/^(blur|none)$/.test(p.get("b"))?p.get("b"):"solid",sc:p.get("sc")!=="0",pb:p.get("pb")==="thick"?"thick":"thin",kn:p.get("kn")==="1",f:FONTS[p.get("f")]?p.get("f"):"sg",ps:Math.max(3,Math.min(30,parseInt(p.get("ps"),10)||8))};
     np.className="np l-"+cfg.l+" b-"+cfg.b+" pb-"+cfg.pb+(cfg.a?"":" noart")+(cfg.pr?"":" noprog")+(cfg.e?"":" noeye")+(cfg.by?"":" noby")+(cfg.al?" withal":"")+(cfg.tm?"":" notm")+(cfg.sc?"":" cut")+(cfg.kn?" kn":"")+(np.classList.contains("off")?" off":"")+(np.classList.contains("paused")?" paused":"");
     var F=FONTS[cfg.f];np.style.setProperty("--tf",F[0]);np.style.setProperty("--bf",F[1]);
@@ -570,11 +571,13 @@ function overlay(){
   }
   function state(p){
     np.classList.remove("err");errShown=false;
+    if(chat)chat.track(p);
     if(!p||!p.item){playing=false;np.classList.add("paused");show(false);return}
     var it=p.item,ep=it.type==="episode";
     var imgs=ep?(it.images||(it.show&&it.show.images)||[]):((it.album&&it.album.images)||[]);
     var art=imgs.length?(imgs.find?imgs.find(function(x){return x.width&&x.width<=320})||imgs[0]:imgs[0]).url:"";
     var by=ep?(it.show&&it.show.name)||"":(it.artists||[]).map(function(a){return a.name}).join(", ");
+    var rqBy=chat&&it.id?chat.by(it.id):"";if(rqBy)by+="  ·  requested by "+rqBy;
     var alb=ep?"":(it.album&&it.album.name)||"";
     var was=playing;playing=!!p.is_playing;base=p.progress_ms||0;baseAt=Date.now();
     np.classList.toggle("paused",!playing);
@@ -625,7 +628,15 @@ function overlay(){
     clearTimeout(timer);clearInterval(demoT);clearTimeout(popT);cur=null;lastArt="";at=null;playing=false;
     if(cfg.demo)return demoMode();
     if(!cfg.cid||(!cfg.rt&&!cfg.at&&!ls("np_rt_"+cfg.cid))){lost();return}
+    if(cfg.cm&&!cfg.at&&!chat)chat=makeChat({api:oapi,warn:function(t){try{console.warn("Now Playing: "+t)}catch(e){}}});
     poll();
+  }
+  var chat=null;
+  async function oapi(method,path,retry){
+    if(!at||Date.now()>exp){var ok=await refresh();if(ok===false)throw{lost:1};if(ok===null)throw{net:1}}
+    var r=await fetch(API+path,{method:method,headers:{Authorization:"Bearer "+at}});
+    if(r.status===401&&!retry){at=null;return oapi(method,path,true)}
+    return r;
   }
   read();
   clearInterval(tick);tick=setInterval(prog,500);
@@ -634,35 +645,12 @@ function overlay(){
 }
 
 
-/* =================== CONTROL DOCK =================== */
-function dock(){
-  var $=function(id){return document.getElementById(id)};
-  var p=hp(),cid=p.get("c")||"",rtL=p.get("rt")||"",demo=p.get("demo")==="1";
-  var K="np_drt_"+cid,at=null,exp=0,timer=null,base=0,baseAt=0,dur=0,playing=false,fails=0,isLost=false,volBusy=0,volT=null,lastArt="";
-  var PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4.5h4.5v15H6zm7.5 0H18v15h-4.5z"/></svg>';
-  function fmt(ms){ms=Math.max(0,ms|0);var s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
-  function msg(t){var m=$("dMsg");m.textContent=t||"";m.hidden=!t}
-  function pos(){var x=playing?base+(Date.now()-baseAt):base;return dur?Math.min(x,dur):x}
-  function prog(){var x=pos();$("dF").style.width=(dur?x/dur*100:0)+"%";$("dC").textContent=fmt(x);$("dD").textContent=fmt(dur)}
-  function btn(){$("dPlay").innerHTML=playing?PAUSE:PLAY;$("dPlay").setAttribute("aria-label",playing?"Pause":"Play")}
-  function art(u){if(u===lastArt)return;lastArt=u;var i=$("dA");if(!u){i.hidden=true;return}i.onload=function(){i.hidden=false};i.src=u}
-  function paint(s){
-    if(!s||!s.item){if(!demo)noteTrack(null);playing=!!(s&&s.is_playing);dur=0;base=0;$("dT").textContent="Nothing playing";$("dB").textContent=s&&s.device?"Press play to start":"Spotify isn't open anywhere";art("");btn();prog();dev(s);return}
-    var it=s.item,ep=it.type==="episode";
-    var imgs=ep?(it.images||(it.show&&it.show.images)||[]):((it.album&&it.album.images)||[]);
-    var a=imgs.length?(imgs.find(function(x){return x.width&&x.width<=320})||imgs[0]).url:"";
-    $("dT").textContent=it.name||"Unknown";
-    $("dB").textContent=ep?(it.show&&it.show.name)||"":(it.artists||[]).map(function(x){return x.name}).join(", ");
-    art(a);playing=!!s.is_playing;base=s.progress_ms||0;baseAt=Date.now();dur=it.duration_ms||0;btn();prog();dev(s);if(!demo)noteTrack(s);
-  }
-  function dev(s){
-    var d=s&&s.device;$("dDev").textContent=d&&d.name?"Playing on "+d.name:"";
-    var row=$("dVolRow");row.hidden=!(d&&d.supports_volume!==false&&d.volume_percent!=null);
-    if(!row.hidden&&!volBusy&&Date.now()>volT){$("dVol").value=d.volume_percent;$("dVolN").textContent=d.volume_percent+"%"}
-  }
-  // ----- chat commands (!song and !sr) through Streamer.bot -----
-  var sbAddr=(p.get("sb")||"127.0.0.1:8080").replace(/^wss?:\/\//,"").replace(/\/+$/,""),sbPw=p.get("sbpw")||"",ws=null,sbOn=false,sbEver=false,sbWait=5000,lastKey="",cur={id:"",t:"",a:"",u:"",pl:false},REQ={},RQL=[],reqBusy=Promise.resolve();
-  function sbStatus(){var e=$("dSb");if(!sbEver){e.hidden=true;return}e.hidden=false;e.className="dk-sb"+(sbOn?" on":"");e.textContent=sbOn?"!song and !sr are on":"Reconnecting to Streamer.bot…"}
+/* =================== CHAT COMMANDS (!song, !sr) =================== */
+// Runs inside the overlay: Streamer.bot tells it about !sr, and it tells Streamer.bot what's playing for !song.
+function makeChat(o){
+  var p=hp(),api=o.api,msg=o.warn||function(){},lost=o.lost||function(){};
+  var sbAddr=(p.get("sb")||"127.0.0.1:8080").replace(/^wss?:\/\//,"").replace(/\/+$/,""),sbPw=p.get("sbpw")||"",ws=null,sbOn=false,sbEver=false,sbWait=5000,lastKey="",cur={id:"",t:"",a:"",u:"",pl:false},REQ={},reqBusy=Promise.resolve();
+  function sbStatus(){}
   async function sha(t){var d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return btoa(String.fromCharCode.apply(null,new Uint8Array(d)))}
   function sbSend(o){try{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))}catch(e){}}
   function sbAct(a){sbSend({request:"DoAction",id:"np-act",action:{name:"Now Playing Chat"},args:a})}
@@ -685,11 +673,9 @@ function dock(){
   function noteTrack(s){var it=s&&s.item,ep=it&&it.type==="episode";
     cur=it?{id:it.id||"",t:it.name||"",a:ep?((it.show&&it.show.name)||""):(it.artists||[]).map(function(x){return x.name}).join(", "),u:(it.external_urls&&it.external_urls.spotify)||"",pl:!!s.is_playing}:{id:"",t:"",a:"",u:"",pl:false};
     var k=cur.id+"|"+cur.pl;if(k!==lastKey){lastKey=k;pushNow()}
-    var ch=false;RQL.forEach(function(r){var st=r.id===cur.id?"playing":(r.st==="playing"?"played":r.st);if(st!==r.st){r.st=st;ch=true}});if(ch)drawReq()}
+  }
   function pushNow(){if(!sbOn)return;sbAct({npSet:"1",npTitle:cur.t,npArtist:cur.a,npUrl:cur.u,npBy:REQ[cur.id]||"",npPlaying:cur.pl?"1":"0"})}
   setInterval(function(){if(sbOn)pushNow()},60000);
-  function drawReq(){var b=$("dReq");b.innerHTML="";b.hidden=!RQL.length;if(!RQL.length)return;var h=document.createElement("h4");h.textContent="Song requests";b.appendChild(h);
-    RQL.forEach(function(r){var row=document.createElement("div");row.className="dk-rq "+r.st;var t=document.createElement("b");t.textContent=r.t+" · "+r.a;var u=document.createElement("span");u.textContent=r.u;var st=document.createElement("i");st.textContent=r.st==="playing"?"Playing":r.st==="played"?"Played":"Queued";row.appendChild(st);row.appendChild(t);row.appendChild(u);b.appendChild(row)})}
   function say(d,t){sbAct({npReply:t,npPlatform:String(d.p||"twitch")})}
   async function doReq(d){
     var q=String(d.q||"").trim().slice(0,200),u=String(d.u||"someone").slice(0,40),x=!!d.x,mx=Math.max(0,+d.m||0);if(!q)return;
@@ -706,13 +692,43 @@ function dock(){
       if(!tr){say(d,"@"+u+(why==="explicit"?" that song's marked explicit, so it can't be requested.":why==="long"?" that song's longer than "+mx+" minutes, so it can't be requested.":" couldn't find that song on Spotify."));return}
       var name=tr.name+" by "+(tr.artists||[]).map(function(a){return a.name}).join(", ");
       var r3=await api("POST","/me/player/queue?uri="+encodeURIComponent(tr.uri));
-      if(r3.ok||r3.status===204||r3.status===202){REQ[tr.id]=u;RQL=RQL.filter(function(r){return r.id!==tr.id});RQL.unshift({id:tr.id,t:tr.name,a:(tr.artists||[]).map(function(a){return a.name}).join(", "),u:u,st:"queued"});RQL=RQL.slice(0,6);drawReq();say(d,"@"+u+" added "+name+" to the queue.");return}
+      if(r3.ok||r3.status===204||r3.status===202){REQ[tr.id]=u;say(d,"@"+u+" added "+name+" to the queue.");return}
       var j={};try{j=await r3.json()}catch(e){}var rs=(j.error&&(j.error.reason||j.error.message))||"";
       if(r3.status===404)say(d,"@"+u+" Spotify isn't playing right now, so requests can't be added.");
       else if(/premium/i.test(rs)){msg("Song requests need Spotify Premium.");say(d,"@"+u+" song requests need Spotify Premium, so they're off for now.")}
-      else if(/scope/i.test(rs)||r3.status===401||r3.status===403){msg("This dock link can't add songs. Make a new dock link on the Now Playing page.");say(d,"@"+u+" song requests aren't working right now.")}
+      else if(/scope/i.test(rs)||r3.status===401||r3.status===403){msg("This overlay link can't add songs. Connect Spotify again on the Now Playing page and copy the new overlay link.");say(d,"@"+u+" song requests aren't working right now.")}
       else say(d,"@"+u+" Spotify wouldn't add that one. Try again in a moment.");
     }catch(e){if(e&&e.lost)lost();say(d,"@"+u+" song requests aren't working right now.")}
+  }
+  sbConnect();
+  return {track:noteTrack,by:function(id){return REQ[id]||""}};
+}
+
+/* =================== CONTROL DOCK =================== */
+function dock(){
+  var $=function(id){return document.getElementById(id)};
+  var p=hp(),cid=p.get("c")||"",rtL=p.get("rt")||"",demo=p.get("demo")==="1";
+  var K="np_drt_"+cid,at=null,exp=0,timer=null,base=0,baseAt=0,dur=0,playing=false,fails=0,isLost=false,volBusy=0,volT=null,lastArt="";
+  var PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4.5h4.5v15H6zm7.5 0H18v15h-4.5z"/></svg>';
+  function fmt(ms){ms=Math.max(0,ms|0);var s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+  function msg(t){var m=$("dMsg");m.textContent=t||"";m.hidden=!t}
+  function pos(){var x=playing?base+(Date.now()-baseAt):base;return dur?Math.min(x,dur):x}
+  function prog(){var x=pos();$("dF").style.width=(dur?x/dur*100:0)+"%";$("dC").textContent=fmt(x);$("dD").textContent=fmt(dur)}
+  function btn(){$("dPlay").innerHTML=playing?PAUSE:PLAY;$("dPlay").setAttribute("aria-label",playing?"Pause":"Play")}
+  function art(u){if(u===lastArt)return;lastArt=u;var i=$("dA");if(!u){i.hidden=true;return}i.onload=function(){i.hidden=false};i.src=u}
+  function paint(s){
+    if(!s||!s.item){playing=!!(s&&s.is_playing);dur=0;base=0;$("dT").textContent="Nothing playing";$("dB").textContent=s&&s.device?"Press play to start":"Spotify isn't open anywhere";art("");btn();prog();dev(s);return}
+    var it=s.item,ep=it.type==="episode";
+    var imgs=ep?(it.images||(it.show&&it.show.images)||[]):((it.album&&it.album.images)||[]);
+    var a=imgs.length?(imgs.find(function(x){return x.width&&x.width<=320})||imgs[0]).url:"";
+    $("dT").textContent=it.name||"Unknown";
+    $("dB").textContent=ep?(it.show&&it.show.name)||"":(it.artists||[]).map(function(x){return x.name}).join(", ");
+    art(a);playing=!!s.is_playing;base=s.progress_ms||0;baseAt=Date.now();dur=it.duration_ms||0;btn();prog();dev(s);
+  }
+  function dev(s){
+    var d=s&&s.device;$("dDev").textContent=d&&d.name?"Playing on "+d.name:"";
+    var row=$("dVolRow");row.hidden=!(d&&d.supports_volume!==false&&d.volume_percent!=null);
+    if(!row.hidden&&!volBusy&&Date.now()>volT){$("dVol").value=d.volume_percent;$("dVolN").textContent=d.volume_percent+"%"}
   }
   function lost(){isLost=true;$("dk").classList.add("lost");msg("This dock lost its Spotify link. Make a new dock link at itscra1g.com/now-playing and paste it over the old one.")}
   async function refresh(){
@@ -772,10 +788,8 @@ function dock(){
   var DEMO=[["Signal Fires","The Late Shift",214000,["#1d4ed8","#38bdf8"]],["A Really Quite Long Song Title That Scrolls Along","Neon Arcade, Pilot Light",187000,["#7c3aed","#f472b6"]]],demoI=0;
   function demoArt(c){return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><circle cx="50" cy="50" r="26" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="#fff" fill-opacity=".8"/></svg>')}
   function demoPut(){var d=DEMO[demoI%DEMO.length];paint({is_playing:true,progress_ms:d[2]*.3,device:{name:"Your PC",volume_percent:+vol.value||64,supports_volume:true},item:{name:d[0],duration_ms:d[2],artists:d[1].split(", ").map(function(n){return{name:n}}),album:{images:[{url:demoArt(d[3]),width:300}]}}})}
-  if(demo){vol.value=64;demoPut();
-    if(p.get("rq")==="1"){sbEver=sbOn=true;sbStatus();RQL=[{t:"Mr Brightside",a:"The Killers",u:"Burnseyy",st:"playing"},{t:"Chelsea Dagger",a:"The Fratellis",u:"RamboSweeney",st:"queued"}];drawReq()}return}
+  if(demo){vol.value=64;demoPut();return}
   if(!cid||(!rtL&&!ls(K))){lost();return}
-  sbConnect();
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&!isLost){clearTimeout(timer);poll()}});
   poll();
 }
@@ -834,13 +848,13 @@ function setup(){
     $("prevTag").textContent=live?"Preview · your Spotify":"Preview · demo song";
     $("prevCap").textContent=live?"Showing what's playing on your Spotify now. Nothing playing? It shows when you press play.":"Connect Spotify to preview it with your own music.";
     var sz=SIZES[S.l];$("obsSize").textContent=sz[0]+" × "+sz[1];
-    if(tok&&tok.rt){$("obsReady").hidden=false;$("obsLocked").hidden=true;$("obsUrl").value=BASE+VER+"#"+hash({c:tok.cid,rt:tok.rt})}
+    if(tok&&tok.rt){$("obsReady").hidden=false;$("obsLocked").hidden=true;$("obsUrl").value=BASE+VER+"#"+hash({c:tok.cid,rt:tok.rt})+(C.cm?"&cm=1"+sbParams():"")}
     else{$("obsReady").hidden=true;$("obsLocked").hidden=false}
-    if(dtok&&dtok.rt){$("dkReady").hidden=false;$("dkUrl").value=BASE+VER+"#dock=1&c="+dtok.cid+"&rt="+encodeURIComponent(dtok.rt)+sbParams()}
+    if(dtok&&dtok.rt){$("dkReady").hidden=false;$("dkUrl").value=BASE+VER+"#dock=1&c="+dtok.cid+"&rt="+encodeURIComponent(dtok.rt)}
     chatSync();
   }
   // ----- chat commands -----
-  var C={song:"!song, !np",req:"!sr",on:1,exp:0,max:10,h:"127.0.0.1",p:"8080"};
+  var C={cm:1,song:"!song, !np",req:"!sr",on:1,exp:0,max:10,h:"127.0.0.1",p:"8080"};
   try{var cv=JSON.parse(ls("np_chat")||"null");if(cv)for(var ck in C)if(ck in cv)C[ck]=cv[ck];else{}}catch(e){}
   if(!ls("np_chat")&&window.HUB){try{var pf=HUB.get();if(pf&&pf.sb){C.h=pf.sb.h||C.h;C.p=String(pf.sb.p||C.p)}}catch(e){}}
   var CSRC="// Now Playing Chat for Streamer.bot, free from itsCRA1G (itscra1g.com/now-playing)\n// !song tells chat what's playing. !sr lets viewers add a song to your Spotify queue (needs Spotify Premium).\n// Works with the Now Playing control dock, which must be open in OBS: it tells this action what's playing\n// and adds the requested songs.\n// Triggers: a Command Triggered trigger for each of your !song and !sr commands. The dock runs it too.\nusing System;\n\npublic class CPHInline\n{\n    // ===== Your settings (made on the setup page) =====\n    private const string SongCommands = \"%%SONGCMD%%\";     // commands that say what's playing\n    private const string RequestCommands = \"%%REQCMD%%\";   // commands that request a song\n    private const bool AllowRequests = %%REQ%%;\n    private const bool BlockExplicit = %%EXPL%%;\n    private const int MaxMinutes = %%MAXM%%;               // longest song allowed (0 = any length)\n\n    // ===== Nothing to change below here =====\n\n    public bool Execute()\n    {\n        // The dock: what's playing now (sent when the song changes, and every minute while the dock is open)\n        if (Arg(\"npSet\", \"\") != \"\")\n        {\n            CPH.SetGlobalVar(\"np_title\", Arg(\"npTitle\", \"\"), false);\n            CPH.SetGlobalVar(\"np_artist\", Arg(\"npArtist\", \"\"), false);\n            CPH.SetGlobalVar(\"np_url\", Arg(\"npUrl\", \"\"), false);\n            CPH.SetGlobalVar(\"np_by\", Arg(\"npBy\", \"\"), false);\n            CPH.SetGlobalVar(\"np_playing\", Arg(\"npPlaying\", \"\") == \"1\", false);\n            CPH.SetGlobalVar(\"np_seen\", Now(), false);\n            return true;\n        }\n        // The dock: the answer to a song request\n        if (Arg(\"npReply\", \"\") != \"\") { Reply(Arg(\"npPlatform\", \"twitch\"), Arg(\"npReply\", \"\")); return true; }\n\n        string cmd = Arg(\"command\", \"\").Trim().ToLower();\n        string plat = Platform();\n        string user = Arg(\"user\", Arg(\"userName\", \"someone\"));\n        bool dockOpen = Now() - CPH.GetGlobalVar<long>(\"np_seen\", false) < 150;\n\n        if (Has(SongCommands, cmd))\n        {\n            string title = CPH.GetGlobalVar<string>(\"np_title\", false) ?? \"\";\n            if (!dockOpen || title == \"\" || !CPH.GetGlobalVar<bool>(\"np_playing\", false))\n            {\n                Reply(plat, \"@\" + user + \" nothing's playing right now.\");\n                return true;\n            }\n            string artist = CPH.GetGlobalVar<string>(\"np_artist\", false) ?? \"\";\n            string url = CPH.GetGlobalVar<string>(\"np_url\", false) ?? \"\";\n            string by = CPH.GetGlobalVar<string>(\"np_by\", false) ?? \"\";\n            Reply(plat, \"Now playing: \" + title + (artist != \"\" ? \" by \" + artist : \"\") + (by != \"\" ? \" (requested by \" + by + \")\" : \"\") + (url != \"\" ? \" \" + url : \"\"));\n            return true;\n        }\n\n        if (Has(RequestCommands, cmd))\n        {\n            if (!AllowRequests) { Reply(plat, \"@\" + user + \" song requests are off right now.\"); return true; }\n            string q = Arg(\"rawInput\", \"\").Trim();\n            if (q == \"\") { Reply(plat, \"@\" + user + \" type a song after \" + First(RequestCommands) + \", like \" + First(RequestCommands) + \" Mr Brightside, or paste a Spotify link.\"); return true; }\n            if (!dockOpen) { Reply(plat, \"@\" + user + \" song requests aren't available right now.\"); return true; }\n            var o = new Newtonsoft.Json.Linq.JObject();\n            o[\"np\"] = \"sr\"; o[\"q\"] = q.Length > 200 ? q.Substring(0, 200) : q; o[\"u\"] = user; o[\"p\"] = plat;\n            o[\"x\"] = BlockExplicit; o[\"m\"] = MaxMinutes;\n            CPH.WebsocketBroadcastJson(o.ToString(Newtonsoft.Json.Formatting.None));\n            return true;\n        }\n        return true;\n    }\n\n    private static bool Has(string list, string cmd)\n    {\n        if (cmd == \"\") return false;\n        foreach (string c in list.Split(','))\n            if (c.Trim().ToLower() == cmd) return true;\n        return false;\n    }\n    private static string First(string list) { return list.Split(',')[0].Trim(); }\n\n    private string Platform()\n    {\n        string t = (Arg(\"userType\", \"\") + Arg(\"commandSource\", \"\") + Arg(\"broadcastingService\", \"\") + Arg(\"__source\", \"\")).ToLower();\n        if (t.Contains(\"youtube\")) return \"youtube\";\n        return t.Contains(\"kick\") ? \"kick\" : \"twitch\";\n    }\n\n    private void Reply(string plat, string msg)\n    {\n        if (msg.Length > 480) msg = msg.Substring(0, 480);\n        if (plat == \"kick\") { try { CPH.SendKickMessage(msg); } catch (Exception) { } }\n        else if (plat == \"youtube\") YouTubeSay(msg);\n        else CPH.SendMessage(msg);\n    }\n\n    // Streamer.bot has renamed its YouTube send method between versions, so find whichever one this install has.\n    private void YouTubeSay(string msg)\n    {\n        try\n        {\n            foreach (string name in new[] { \"SendYouTubeMessageToLatestMonitored\", \"SendYouTubeMessage\" })\n                foreach (var m in CPH.GetType().GetMethods())\n                {\n                    if (m.Name != name) continue;\n                    var ps = m.GetParameters();\n                    if (ps.Length == 0 || ps[0].ParameterType != typeof(string)) continue;\n                    if (ps.Length > 1 && ps[1].ParameterType == typeof(string)) continue;   // the version that needs a broadcast ID\n                    var call = new object[ps.Length];\n                    call[0] = msg;\n                    for (int i = 1; i < ps.Length; i++) call[i] = ps[i].HasDefaultValue ? ps[i].DefaultValue : (ps[i].ParameterType == typeof(bool) ? (object)true : null);\n                    m.Invoke(CPH, call);\n                    return;\n                }\n        }\n        catch (Exception) { }\n    }\n\n    private static long Now() { return DateTimeOffset.UtcNow.ToUnixTimeSeconds(); }\n\n    private string Arg(string key, string fallback)\n    {\n        object v;\n        if (args.TryGetValue(key, out v) && v != null && v.ToString().Length > 0) return v.ToString();\n        return fallback;\n    }\n}\n";
@@ -851,7 +865,9 @@ function setup(){
   function sbParams(){var h=String(C.h||"").trim()||"127.0.0.1",pt=String(C.p||"").trim()||"8080",pw=$("cPw").value,o="";
     if(h+":"+pt!=="127.0.0.1:8080")o+="&sb="+encodeURIComponent(h+":"+pt);if(pw)o+="&sbpw="+encodeURIComponent(pw);return o}
   function chatSync(){ls("np_chat",JSON.stringify(C));$("cCode").textContent=chatCode();
-    $("cSbHint").textContent=sbParams()?"Changed from the usual 127.0.0.1:8080, so make the dock link again in step 5 after this.":"The dock uses 127.0.0.1:8080 unless you change it here."}
+    $("cSbHint").textContent="Your overlay link from step 4 includes this, so copy it again if you change it.";
+    document.querySelectorAll(".chatopt").forEach(function(e){e.style.opacity=C.cm?"":".45"})}
+  $("cCm").checked=!!C.cm;$("cCm").addEventListener("change",function(){C.cm=this.checked?1:0;sync()});
   $("cSong").value=C.song;$("cReq").value=C.req;$("cOn").checked=!!C.on;$("cExp").checked=!!C.exp;$("cMax").value=String(C.max);$("cHost").value=C.h;$("cPort").value=C.p;
   [["cSong","song"],["cReq","req"],["cHost","h"],["cPort","p"]].forEach(function(x){$(x[0]).addEventListener("input",function(){C[x[1]]=this.value;sync()})});
   $("cOn").addEventListener("change",function(){C.on=this.checked?1:0;sync()});
@@ -870,7 +886,7 @@ function setup(){
     if(!/^[0-9a-f]{32}$/i.test(cid)){status("That doesn't look like a Client ID. It's 32 letters and numbers.","bad");$("cid").focus();return}
     ls("np_cid",cid);var v=rnd(64),st=rnd(16);ls("np_cv",v);ls("np_st",st);ls("np_mode","ov");
     var u=new URL(ACC+"/authorize");
-    u.search=new URLSearchParams({client_id:cid,response_type:"code",redirect_uri:BASE,scope:"user-read-currently-playing user-read-playback-state",code_challenge_method:"S256",code_challenge:await chal(v),state:st}).toString();
+    u.search=new URLSearchParams({client_id:cid,response_type:"code",redirect_uri:BASE,scope:"user-read-currently-playing user-read-playback-state user-modify-playback-state",code_challenge_method:"S256",code_challenge:await chal(v),state:st}).toString();
     location.href=u.toString();
   });
   $("dockBtn").addEventListener("click",async function(){
@@ -918,7 +934,7 @@ function setup(){
   }
   if(tok)status("Connected","ok");
   if(dtok&&dtok.rt)dstatus("Dock link ready","ok");
-  $("dkFrame").src=BASE+"#dock=1&demo=1&rq=1";
+  $("dkFrame").src=BASE+"#dock=1&demo=1";
   frame($("heroFrame"),"ov=1&demo=1&l=card&g=4DA3FF");
   $("heroFrame").style.setProperty("--ar","680/220");
   back().then(function(did){sync();if(did==="dock")setTimeout(function(){$("dock-setup").scrollIntoView()},50);else if(did&&tok)setTimeout(function(){$("style").scrollIntoView()},50)});
